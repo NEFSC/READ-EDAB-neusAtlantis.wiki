@@ -4,9 +4,9 @@ Welcome to the atneus_RM wiki!
 
 Briefly:
 
-1. [All  functional groups persist](https://github.com/NOAA-EDAB/atneus_RM/wiki/All-functional-groups-persist)
+1. All  functional groups persist ([more info](https://github.com/NOAA-EDAB/atneus_RM/wiki/All-functional-groups-persist))
 
-1. Model stabilizes for the last ~20 years of an unfished, unperturbed 80-100 year run
+1. Model stabilizes for the last ~20 years of an unfished, unperturbed 80-100 year run ([more info](https://github.com/NOAA-EDAB/atneus_RM/wiki/Model-stabilizes-for-the-last-~20-years-of-an-unfished,-unperturbed-80-100-year-run))
 
 1. Hindcast period established where we have survey/assessment time series with error bounds
 
