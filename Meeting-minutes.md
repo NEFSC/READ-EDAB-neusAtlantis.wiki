@@ -9,7 +9,19 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
         + Was able to create the file ([link]()) with .R script (see commit #[X]())
     + ACTION:
         + close task
-* ...
+* [Determine time period for hindcast comparisons](https://github.com/NOAA-EDAB/atneus_RM/issues/7)
+    + UPDATE:
+        + Options presented and discussed...
+        + Decision made
+    + ACTION:
+        + start next steps (make list in issue), gathering datasets
+        + close task
+* [Determine which species groups and indicators must match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
+    + UPDATE:
+        + Options presented and discussed...
+        + Decision made
+    + ACTION:
+
 ### Preview of [persistent biology](https://github.com/NOAA-EDAB/atneus_RM/milestone/2) (15 minutes)
 * Overview of tasks
 * ...
