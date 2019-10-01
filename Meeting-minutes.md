@@ -21,6 +21,10 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
         + Options presented and discussed...
         + Decision made
     + ACTION:
+* [Clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE:
+    + ACTION:
+
 
 ### Preview of [persistent biology](https://github.com/NOAA-EDAB/atneus_RM/milestone/2) (15 minutes)
 * Overview of tasks
