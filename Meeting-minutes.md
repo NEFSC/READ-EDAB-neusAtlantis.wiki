@@ -1,0 +1,44 @@
+## 20191002 (draft)
+Present:  
+Apologies:  
+Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOAA-EDAB/atneus_RM/milestone/1)
+
+### Status update for [Baseline](https://github.com/NOAA-EDAB/atneus_RM/milestone/1) (3 minutes per issue)
+* [Create Atlantis groups file with SVSPP/NESPP codes](https://github.com/NOAA-EDAB/atneus_RM/issues/12)
+    + UPDATE:
+        + Was able to create the file ([link]()) with .R script (see commit #[X]())
+    + ACTION:
+        + close task
+* ...
+### Preview of [persistent biology](https://github.com/NOAA-EDAB/atneus_RM/milestone/2) (15 minutes)
+* Overview of tasks
+* ...
+
+### Other business
+* ...
+
+_Adjourned at 9_
+
+
+***
+
+
+
+
+## YYYYMMDD (template)
+Present:  
+Apologies:  
+Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X)
+
+### Status update for [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X) (3 minutes per issue)
+* [YYY](https://github.com/NOAA-EDAB/atneus_RM/issues/YY)
+    + UPDATE:
+    + ACTION:
+* ...
+### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
+* Overview of tasks
+* ...
+
+### Other business
+* ...
+_Adjourned at _
