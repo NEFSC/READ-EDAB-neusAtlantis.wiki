@@ -6,9 +6,9 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 ### Status update for [Baseline](https://github.com/NOAA-EDAB/atneus_RM/milestone/1) (3 minutes per issue)
 * [Create Atlantis groups file with SVSPP/NESPP codes](https://github.com/NOAA-EDAB/atneus_RM/issues/12)
     + UPDATE:
-        + Was able to create the file ([link]()) with .R script (see commit #[X]())
+        + Was able to create the file ([Atlantis_1_5_groups_svspp_nespp3.csv](https://github.com/NOAA-EDAB/Atlantis-Catch-Files/blob/master/Atlantis_1_5_groups_svspp_nespp3.csv)) with .R script (see commit #[X]())
     + ACTION:
-        + close task
+        + closed task 
 * [Determine time period for hindcast comparisons](https://github.com/NOAA-EDAB/atneus_RM/issues/7)
     + UPDATE:
         + Options presented and discussed...
