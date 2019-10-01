@@ -1,6 +1,6 @@
 ## NEUS Atlantis
 
-* [Documentation guidelines](https://github.com/NOAA-EDAB/atneus_RM/wiki/)
+* [Documentation guidelines](https://github.com/NOAA-EDAB/atneus_RM/wiki/Documentation)
 
 ## Modeling standards 
 
