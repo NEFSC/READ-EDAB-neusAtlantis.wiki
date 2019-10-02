@@ -1,6 +1,6 @@
-## 20191002 (draft)
-Present:  
-Apologies:  
+## 20191002
+Present:  Scott, Sarah, Andy, Ryan
+Apologies:  Sean, Rob, Laurel, Mike (in Reno!)
 Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOAA-EDAB/atneus_RM/milestone/1)
 
 ### Status update for [Baseline](https://github.com/NOAA-EDAB/atneus_RM/milestone/1) (3 minutes per issue)
