@@ -9,21 +9,43 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
         + Was able to create the file ([Atlantis_1_5_groups_svspp_nespp3.csv](https://github.com/NOAA-EDAB/Atlantis-Catch-Files/blob/master/Atlantis_1_5_groups_svspp_nespp3.csv)).
     + ACTION:
         + closed task 
+        + need to archive code for making spreadsheet
 * [Determine time period for hindcast comparisons](https://github.com/NOAA-EDAB/atneus_RM/issues/7)
     + UPDATE:
-        + Options presented and discussed...
-        + Decision made
+        + Options presented in the issue.
+        + Discussion: time series for hindcast comparison should not include spinup (first decades where population dynamics are not yet stabilized). Looks like 15-20 years for fish groups in current model.
+        + Define spinup as 20 years for now, unless it changes with later parameterizations
+        + Want to combine a time series where we can assess trend (~30 years, Hardison et al 2019) with a current snapshot for population productivity
+        + Current model parameterized with ~mid-2000s hydrography, so going too far back in time may be incompatible with ecosystem trends, however temperature sensitivities are not currently turned on.
+        + Once Joe incorporates the full ROMS hydro hindcasts, then we can extend the hindcast comparisons back to be compatible with that (1960s on)
+        + Important side conversation: do we need to change the polygons to implement climate? this is a fundamental change to the model. Ryan thinks not likely to see cold pool in current polygon structure. May be possible to change only mid-Atlantic polygons? Still a major model overhaul. Issue/Task for Joe: evaluate current polygon structure, decide which climate features must show up and what is the minimal set of polygons that can reproduce them?
+        + Decision made: Go with 30 year hindcast (1980-2010) for trend comparison, minimal length of time series for trend detection but not too far from current conditions, not including heaving fishing by foreign fleets, current set of dominant species. But hybrid approach using current snapshot for matching population productivity characteristics. 
     + ACTION:
-        + start next steps (make list in issue), gathering datasets
+        + start next steps (make list in issue): 
+               + gathering datasets (from SOE ecodata? stock assessments) for comparisons
+               + by species groups (next issue)
+               + list of indicators (next issue)
         + close task
 * [Determine which species groups and indicators must match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
     + UPDATE:
-        + Options presented and discussed...
+        + Options presented and discussed: need biomass trends but also catch, need to have fleets set up properly
+        + Match for whole system or areas? Whole system minimally, areas if to be used in analysis
+        + Update from Andy on mscatch matching to Atlantis polygons/regions: not done yet, need the actual Atlantis polygons, currently thinking at EPU level which means we don't need to do length extrapolations due to missing data, would need to implement at the polygon level. MScatch pulls landings data, fills in gaps for missing species/areas. Length expansion at EPU level. Still need to repackage Sean's existing work on filling in gaps landings-->EPU. Andy very close to finishing, attributing weight to length dists after aggregating to EPU is last step. Then ready for Hydra_est, stock assessment analysis.
+        + Suggest that we go no smaller than EPU for spatial comparisons of general model to avoid overfitting individual groups and sacrificing other aspects of match
+        + Need to map current EPUs to Atlantis polygons, wont be a perfect match but just make a decision and document. Ryan says box 9 is only real issue, Nantucket shoals area. Designed to match surveys. Solve for MScatch.
+        + Could be a consideration in designing boxes for Atlantis 2.0
         + Decision made
     + ACTION:
+        + Sarah to look at ecodata for 1980-2010 by EPU to get dominant species by biomass by Oct 9
+        + Need to look at stock assessments for dominant species (catch vs biomass vs revenue)
+                 + need scallops and lobster as well as biomass dominant groundfish
+                 + include species in other models (Hydra, Rpath, etc)
+        + Once species agreed on, official catch comes from stock assessment inputs for the time period
+        + Divide and conquer among Andy, Sarah, Rob, maybe Laurel
+        + Create a fleet structure issue
 * [Clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
     + UPDATE: pass 1 done e4af6485b3ee10fba1dc3971750824364e039d2c
-    + ACTION: create folder
+    + ACTION: create archive folder, make more progress this week
 
 
 ### Preview of [persistent biology](https://github.com/NOAA-EDAB/atneus_RM/milestone/2) (15 minutes)
