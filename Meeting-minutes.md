@@ -18,7 +18,7 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
         + Want to combine a time series where we can assess trend (~30 years, Hardison et al 2019) with a current snapshot for population productivity
         + Current model parameterized with ~mid-2000s hydrography, so going too far back in time may be incompatible with ecosystem trends, however temperature sensitivities are not currently turned on.
         + Once Joe incorporates the full ROMS hydro hindcasts, then we can extend the hindcast comparisons back to be compatible with that (1960s on)
-        + Important side conversation: do we need to change the polygons to implement climate? this is a fundamental change to the model. Ryan thinks not likely to see cold pool in current polygon structure. May be possible to change only mid-Atlantic polygons? Still a major model overhaul. Issue/Task for Joe: evaluate current polygon structure, decide which climate features must show up and what is the minimal set of polygons that can reproduce them?
+        + Important side conversation: do we need to change the polygons to implement climate? this is a fundamental change to the model. Ryan thinks not likely to see cold pool in current polygon structure (checked, is there but perhaps too far offshore due to box structure). May be possible to change only mid-Atlantic polygons? Still a major model overhaul. Issue/Task for Joe: evaluate current polygon structure, decide which climate features must show up and what is the minimal set of polygons that can reproduce them?
         + Decision made: Go with 30 year hindcast (1980-2010) for trend comparison, minimal length of time series for trend detection but not too far from current conditions, not including heaving fishing by foreign fleets, current set of dominant species. But hybrid approach using current snapshot for matching population productivity characteristics. 
     + ACTION:
         + start next steps (make list in issue): 
@@ -47,15 +47,18 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + UPDATE: pass 1 done e4af6485b3ee10fba1dc3971750824364e039d2c
     + ACTION: create archive folder, make more progress this week
 
-
 ### Preview of [persistent biology](https://github.com/NOAA-EDAB/atneus_RM/milestone/2) (15 minutes)
 * Overview of tasks
 * ...
 
 ### Other business
-* ...
+* Need to close or update current issues, prioritize tasks for next milestone prior to next meeting Oct 9
+* Baseline deadline for remaining tasks extended to Oct 9
+* Need broader conversation on next steps--3-4 month outlook as well as 1-2 week, do with Joe, starting Oct 15, implementing climate and polygon reordering necessary?
+* Other discussion: Atlantis Docker from Hem, look into this for multiple people running the same codebase
 
-_Adjourned at ?_
+
+_Adjourned at 11:10 am_
 
 
 ***
