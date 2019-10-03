@@ -22,15 +22,15 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
         + Decision made: Go with 30 year hindcast (1980-2010) for trend comparison, minimal length of time series for trend detection but not too far from current conditions, not including heaving fishing by foreign fleets, current set of dominant species. But hybrid approach using current snapshot for matching population productivity characteristics. 
     + ACTION:
         + start next steps (make list in issue): 
-               + gathering datasets (from SOE ecodata? stock assessments) for comparisons
-               + by species groups (next issue)
-               + list of indicators (next issue)
+            + gathering datasets (from SOE ecodata? stock assessments) for comparisons
+            + by species groups (next issue)
+            + list of indicators (next issue)
         + close task
 * [Determine which species groups and indicators must match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
     + UPDATE:
         + Options presented and discussed: need biomass trends but also catch, need to have fleets set up properly
         + Match for whole system or areas? Whole system minimally, areas if to be used in analysis
-        + Update from Andy on mscatch matching to Atlantis polygons/regions: not done yet, need the actual Atlantis polygons, currently thinking at EPU level which means we don't need to do length extrapolations due to missing data, would need to implement at the polygon level. MScatch pulls landings data, fills in gaps for missing species/areas. Length expansion at EPU level. Still need to repackage Sean's existing work on filling in gaps landings-->EPU. Andy very close to finishing, attributing weight to length dists after aggregating to EPU is last step. Then ready for Hydra_est, stock assessment analysis.
+        + Update from Andy on mscatch matching to Atlantis polygons/regions: not done yet, need the actual Atlantis polygons, currently thinking at EPU level which means we don't need to do length extrapolations due to missing data, would need to implement at the polygon level. MScatch pulls landings data, fills in gaps for missing species/areas. Length expansion at EPU level. Still need to repackage Sean's existing work on filling in gaps landings-->EPU. Andy very close to finishing, attributing weight to length distributions after aggregating to EPU is last step. Then ready for Hydra_est, stock assessment analysis.
         + Suggest that we go no smaller than EPU for spatial comparisons of general model to avoid overfitting individual groups and sacrificing other aspects of match
         + Need to map current EPUs to Atlantis polygons, wont be a perfect match but just make a decision and document. Ryan says box 9 is only real issue, Nantucket shoals area. Designed to match surveys. Solve for MScatch.
         + Could be a consideration in designing boxes for Atlantis 2.0
@@ -38,8 +38,8 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + ACTION:
         + Sarah to look at ecodata for 1980-2010 by EPU to get dominant species by biomass by Oct 9
         + Need to look at stock assessments for dominant species (catch vs biomass vs revenue)
-                 + need scallops and lobster as well as biomass dominant groundfish
-                 + include species in other models (Hydra, Rpath, etc)
+            + need scallops and lobster as well as biomass dominant groundfish
+            + include species in other models (Hydra, Rpath, etc)
         + Once species agreed on, official catch comes from stock assessment inputs for the time period
         + Divide and conquer among Andy, Sarah, Rob, maybe Laurel
         + Create a fleet structure issue
@@ -48,15 +48,13 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + ACTION: create archive folder, make more progress this week
 
 ### Preview of [persistent biology](https://github.com/NOAA-EDAB/atneus_RM/milestone/2) (15 minutes)
-* Overview of tasks
-* ...
+* Did not discuss
 
 ### Other business
 * Need to close or update current issues, prioritize tasks for next milestone prior to next meeting Oct 9
 * Baseline deadline for remaining tasks extended to Oct 9
 * Need broader conversation on next steps--3-4 month outlook as well as 1-2 week, do with Joe, starting Oct 15, implementing climate and polygon reordering necessary?
-* Other discussion: Atlantis Docker from Hem, look into this for multiple people running the same codebase
-
+* Other discussion: [Atlantis Docker](https://github.com/hmorzaria/dockeratlantis) from Hem, look into this for multiple people running the same codebase
 
 _Adjourned at 11:10 am_
 
