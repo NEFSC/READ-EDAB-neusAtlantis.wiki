@@ -1,3 +1,35 @@
+## 20191009 
+Present:  Rob, Ryan, Andy, Sarah
+Apologies:  Scott, Sean
+Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X)
+
+### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
+* [catch files](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
+    + UPDATE: Rob made the catch file that links functional groups to SVSPP codes and posted its location. Need to write up methods so we can repeat. Andy created packages for each database in [cfdbs](https://github.com/andybeet/cfdbs); [svdbs](https://github.com/andybeet/svdbs), and [obdbs](https://github.com/andybeet/obdbs). 
+    + ACTION: Need to apply catch to functional groups. Sarah did this already to determine which species comprise 80% of catch. See [DiagnosticsDoc](https://github.com/NOAA-EDAB/atneus_RM/blob/output_testing/diagnostics/DiagnosticsDoc.Rmd); code snippet is 
+
+# need comland, should be able to run similar code as above to get catch and revenue
+# NOTE: THIS FILE NOT TO BE POSTED ON GITHUB DUE TO POTENTIAL CONFIDENTIALITY CONCERNS
+# ask Sean for it
+load(here("diagnostics", "comland_meatwt_deflated_stat_areas.RData"))
+
+# from https://github.com/NOAA-EDAB/Atlantis-Catch-Files/blob/master/Atlantis_1_5_groups_svspp_nespp3.csv
+spcodes <- readr::read_csv("Atlantis_1_5_groups_svspp_nespp3.csv")
+
+# time series in case we want to plot them
+comlandts <- merge(comland, spcodes) %>%
+  group_by(YEAR, Name) %>%
+  summarise_at(SPPLIVMT, sum) 
+
+* ...
+### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
+* Overview of tasks
+* ...
+
+### Other business
+* ...
+_Adjourned at _
+
 ## 20191002
 Present:  Scott, Sarah, Andy, Ryan  
 Apologies:  Sean, Rob, Laurel, Mike (in Reno!)  
