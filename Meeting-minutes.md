@@ -6,7 +6,7 @@ Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDA
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
 * [catch files](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
-    + UPDATE: Rob made the catch file that links functional groups to SVSPP codes and posted its location. Need to write up methods so we can repeat. Andy created packages for each database in [cfdbs](https://github.com/andybeet/cfdbs); [svdbs](https://github.com/andybeet/svdbs), and [obdbs](https://github.com/andybeet/obdbs). 
+    + UPDATE: Rob made the catch file that links functional groups to SVSPP codes and posted its location. Need to write up methods so we can repeat (done manually). Andy created packages for each database in [cfdbs](https://github.com/andybeet/cfdbs); [svdbs](https://github.com/andybeet/svdbs), and [obdbs](https://github.com/andybeet/obdbs), can use these to recreate. 
     + ACTION: Need to apply catch to functional groups. Sarah did this already to determine which species comprise 80% of catch. See [DiagnosticsDoc](https://github.com/NOAA-EDAB/atneus_RM/blob/output_testing/diagnostics/DiagnosticsDoc.Rmd); code snippet is 
 
 > # need comland, should be able to run similar code as above to get catch and revenue
@@ -22,7 +22,18 @@ Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDA
 >   group_by(YEAR, Name) %>%
 >   summarise_at(SPPLIVMT, sum) 
 
-* ...
+* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE: progress made with three commits
+    + ACTION: still needs further cleanup and documentation, especially the R folder, working on it today
+
+* [long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
+    + UPDATE: first long run done, no fishing, slight differences in biology file. will need to document differences and "why" for reviewers if need to change parameters. smaller (half to a third) growth rates with fishing than without, still constant recruitment but did change inverts. estimating higher recruitment
+    + ACTION: Sarah to drop results from this run into the diagnostics script today or tomorrow
+    + GOAL: have persistence and long runs with no fishing that are as similar as possible to final parameterized run with fishing. And be able to explain why the differences are necessary.
+
+
+
+
 ### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
 * Overview of tasks
 * ...
