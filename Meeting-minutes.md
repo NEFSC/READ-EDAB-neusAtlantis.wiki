@@ -29,9 +29,21 @@ Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDA
 * [long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
     + UPDATE: first long run done, no fishing, slight differences in biology file. will need to document differences and "why" for reviewers if need to change parameters. smaller (half to a third) growth rates with fishing than without, still constant recruitment but did change inverts. estimating higher recruitment
     + ACTION: Sarah to drop results from this run into the diagnostics script today or tomorrow
+    + ACTION: Switch to 73 day output so that we have same "seasons" in each output year, evenly divides 365
     + GOAL: have persistence and long runs with no fishing that are as similar as possible to final parameterized run with fishing. And be able to explain why the differences are necessary.
 
+* Ryan also working on diets which are too invert heavy, reducing availability inconclusive at this point. Looking at percent of diet, fish are squid heavy and mammals as well. Rob will get diet comps for comparisons. We have code for diet comp in the old [ECSA for summer flounder](), still needs a lot of cleanup. Sarah will turn into a future issue to go into diagnostic scripts--first step get diet data in Atlantis groups, approximately 2001-2010. Same for age and growth comparisons. 
 
+* [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
+    + UPDATE: preliminary analysis is done based on survey biomass, catch, and value. discussion on whether to get assessment biomass for comparisons, yes because this is the currently accepted trend so we should match it for review. Also, some species not sampled by our survey. Will use assessment and survey B but prioritize assessments. So still not ready to close
+    + ACTION: double check calculations, not sure why weakfish is showing up, seems weird
+    + ACTION: find stock assessment biomass trend data for each of the ~25 species identified
+    + ACTION: Need to define a set of ecosystem indicators to match: BiomIndx.txt outputs pelagic:demersal ration, piscivores:planktivores, and a couple other things already so we can use them, just need to decide how to calculate and from what data for comparison
+
+* [diagnostic scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
+    + UPDATE: in progress in output_testing branch, working versions of code to test for persistence, long term stability, and code in progress for comparisons of trends (right now, making the reference dataset)
+    + ACTION: see above, double check existing code and fix species name matching, etc
+    + ACTION: start getting data together for comparison of age, length/weight, diet (see also above discussion)
 
 
 ### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
