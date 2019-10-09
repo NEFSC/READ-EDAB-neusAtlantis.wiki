@@ -1,10 +1,24 @@
 ## 20191009 
 Present:  Rob, Ryan, Andy, Sarah
+
 Apologies:  Scott, Sean
 
-Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X)
+Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOAA-EDAB/atneus_RM/milestone/1)
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
+
+Baseline issues:
+* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE: progress made with three commits
+    + ACTION: still needs further cleanup and documentation, especially the R folder, working on it today
+
+* [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
+    + UPDATE: preliminary analysis is done based on survey biomass, catch, and value. discussion on whether to get assessment biomass for comparisons, yes because this is the currently accepted trend so we should match it for review. Also, some species not sampled by our survey. Will use assessment and survey B but prioritize assessments. So still not ready to close
+    + ACTION: double check calculations, not sure why weakfish is showing up from biomass, seems weird
+    + ACTION: Need to define a set of ecosystem indicators to match: BiomIndx.txt outputs pelagic:demersal ration, piscivores:planktivores, and a couple other things already so we can use them, just need to decide how to calculate and from what data for comparison
+    + ACTION: find stock assessment biomass trend data for each of the ~25 species identified (new issue to address reference dataset needed for [issue 10](https://github.com/NOAA-EDAB/atneus_RM/issues/10) (new issue [14](https://github.com/NOAA-EDAB/atneus_RM/issues/14))
+
+Other issues:
 * [catch files](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
     + UPDATE: Rob made the catch file that links functional groups to SVSPP codes and posted its location. Need to write up methods so we can repeat (done manually). Andy created packages for each database in [cfdbs](https://github.com/andybeet/cfdbs); [svdbs](https://github.com/andybeet/svdbs), and [obdbs](https://github.com/andybeet/obdbs), can use these to recreate. 
     + ACTION: Need to apply catch to functional groups. Sarah did this already to determine which species comprise 80% of catch. See [DiagnosticsDoc](https://github.com/NOAA-EDAB/atneus_RM/blob/output_testing/diagnostics/DiagnosticsDoc.Rmd); code snippet is 
@@ -23,37 +37,24 @@ Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDA
    summarise_at(SPPLIVMT, sum) 
 ~~~
 
-* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
-    + UPDATE: progress made with three commits
-    + ACTION: still needs further cleanup and documentation, especially the R folder, working on it today
-
 * [long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
     + UPDATE: first long run done, no fishing, slight differences in biology file. will need to document differences and "why" for reviewers if need to change parameters. smaller (half to a third) growth rates with fishing than without, still constant recruitment but did change inverts. estimating higher recruitment
     + ACTION: Sarah to drop results from this run into the diagnostics script today or tomorrow
     + ACTION: Switch to 73 day output so that we have same "seasons" in each output year, evenly divides 365
     + GOAL: have persistence and long runs with no fishing that are as similar as possible to final parameterized run with fishing. And be able to explain why the differences are necessary.
 
-* Ryan also working on diets which are too invert heavy, reducing availability inconclusive at this point. Looking at percent of diet, fish are squid heavy and mammals as well. Rob will get diet comps for comparisons. We have code for diet comp in the old [ECSA for summer flounder](), still needs a lot of cleanup. Sarah will turn into a future issue to go into diagnostic scripts--first step get diet data in Atlantis groups, approximately 2001-2010. Same for age and growth comparisons. 
-
-* [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
-    + UPDATE: preliminary analysis is done based on survey biomass, catch, and value. discussion on whether to get assessment biomass for comparisons, yes because this is the currently accepted trend so we should match it for review. Also, some species not sampled by our survey. Will use assessment and survey B but prioritize assessments. So still not ready to close
-    + ACTION: double check calculations, not sure why weakfish is showing up, seems weird
-    + ACTION: find stock assessment biomass trend data for each of the ~25 species identified
-    + ACTION: Need to define a set of ecosystem indicators to match: BiomIndx.txt outputs pelagic:demersal ration, piscivores:planktivores, and a couple other things already so we can use them, just need to decide how to calculate and from what data for comparison
 
 * [diagnostic scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
     + UPDATE: in progress in output_testing branch, working versions of code to test for persistence, long term stability, and code in progress for comparisons of trends (right now, making the reference dataset)
     + ACTION: see above, double check existing code and fix species name matching, etc
     + ACTION: start getting data together for comparison of age, length/weight, diet (see also above discussion)
 
-
-### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
-* Overview of tasks
-* ...
-
 ### Other business
-* ...
-_Adjourned at _
+* Ryan also working on diets which are too invert heavy, reducing availability inconclusive at this point. Looking at percent of diet, fish are squid heavy and mammals as well. Rob will get diet comps for comparisons. We have code for diet comp in the old [ECSA for summer flounder](), still needs a lot of cleanup. Sarah will turn into a future issue to go into diagnostic scripts--first step get diet data in Atlantis groups, approximately 2001-2010. Same for age and growth comparisons. 
+
+_Adjourned at 11:25 am_
+
+***
 
 ## 20191002
 Present:  Scott, Sarah, Andy, Ryan  
