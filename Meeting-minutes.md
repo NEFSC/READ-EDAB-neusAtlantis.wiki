@@ -48,6 +48,18 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + UPDATE: 
     + ACTION: 
 
+* [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
+    + UPDATE: 
+    + ACTION: 
+
+* [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
+    + UPDATE: 
+    + ACTION: 
+
+* [Long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
+    + UPDATE: 
+    + ACTION: 
+
 ### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
 * Overview of tasks
 * ...
