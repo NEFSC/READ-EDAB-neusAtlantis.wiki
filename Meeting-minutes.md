@@ -1,4 +1,4 @@
-## 20191031 (template)
+## 20191031
 Present: Rob G, Sarah G, Andy B, Ryan M, Sean L, Scott L
 
 Apologies:  
