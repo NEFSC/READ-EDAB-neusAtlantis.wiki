@@ -20,37 +20,46 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + ACTION: Look into Docker?
     + ACTION: Create NEUS-Atlantis-Doc repository (when things are 'final')
     + ACTION: Keep notes for R and data files in RMD or text file
+    + ACTION: Make new folder for tables in R directory
     + Milestone: High priority - continue working
 
 * [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
     + UPDATE: Regional catch file as one pool across whole region is done.  R script and data file uploaded.
-    + ACTION: Need to merge with main repository
+    + ACTION: Make code more general (start and end dates)
+    + ACTION: Need to merge with main repository and close out
+    + Milestone: Before next week, high priority
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
     + UPDATE: RG needs to finish this and test.
     + ACTION: Turn on catch for all groups with catch in comland
+    + Milestone: Next week, high priority
 
 * [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
     + UPDATE: Split from the ecosystem indicator issue
     + ACTION: Weakfish and redfish need to be checked (Sarah G)
+    + Milestone: Within 2 weeks?  Medium/High priority
 
 * [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
     + UPDATE: Atlantic cod, mackerel and herring have been processed
     + UPDATE: Repo created to hold this (https://github.com/NOAA-EDAB/assessmentData)
     + ACTION: Change name to 'assessment outputs'.  
     + ACTION: Create lookup table to map the column name of the headings to the information table we want to use
+    + Milestone: Lower priority in near future, pick them off as time permits
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
     + UPDATE: Growth too high but stable for a number of species, esp deposit feeders
-    + ACTION: 
+    + ACTION: Fix growth
+    + Milestone: High priority, 2-3 weeks
 
 * [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
     + UPDATE: Everyone's eating deposit feeders
     + ACTION: 
+    + Milestone: Medium priority, 2 months?
 
 * [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
     + UPDATE: 
-    + ACTION: 
+    + ACTION:
+    + Milestone: Medium priority, 2 months?
 
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
     + UPDATE: 
