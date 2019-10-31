@@ -87,7 +87,7 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 
 _Adjourned at _ 4:10 PM
 
-~~~
+
 ## 20191023
 Present:  Rob, Ryan, Andy, Sarah, Scott, Sean
 
