@@ -53,12 +53,14 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + ACTION: Schedule meeting to look at the discussion points
 
 * [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
-    + UPDATE: 
+    + UPDATE: Visualizations available on docs folder
     + ACTION: 
 
 * [Long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
-    + UPDATE: 
-    + ACTION: 
+    + UPDATE: Visualizations available
+    + ACTION: Get the biology fixed first
+    + ACTION: Modify code to be less stringent
+
 
 ### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
 * Overview of tasks
