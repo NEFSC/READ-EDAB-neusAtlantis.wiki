@@ -54,7 +54,7 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 * [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
     + UPDATE: Everyone's eating deposit feeders
     + ACTION: 
-    + Milestone: Medium priority, 2 months?
+    + Milestone: Medium priority, 1-2 months?
 
 * [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
     + UPDATE: 
@@ -64,15 +64,18 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
     + UPDATE: 
     + ACTION: Schedule meeting to look at the discussion points
+    + Milestone: Low immediate priority but will become higher, 2-3 months
 
 * [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
     + UPDATE: Visualizations available on docs folder
     + ACTION: 
+    + Milestone: High priority, keep working
 
 * [Long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
     + UPDATE: Visualizations available
     + ACTION: Get the biology fixed first
     + ACTION: Modify code to be less stringent
+    + Milestone: High priority, keep working
 
 
 ### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
