@@ -23,8 +23,8 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + ACTION: Need to merge with main repository
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
-    + UPDATE: 
-    + ACTION: 
+    + UPDATE: RG needs to finish this and test.
+    + ACTION: Turn on catch for all groups with catch in comland
 
 
 * [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
