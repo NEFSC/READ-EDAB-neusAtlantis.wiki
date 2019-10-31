@@ -26,13 +26,13 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + UPDATE: RG needs to finish this and test.
     + ACTION: Turn on catch for all groups with catch in comland
 
-
 * [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
     + UPDATE: Split from the ecosystem indicator issue
     + ACTION: Weakfish and redfish need to be checked (Sarah G)
 
 * [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
-    + UPDATE: 
+    + UPDATE: Atlantic cod, mackerel and herring have been processed
+    + UPDATE: Repo created to hold this (https://github.com/NOAA-EDAB/assessmentData)
     + ACTION: 
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
