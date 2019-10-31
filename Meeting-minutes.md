@@ -1,7 +1,7 @@
 ## 20191031 (template)
-Present:  
+Present: Rob G, Sarah G, Andy B, Ryan M, Sean L, Scott L
 Apologies:  
-Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X)
+Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOAA-EDAB/atneus_RM/milestone/1)
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
 
