@@ -1,3 +1,40 @@
+## 20191031 (template)
+Present:  
+Apologies:  
+Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X)
+
+### Status update for [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X) (3 minutes per issue)
+* [YYY](https://github.com/NOAA-EDAB/atneus_RM/issues/YY)
+    + UPDATE:
+    + ACTION:
+* ...
+
+* [change repo name](https://github.com/NOAA-EDAB/atneus_RM/issues/18)
+    + UPDATE: 
+    + ACTION: 
+
+* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE: 
+    + ACTION: 
+
+* [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
+    + UPDATE: 
+    + ACTION: 
+
+* [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
+    + UPDATE: 
+    + ACTION: 
+
+### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
+* Overview of tasks
+* ...
+
+### Other business
+* ...
+_Adjourned at _
+
+
+
 ## 20191009 
 Present:  Rob, Ryan, Andy, Sarah
 
