@@ -14,11 +14,24 @@ Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDA
     + UPDATE: 
     + ACTION: 
 
+* [Catch Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
+    + UPDATE: 
+    + ACTION: 
+
+* [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
+    + UPDATE: 
+    + ACTION: 
+
+
 * [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
     + UPDATE: 
     + ACTION: 
 
 * [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
+    + UPDATE: 
+    + ACTION: 
+
+* [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
     + UPDATE: 
     + ACTION: 
 
