@@ -28,8 +28,8 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 
 
 * [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
-    + UPDATE: 
-    + ACTION: 
+    + UPDATE: Split from the ecosystem indicator issue
+    + ACTION: Weakfish and redfish need to be checked (Sarah G)
 
 * [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
     + UPDATE: 
