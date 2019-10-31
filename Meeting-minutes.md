@@ -33,9 +33,18 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 * [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
     + UPDATE: Atlantic cod, mackerel and herring have been processed
     + UPDATE: Repo created to hold this (https://github.com/NOAA-EDAB/assessmentData)
-    + ACTION: 
+    + ACTION: Change name to 'assessment outputs'.  
+    + ACTION: Create lookup table to map the column name of the headings to the information table we want to use
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
+    + UPDATE: 
+    + ACTION: 
+
+* [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
+    + UPDATE: 
+    + ACTION: 
+
+* [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
     + UPDATE: 
     + ACTION: 
 
