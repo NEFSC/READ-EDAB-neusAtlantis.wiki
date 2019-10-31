@@ -37,11 +37,11 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + ACTION: Create lookup table to map the column name of the headings to the information table we want to use
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
-    + UPDATE: 
+    + UPDATE: Growth too high but stable for a number of species, esp deposit feeders
     + ACTION: 
 
 * [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
-    + UPDATE: 
+    + UPDATE: Everyone's eating deposit feeders
     + ACTION: 
 
 * [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
@@ -50,7 +50,7 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
     + UPDATE: 
-    + ACTION: 
+    + ACTION: Schedule meeting to look at the discussion points
 
 * [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
     + UPDATE: 
