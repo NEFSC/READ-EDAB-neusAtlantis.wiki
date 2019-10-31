@@ -9,16 +9,18 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 
 
 * [change repo name](https://github.com/NOAA-EDAB/atneus_RM/issues/18)
-    + UPDATE: 
-    + ACTION: 
+    + UPDATE: We all agree
+    + ACTION: Rob G will do that and update links in Wiki and issues
+    + ACTION: Ryan M and Rob G will test to make sure it works
 
 * [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
-    + UPDATE: 
-    + ACTION: 
+    + UPDATE: No major changes due to Windows 10 update and Atlantis no longer working on Ryan's machine
+    + ACTION: Get Atlantis working on Ryan's machine
+    + ACTION: Look into Docker?
 
 * [Catch Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
-    + UPDATE: 
-    + ACTION: 
+    + UPDATE: Regional catch file as one pool across whole region is done.  R script and data file uploaded.
+    + ACTION: Need to merge with main repository
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
     + UPDATE: 
