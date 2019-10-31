@@ -3,11 +3,8 @@ Present:
 Apologies:  
 Purpose: Weekly milestone meeting -- close out [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X)
 
-### Status update for [XXX](https://github.com/NOAA-EDAB/atneus_RM/milestone/X) (3 minutes per issue)
-* [YYY](https://github.com/NOAA-EDAB/atneus_RM/issues/YY)
-    + UPDATE:
-    + ACTION:
-* ...
+### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
+
 
 * [change repo name](https://github.com/NOAA-EDAB/atneus_RM/issues/18)
     + UPDATE: 
