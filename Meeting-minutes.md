@@ -83,10 +83,48 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
 * ...
 
 ### Other business
-* ...
-_Adjourned at _
+    + ACTION: Rob G to run model meeting next week and use that to do a quick progress meeting
+
+_Adjourned at _ 4:10 PM
+
+~~~
+## 20191023
+Present:  Rob, Ryan, Andy, Sarah, Scott, Sean
+
+Purpose: Weekly milestone meeting -- Updates on Cleanup and Catch issues (https://github.com/NOAA-EDAB/atneus_RM/milestone/1)
+
+### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
+
+Baseline issues:
+* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE: Still cleaning up shop... Geometry file with lat/lon
+    + ACTION: Create one baseline set of files but include alternative parameterizations to explore different assumptions - name them consistently - we'll think about how to do this
 
 
+Catch issues:
+* [catch files](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
+    + UPDATE: R script to apportion to Atlantis groups is done. 
+    + ACTION: Need to verify shrimp and other inverts
+
+Stability issues:
+    + UPDATE: Run wasn't stable under the stability criteria based on the SOE trend plots 
+    + ACTION: Don't want to base this on looking at a plot.  Could use the ecotrend package which should be identical to the trend function we use. 
+    + ACTION: Check sensitivity - perhaps call a +/- 5% trend is stable
+    + ACTION: Runs of longer years than 20 - could increase run to 30 or 100 years
+
+Groups and indicators issues:
+    + UPDATE: Groups done 
+    + ACTION: Indicators need to be picked - use Beth's paper as starting point 
+    + ACTION: Prebal
+    + ACTION: Separate Groups from Indicators and mark Groups as done
+
+* [diagnostic scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
+    + UPDATE: Checklist of stock assessments to get information for
+    + ACTION: start getting data together for comparison of age, length/weight, diet (see also above discussion)
+    + ACTION: Put assessments into EDAB branch drive, includes assessment PDF, R scripts, final outputs
+    + ACTION: Use tabulizer package in R
+    + ACTION: Use length/weight calculator in Andy's mscatch package
+~~~
 
 ## 20191009 
 Present:  Rob, Ryan, Andy, Sarah
