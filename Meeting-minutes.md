@@ -12,13 +12,17 @@ Purpose: Weekly milestone meeting -- close out [Baseline](https://github.com/NOA
     + UPDATE: We all agree
     + ACTION: Rob G will do that and update links in Wiki and issues
     + ACTION: Ryan M and Rob G will test to make sure it works
+    + Milestone: Before next week, high priority
 
 * [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
     + UPDATE: No major changes due to Windows 10 update and Atlantis no longer working on Ryan's machine
     + ACTION: Get Atlantis working on Ryan's machine
     + ACTION: Look into Docker?
+    + ACTION: Create NEUS-Atlantis-Doc repository (when things are 'final')
+    + ACTION: Keep notes for R and data files in RMD or text file
+    + Milestone: High priority - continue working
 
-* [Catch Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
+* [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
     + UPDATE: Regional catch file as one pool across whole region is done.  R script and data file uploaded.
     + ACTION: Need to merge with main repository
 
