@@ -4,9 +4,9 @@ Purpose: Quick status update
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
 
-
 * [change repo name](https://github.com/NOAA-EDAB/atneus_RM/issues/18)
     + UPDATE: Did it, closed
+    + ACTION: Look for unintended consequences
 
 * [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
     + UPDATE: No major changes due to Windows 10 update and Atlantis no longer working on Ryan's machine
@@ -24,21 +24,8 @@ Purpose: Quick status update
     + Milestone: Before next week, high priority
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
-    + UPDATE: RG needs to finish this and test.
-    + ACTION: Turn on catch for all groups with catch in comland
-    + Milestone: Next week, high priority
+    + UPDATE: Finished - except to update for 1964 start
 
-* [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
-    + UPDATE: Split from the ecosystem indicator issue
-    + ACTION: Weakfish and redfish need to be checked (Sarah G)
-    + Milestone: Within 2 weeks?  Medium/High priority
-
-* [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
-    + UPDATE: Atlantic cod, mackerel and herring have been processed
-    + UPDATE: Repo created to hold this (https://github.com/NOAA-EDAB/assessmentData)
-    + ACTION: Change name to 'assessment outputs'.  
-    + ACTION: Create lookup table to map the column name of the headings to the information table we want to use
-    + Milestone: Lower priority in near future, pick them off as time permits
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
     + UPDATE: Growth too high but stable for a number of species, esp deposit feeders
