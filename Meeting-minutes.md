@@ -1,3 +1,87 @@
+## 20191106
+
+Purpose: Quick status update
+
+### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
+
+
+* [change repo name](https://github.com/NOAA-EDAB/atneus_RM/issues/18)
+    + UPDATE: Did it, closed
+
+* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE: No major changes due to Windows 10 update and Atlantis no longer working on Ryan's machine
+    + ACTION: Get Atlantis working on Ryan's machine
+    + ACTION: Look into Docker?
+    + ACTION: Create NEUS-Atlantis-Doc repository (when things are 'final')
+    + ACTION: Keep notes for R and data files in RMD or text file
+    + ACTION: Make new folder for tables in R directory
+    + Milestone: High priority - continue working
+
+* [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
+    + UPDATE: Regional catch file as one pool across whole region is done.  R script and data file uploaded.
+    + ACTION: Make code more general (start and end dates)
+    + ACTION: Need to merge with main repository and close out
+    + Milestone: Before next week, high priority
+
+* [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
+    + UPDATE: RG needs to finish this and test.
+    + ACTION: Turn on catch for all groups with catch in comland
+    + Milestone: Next week, high priority
+
+* [which species groups should match trends](https://github.com/NOAA-EDAB/atneus_RM/issues/8)
+    + UPDATE: Split from the ecosystem indicator issue
+    + ACTION: Weakfish and redfish need to be checked (Sarah G)
+    + Milestone: Within 2 weeks?  Medium/High priority
+
+* [assessment biomass trends for diagnostics](https://github.com/NOAA-EDAB/atneus_RM/issues/14)
+    + UPDATE: Atlantic cod, mackerel and herring have been processed
+    + UPDATE: Repo created to hold this (https://github.com/NOAA-EDAB/assessmentData)
+    + ACTION: Change name to 'assessment outputs'.  
+    + ACTION: Create lookup table to map the column name of the headings to the information table we want to use
+    + Milestone: Lower priority in near future, pick them off as time permits
+
+* [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
+    + UPDATE: Growth too high but stable for a number of species, esp deposit feeders
+    + ACTION: Fix growth
+    + Milestone: High priority, 2-3 weeks
+
+* [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
+    + UPDATE: Everyone's eating deposit feeders
+    + ACTION: 
+    + Milestone: Medium priority, 1-2 months?
+
+* [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
+    + UPDATE: 
+    + ACTION:
+    + Milestone: Medium priority, 2 months?
+
+* [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
+    + UPDATE: 
+    + ACTION: Schedule meeting to look at the discussion points
+    + Milestone: Low immediate priority but will become higher, 2-3 months
+
+* [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
+    + UPDATE: Visualizations available on docs folder
+    + ACTION: 
+    + Milestone: High priority, keep working
+
+* [Long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
+    + UPDATE: Visualizations available
+    + ACTION: Get the biology fixed first
+    + ACTION: Modify code to be less stringent
+    + Milestone: High priority, keep working
+
+
+### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
+* Overview of tasks
+* ...
+
+### Other business
+    + ACTION: Rob G to run model meeting next week and use that to do a quick progress meeting
+
+_Adjourned at _ 4:10 PM
+
+
 ## 20191031
 Present: Rob G, Sarah G, Andy B, Ryan M, Sean L, Scott L
 
