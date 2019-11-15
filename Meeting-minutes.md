@@ -50,8 +50,9 @@ Purpose: Quick status update
     + ACTION: Split into two separate issues - code for testing vs model parameterization
     + Milestone: High priority, keep working
 
-
-## 20191106
+* [Get Joe involved]
+    + UPDATE: Probably starting Monday
+    + ACTION: Get his e-mail and invite to next meeting## 20191106
 
 Purpose: Quick status update
 
