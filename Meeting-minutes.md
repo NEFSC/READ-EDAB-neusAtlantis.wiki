@@ -1,3 +1,56 @@
+## 20191115
+
+Purpose: Quick status update
+
+### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
+
+* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE: 
+    + ACTION: Look into Docker?
+    + Milestone: High priority - continue working
+
+* [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
+    + UPDATE: Regional catch file as one pool across whole region is done.  R script and data file uploaded.
+    + ACTION: Make code more general (start and end dates)
+    + ACTION: Need to merge with main repository and close out
+    + Milestone: High priority
+
+* [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
+    + UPDATE: Finished - except to update for 1964 start
+
+
+* [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
+    + UPDATE: Growth too high but stable for a number of species, esp deposit feeders
+    + ACTION: Fix growth
+    + Milestone: High priority, 2-3 weeks
+
+* [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
+    + UPDATE: Everyone's eating deposit feeders
+    + ACTION: 
+    + Milestone: Medium priority, 1-2 months?
+
+* [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
+    + UPDATE: 
+    + ACTION:
+    + Milestone: Medium priority, 2 months?
+
+* [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
+    + UPDATE: 
+    + ACTION: Schedule meeting to look at the discussion points
+    + Milestone: Low immediate priority but will become higher, 2-3 months
+
+* [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
+    + UPDATE: Visualizations available on docs folder
+    + ACTION: 
+    + Milestone: High priority, keep working
+
+* [Long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
+    + UPDATE: Visualizations available
+    + ACTION: Get the biology fixed first
+    + ACTION: Modify code to be less stringent
+    + Milestone: High priority, keep working
+
+
 ## 20191106
 
 Purpose: Quick status update
