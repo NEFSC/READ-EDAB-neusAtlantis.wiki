@@ -24,13 +24,13 @@ Purpose: Quick status update
     + Milestone: High priority, next meeting (Ryan)
 
 * [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
-    + UPDATE: Everyone's eating deposit feeders
-    + ACTION: 
+    + UPDATE: Rescaled and diet looks better
+    + ACTION: Continue tuning to data, get the data to tune to (Rob)
     + Milestone: Medium priority, 1-2 months?
 
 * [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
-    + UPDATE: 
-    + ACTION:
+    + UPDATE: None
+    + ACTION: Get the data to tune to - problematic species that we don't catch in the trawls (Ryan M)
     + Milestone: Medium priority, 2 months?
 
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
