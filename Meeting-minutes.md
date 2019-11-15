@@ -5,8 +5,8 @@ Purpose: Quick status update
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
 
 * [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
-    + UPDATE: 
-    + ACTION: Look into Docker?
+    + UPDATE: Ryan removed some stuff and needs to be pushed.  
+    + ACTION: Look into Docker? (Ryan)  
     + Milestone: High priority - continue working
 
 * [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
