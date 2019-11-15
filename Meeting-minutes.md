@@ -52,7 +52,9 @@ Purpose: Quick status update
 
 * [Get Joe involved]
     + UPDATE: Probably starting Monday
-    + ACTION: Get his e-mail and invite to next meeting## 20191106
+    + ACTION: Get his e-mail and invite to next meeting
+
+## 20191106
 
 Purpose: Quick status update
 
@@ -111,14 +113,6 @@ Purpose: Quick status update
     + ACTION: Get the biology fixed first
     + ACTION: Modify code to be less stringent
     + Milestone: High priority, keep working
-
-
-### Preview of [ZZZ](https://github.com/NOAA-EDAB/atneus_RM/milestone/Z) (15 minutes)
-* Overview of tasks
-* ...
-
-### Other business
-    + ACTION: Rob G to run model meeting next week and use that to do a quick progress meeting
 
 _Adjourned at _ 4:10 PM
 
@@ -231,17 +225,17 @@ Catch issues:
     + UPDATE: R script to apportion to Atlantis groups is done. 
     + ACTION: Need to verify shrimp and other inverts
 
-Stability issues:
-    + UPDATE: Run wasn't stable under the stability criteria based on the SOE trend plots 
-    + ACTION: Don't want to base this on looking at a plot.  Could use the ecotrend package which should be identical to the trend function we use. 
-    + ACTION: Check sensitivity - perhaps call a +/- 5% trend is stable
-    + ACTION: Runs of longer years than 20 - could increase run to 30 or 100 years
+* Stability issues:  
+    + UPDATE: Run wasn't stable under the stability criteria based on the SOE trend plots  
+    + ACTION: Don't want to base this on looking at a plot.  Could use the ecotrend package which should be identical to the trend function we use.   
+    + ACTION: Check sensitivity - perhaps call a +/- 5% trend is stable  
+    + ACTION: Runs of longer years than 20 - could increase run to 30 or 100 years  
 
-Groups and indicators issues:
-    + UPDATE: Groups done 
-    + ACTION: Indicators need to be picked - use Beth's paper as starting point 
-    + ACTION: Prebal
-    + ACTION: Separate Groups from Indicators and mark Groups as done
+* Groups and indicators issues:  
+    + UPDATE: Groups done   
+    + ACTION: Indicators need to be picked - use Beth's paper as starting point   
+    + ACTION: Prebal  
+    + ACTION: Separate Groups from Indicators and mark Groups as done  
 
 * [diagnostic scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
     + UPDATE: Checklist of stock assessments to get information for
@@ -249,7 +243,7 @@ Groups and indicators issues:
     + ACTION: Put assessments into EDAB branch drive, includes assessment PDF, R scripts, final outputs
     + ACTION: Use tabulizer package in R
     + ACTION: Use length/weight calculator in Andy's mscatch package
-~~~
+
 
 ## 20191009 
 Present:  Rob, Ryan, Andy, Sarah
@@ -275,7 +269,8 @@ Other issues:
 * [catch files](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
     + UPDATE: Rob made the catch file that links functional groups to SVSPP codes and posted its location. Need to write up methods so we can repeat (done manually). Andy created packages for each database in [cfdbs](https://github.com/andybeet/cfdbs); [svdbs](https://github.com/andybeet/svdbs), and [obdbs](https://github.com/andybeet/obdbs), can use these to recreate. 
     + ACTION: Need to apply catch to functional groups. Sarah did this already to determine which species comprise 80% of catch. See [DiagnosticsDoc](https://github.com/NOAA-EDAB/atneus_RM/blob/output_testing/diagnostics/DiagnosticsDoc.Rmd); code snippet is 
-~~~
+
+```
  # need comland, should be able to run similar code as above to get catch and revenue
  # NOTE: THIS FILE NOT TO BE POSTED ON GITHUB DUE TO POTENTIAL CONFIDENTIALITY CONCERNS
  # ask Sean for it
@@ -288,7 +283,7 @@ Other issues:
  comlandts <- merge(comland, spcodes) %>%
    group_by(YEAR, Name) %>%
    summarise_at(SPPLIVMT, sum) 
-~~~
+```
 
 * [long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
     + UPDATE: first long run done, no fishing, slight differences in biology file. will need to document differences and "why" for reviewers if need to change parameters. smaller (half to a third) growth rates with fishing than without, still constant recruitment but did change inverts. estimating higher recruitment
