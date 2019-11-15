@@ -34,19 +34,20 @@ Purpose: Quick status update
     + Milestone: Medium priority, 2 months?
 
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
-    + UPDATE: 
-    + ACTION: Schedule meeting to look at the discussion points
+    + UPDATE: None
+    + ACTION: Schedule meeting to look at the discussion points (Andy B)
     + Milestone: Low immediate priority but will become higher, 2-3 months
 
 * [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
-    + UPDATE: Visualizations available on docs folder
-    + ACTION: 
+    + UPDATE: None
+    + ACTION: Look at what's there and continue working down the list
     + Milestone: High priority, keep working
 
 * [Long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
-    + UPDATE: Visualizations available
+    + UPDATE: None - Done as far as the code
     + ACTION: Get the biology fixed first
     + ACTION: Modify code to be less stringent
+    + ACTION: Split into two separate issues - code for testing vs model parameterization
     + Milestone: High priority, keep working
 
 
