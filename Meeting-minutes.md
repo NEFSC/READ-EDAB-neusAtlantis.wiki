@@ -20,9 +20,8 @@ Purpose: Quick status update
     + Milestone: High priority, finish before next meeting (Rob)
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
-    + UPDATE: Growth too high but stable for a number of species, esp deposit feeders
-    + ACTION: Fix growth
-    + Milestone: High priority, 2-3 weeks
+    + UPDATE: Rescaled MUM and clearance parameters and recruits.  Reserve nitrogen values a lot better but falling.  Some species just didn't grow at all or died out and just getting the forced recruits.. Atlantic states demersal fish, salmon, etc.
+    + Milestone: High priority, next meeting (Ryan)
 
 * [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
     + UPDATE: Everyone's eating deposit feeders
