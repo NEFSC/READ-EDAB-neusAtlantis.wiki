@@ -10,10 +10,9 @@ Purpose: Quick status update
     + Milestone: High priority - continue working
 
 * [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
-    + UPDATE: Regional catch file as one pool across whole region is done.  R script and data file uploaded.
-    + ACTION: Make code more general (start and end dates)
+    + UPDATE: Code is more general with start and end dates
     + ACTION: Need to merge with main repository and close out
-    + Milestone: High priority
+    + Milestone: High priority, 2 weeks 
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
     + UPDATE: Finished - except to update for 1964 start
