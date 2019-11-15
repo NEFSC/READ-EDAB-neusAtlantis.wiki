@@ -12,12 +12,12 @@ Purpose: Quick status update
 * [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
     + UPDATE: Code is more general with start and end dates
     + ACTION: Need to merge with main repository and close out
-    + Milestone: High priority, 2 weeks 
+    + Milestone: High priority, 2 weeks (Rob)
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
     + UPDATE: Finished for global catch, but there are errors in the output with regards to habitat_<fishery> - required length of 11.
     + ACTION: Fix the parameter file to fix the errors.
-    + Milestone: High priority, finish before next meeting
+    + Milestone: High priority, finish before next meeting (Rob)
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
     + UPDATE: Growth too high but stable for a number of species, esp deposit feeders
