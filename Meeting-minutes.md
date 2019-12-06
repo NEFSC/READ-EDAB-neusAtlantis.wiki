@@ -14,13 +14,23 @@ Purpose: Quick status update
     + ACTION: Call/Meetup to get update on what you've been doing and current issues - Ryan/Rob (next week / Tuesday)
     
 * [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
-    + UPDATE: Ryan removed some stuff and needs to be pushed.  
+    + UPDATE: New stuff pushed 
     + ACTION: Look into Docker? (Ryan)  
     + Milestone: High priority - continue working
 
 * [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
     + UPDATE: Noticed some problems with species with the new catch file.
     + ACTION: Need to check the problematic species
+HAL (early on)
+FLA (other flatfish - should not be much catch here, these are mostly non commercial species)
+ANC (probably should not have any removals?)
+GOO (it could be that I need to crank up recruits here, this has always been a problem species)
+INV (invasive species)
+TUN
+BFT
+BIL (no catch)
+FDE (shallow demersal fish like shad, river herring; could be crash related)
+BSB (could be crash related)
     + Milestone: High priority, 2 weeks (Rob)
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
