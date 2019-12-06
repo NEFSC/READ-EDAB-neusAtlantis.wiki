@@ -22,16 +22,16 @@ Purpose: Quick status update
 * [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
     + UPDATE: Noticed some problems with species with the new catch file.
     + ACTION: Need to check the problematic species
-HAL (early on)
-FLA (other flatfish - should not be much catch here, these are mostly non commercial species)
-ANC (probably should not have any removals?)
-GOO (it could be that I need to crank up recruits here, this has always been a problem species)
-INV (invasive species)
-TUN
-BFT
-BIL (no catch)
-FDE (shallow demersal fish like shad, river herring; could be crash related)
-BSB (could be crash related)
+      + HAL - Halibut (early on)
+      + FLA (other flatfish - should not be much catch here, these are mostly non commercial species)
+      + ANC - Anchovies (probably should not have any removals?)
+      + GOO - Goosefish (it could be that I need to crank up recruits here, this has always been a problem species)
+      + INV (invasive species)
+      + TUN - Other tunas
+      + BFT - Bluefin tuna
+      + BIL - Swordfish, marlin, sailfish (no catch)
+      + FDE (shallow demersal fish like shad, river herring; could be crash related)
+      + BSB - Black Seabass (could be crash related)
     + Milestone: High priority, 2 weeks (Rob)
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
