@@ -7,7 +7,7 @@ Purpose: Quick status update
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
 
-    + reactiveAtlantis - diet changing parameters
+    + reactiveAtlantis - diet changing parameters (add link)
 
 * Need to start moving the responsibilities for dealing with Atlantis biology/catch tuning to Rob
     + ACTION: Ryan and Rob run from latest Atlantis parameter files and compare
@@ -54,7 +54,7 @@ BSB (could be crash related)
 
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
     + UPDATE: Meeting scheduled for week of December 9th - how to categorize certain fleet types
-    + ACTION: Schedule meeting to look at the discussion points (Andy B)
+    + ACTION: Develop fleet categorizations based on gear type and location
     + Milestone: Low immediate priority but will become higher, 2-3 months
 
 * [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
