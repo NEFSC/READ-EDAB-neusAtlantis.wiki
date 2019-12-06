@@ -1,3 +1,63 @@
+## 20191206
+
+Purpose: Quick status update
+
+### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
+
+* Need to start moving the responsibilities for dealing with Atlantis biology/catch tuning to Rob
+
+* [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
+    + UPDATE: Ryan removed some stuff and needs to be pushed.  
+    + ACTION: Look into Docker? (Ryan)  
+    + Milestone: High priority - continue working
+
+* [Catch - Whole Region Data](https://github.com/NOAA-EDAB/atneus_RM/issues/5)
+    + UPDATE: Noticed some problems with species with the new catch file.
+    + ACTION: Need to check the problematic species
+    + Milestone: High priority, 2 weeks (Rob)
+
+* [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
+    + UPDATE: Finished for global catch, but there are errors in the output with regards to habitat_<fishery> - required length of 11.
+    + ACTION: Fix the parameter file to fix the errors.
+    + Milestone: High priority, finish before next meeting (Rob)
+
+* [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
+    + UPDATE: Rescaled MUM and clearance parameters and recruits.  Reserve nitrogen values a lot better but falling.  Some species just didn't grow at all or died out and just getting the forced recruits.. Atlantic states demersal fish, salmon, etc.
+    + Milestone: High priority, next meeting (Ryan)
+
+* [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
+    + UPDATE: Rescaled and diet looks better
+    + ACTION: Continue tuning to data, get the data to tune to (Rob)
+    + Milestone: Medium priority, 1-2 months?
+
+* [Biomass - Migration](https://github.com/NOAA-EDAB/atneus_RM/issues/4)
+    + UPDATE: None
+    + ACTION: Get the data to tune to - problematic species that we don't catch in the trawls (Ryan M)
+    + Milestone: Medium priority, 2 months?
+
+* [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
+    + UPDATE: None
+    + ACTION: Schedule meeting to look at the discussion points (Andy B)
+    + Milestone: Low immediate priority but will become higher, 2-3 months
+
+* [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
+    + UPDATE: None
+    + ACTION: Look at what's there and continue working down the list
+    + Milestone: High priority, keep working
+
+* [Long term stability](https://github.com/NOAA-EDAB/atneus_RM/issues/13)
+    + UPDATE: None - Done as far as the code
+    + ACTION: Get the biology fixed first
+    + ACTION: Modify code to be less stringent
+    + ACTION: Split into two separate issues - code for testing vs model parameterization
+    + Milestone: High priority, keep working
+
+* [Get Joe involved]
+    + UPDATE: Probably starting Monday
+    + ACTION: Get his e-mail and invite to next meeting
+
+LAST MEETING -- LAST MEETING
+
 ## 20191115
 
 Purpose: Quick status update
