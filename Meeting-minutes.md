@@ -1,5 +1,8 @@
 ## 20191206
 
+Present: Scott, Sarah, Andy, Joe C, Ryan, Rob 
+Apologies: Sean
+
 Purpose: Quick status update
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
