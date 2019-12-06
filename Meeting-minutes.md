@@ -34,12 +34,12 @@ BSB (could be crash related)
     + Milestone: High priority, 2 weeks (Rob)
 
 * [Catch File Parameterization](https://github.com/NOAA-EDAB/atneus_RM/issues/6)
-    + UPDATE: Finished for global catch, but there are errors in the output with regards to habitat_<fishery> - required length of 11.
+    + UPDATE: Finished for global catch, but there are errors in the output with regards to habitat_<fishery> - required length of 11 (Rob)
     + ACTION: Fix the parameter file to fix the errors.
     + Milestone: High priority, finish before next meeting (Rob)
 
 * [Biomass - Growth](https://github.com/NOAA-EDAB/atneus_RM/issues/2)
-    + UPDATE: Rescaled MUM and clearance parameters and recruits.  Reserve nitrogen values a lot better but falling.  Some species just didn't grow at all or died out and just getting the forced recruits.. Atlantic states demersal fish, salmon, etc.
+    + UPDATE: Rescaling species with new catch file
     + Milestone: High priority, next meeting (Ryan)
 
 * [Biomass - Diet](https://github.com/NOAA-EDAB/atneus_RM/issues/3)
@@ -53,7 +53,7 @@ BSB (could be crash related)
     + Milestone: Medium priority, 2 months?
 
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
-    + UPDATE: None
+    + UPDATE: Meeting scheduled for week of December 9th - how to categorize certain fleet types
     + ACTION: Schedule meeting to look at the discussion points (Andy B)
     + Milestone: Low immediate priority but will become higher, 2-3 months
 
