@@ -1,6 +1,7 @@
 ## 20191206
 
 Present: Scott, Sarah, Andy, Joe C, Ryan, Rob 
+
 Apologies: Sean
 
 Purpose: Quick status update
