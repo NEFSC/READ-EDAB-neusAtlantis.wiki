@@ -8,7 +8,7 @@ Purpose: Quick status update
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
 
-    + reactiveAtlantis - diet changing parameters (add link)
+    + [reactiveAtlantis](https://github.com/Atlantis-Ecosystem-Model/ReactiveAtlantis) - diet changing parameters (add link)
 
 * Need to start moving the responsibilities for dealing with Atlantis biology/catch tuning to Rob
     + ACTION: Ryan and Rob run from latest Atlantis parameter files and compare
