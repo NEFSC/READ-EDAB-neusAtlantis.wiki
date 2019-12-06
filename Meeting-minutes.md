@@ -111,12 +111,12 @@ Purpose: Quick status update
     + Milestone: Medium priority, 2 months?
 
 * [Decision on Fleet Structure](https://github.com/NOAA-EDAB/atneus_RM/issues/9)
-    + UPDATE: None
-    + ACTION: Schedule meeting to look at the discussion points (Andy B)
+    + UPDATE: Meeting scheduled.
     + Milestone: Low immediate priority but will become higher, 2-3 months
 
 * [Develop QA/output testing scripts](https://github.com/NOAA-EDAB/atneus_RM/issues/10)
-    + UPDATE: None
+    + UPDATE: Works with new repository name
+    + UPDATE: Folded in calibration criteria from Pathybridge's paper.
     + ACTION: Look at what's there and continue working down the list
     + Milestone: High priority, keep working
 
@@ -128,8 +128,9 @@ Purpose: Quick status update
     + Milestone: High priority, keep working
 
 * [Get Joe involved]
-    + UPDATE: Probably starting Monday
-    + ACTION: Get his e-mail and invite to next meeting
+    + UPDATE: Got Joe involved
+    + UPDATE: Joe B unable to get run with latest version
+    + ACTION: Get everyone on same version running with latest NEUS parameterization
 
 ## 20191106
 
