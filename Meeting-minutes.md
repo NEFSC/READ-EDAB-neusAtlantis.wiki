@@ -7,8 +7,12 @@ Purpose: Quick status update
 
 ### Status update for [issues](https://github.com/NOAA-EDAB/atneus_RM/issues) (3 minutes per issue)
 
-* Need to start moving the responsibilities for dealing with Atlantis biology/catch tuning to Rob
+    + reactiveAtlantis - diet changing parameters
 
+* Need to start moving the responsibilities for dealing with Atlantis biology/catch tuning to Rob
+    + ACTION: Ryan and Rob run from latest Atlantis parameter files and compare
+    + ACTION: Call/Meetup to get update on what you've been doing and current issues - Ryan/Rob (next week / Tuesday)
+    
 * [clean up shop](https://github.com/NOAA-EDAB/atneus_RM/issues/11)
     + UPDATE: Ryan removed some stuff and needs to be pushed.  
     + ACTION: Look into Docker? (Ryan)  
