@@ -2,6 +2,6 @@ The repo contains data, code, parameter files associated with running Atlantis i
 
 * [Diagnostics](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/diagnostics) folder contains R code and data files to diagnose if a model run is meeting defined [performance and review criteria](https://github.com/NOAA-EDAB/neus-atlantis/wiki)
 
-* [R] folder contains R code to ...
+* [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder contains R code to ...
 
 * 
