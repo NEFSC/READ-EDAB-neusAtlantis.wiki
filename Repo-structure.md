@@ -1,6 +1,6 @@
 The repo contains data, code, parameter files associated with running Atlantis in the Northeast United States (NEUS). The repo is structured in the following way:
 
-* [currentVersion](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/currentVersion) folder contains the files required to run the current stable version of Atlantis. No more, no less!
+* [currentVersion](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/currentVersion) folder contains the files required to run the current stable version of Atlantis.
 
 * [testing](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/testing) folder is a testing environment used by our NEFSC Atlantis developers. 
 
