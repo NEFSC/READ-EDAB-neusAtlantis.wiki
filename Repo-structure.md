@@ -10,5 +10,4 @@ The repo contains data, code, parameter files associated with running Atlantis i
 
 * [docs](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/docs) folder contains files used to host the NEUS-Atlantis site (for future development)
 
-* [output](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/output) folder contains images files displaying the characteristics of the current stable version of Atlantis
 
