@@ -17,5 +17,5 @@
 **Documentation**
 
 * [Repo structure](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Repo-structure)
-* [Meeting Minutes](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Meeting-minutes)
-* [Model Development](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Documentation)
+* [Meeting minutes](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Meeting-minutes)
+* [Model development](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Documentation)
