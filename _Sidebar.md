@@ -8,7 +8,7 @@
 * [Functional groups](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Functional-Groups)
 * [Spatial extent]()
 
-** Model criteria **
+**Model criteria**
 
 * [Modeling standards](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Modeling-standards)
 * [Stability](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Model-stabilizes-for-the-last-~20-years-of-an-unfished,-unperturbed-80-100-year-run)
