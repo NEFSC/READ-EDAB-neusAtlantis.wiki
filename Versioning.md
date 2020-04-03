@@ -1,8 +1,6 @@
 Versioning in Atlantis follows standard practices:
 
-**\<major\>.\<minor\>.\<patch\>.\<dev\>**
-
-where \<dev> (in development) is at least 9000
+# **\<major>.\<minor>.\<patch>-\<dev>**
 
 Each increment is defined as follows:
 
@@ -25,4 +23,14 @@ A major release is used for changes that are not backward compatible. Changes th
 * Box structure changes
 * Functional group changes
 * Addition of New module (???)
+
+### \<dev\> e.g. 1.5.3-9000
+A dev change is one that hasn't been released. It is a change that is still in development. These changes can be any of the above mentioned changes. However the type of change will determine the next full release. 
+
+All version and development updates are documented in [news.md]()
+
+For more info on semantic versioning ([semver.org](https://semver.org/))
+
+
+
 
