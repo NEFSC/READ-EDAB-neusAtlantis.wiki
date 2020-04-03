@@ -9,7 +9,7 @@ A patch is used to fix bugs or make minor changes. No new features are added und
 
 For Atlantis these equate to:
 * Parameter changes
-* Processing script changes
+* Processing (pre/post) R script changes/additions
 
 ### \<minor\> e.g. from 1.5.4 - 1.6.0
 A minor release is used when new features have been added that are backward compatible.
