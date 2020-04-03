@@ -27,7 +27,7 @@ A major release is used for changes that are not backward compatible. Changes th
 ### \<dev\> e.g. 1.5.3-9000
 A dev change is one that hasn't been released. It is a change that is still in development. These changes can be any of the above mentioned changes. However the type of change will determine the next full release. 
 
-All version and development updates are documented in [news.md]()
+All version and development updates are documented in [news.md](https://github.com/NOAA-EDAB/neus-atlantis/blob/master/news.md) with associated pull request numbers
 
 For more info on semantic versioning ([semver.org](https://semver.org/))
 
