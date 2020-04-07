@@ -6,7 +6,7 @@
 
 * [Fleets](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Fleets)
 * [Functional groups](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Functional-Groups)
-* [Spatial extent]()
+* [Spatial extent](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Spatial-extent-of-model)
 
 **Model Criteria**
 
