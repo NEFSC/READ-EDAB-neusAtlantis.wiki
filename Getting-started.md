@@ -2,8 +2,9 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 
 ## Setup
 
-* Request access to [Atlantis wiki](https://confluence.csiro.au/display/Atlantis/) and to the [google-group](https://groups.google.com/forum/#!forum/atlantis-ecosystem-model) by sending an email to atlantis@csiro.au. You will be provided a user name and password.
-* Log in to the wiki. Sign and send a copy of the license to receive access to the code base.
+* Request access to [Atlantis wiki](https://confluence.csiro.au/display/Atlantis/) and to the [google-group](https://groups.google.com/forum/#!forum/atlantis-ecosystem-model) by sending an email to atlantis@csiro.au. You will be provided a user name and password to access the wiki.
+* Log in to the wiki. Print, sign, scan, and email a copy of the license to CSIRO to receive access to the code base.
+* You will be emailed a link to the code base section with instructions on how to get the latest model version or any previous revision you'd like.
 
 
 
