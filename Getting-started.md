@@ -6,6 +6,7 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 * Log in to the wiki. Print, sign, scan, and email a copy of the license to CSIRO to receive access to the code base.
 * You will be emailed a link to the code base section with instructions on how to get the latest model version or any previous revision you'd like. The code is in a subversion repository.
 * Windows users have to option to install an application (TortoiseSVN) to checkout the code. This is recommended for people not familiar with subversion. Others (including mac, linux users) will use command line svn commands. There are instruction in the wiki on how to checkout the code using either option.
+* You may also require permissions to access the SVN repository
 
 
 
