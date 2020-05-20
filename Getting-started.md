@@ -2,11 +2,17 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 
 ## Setup
 
+### Permissions to access code
+
 * Request access to [Atlantis wiki](https://confluence.csiro.au/display/Atlantis/) and to the [google-group](https://groups.google.com/forum/#!forum/atlantis-ecosystem-model) by sending an email to atlantis@csiro.au. You will be provided a user name and password to access the wiki.
 * Log in to the wiki. Print, sign, scan, and email a copy of the license to CSIRO to receive access to the code base.
 * You will be emailed a link to the code base section with instructions on how to get the latest model version or any previous revision you'd like. The code is in a subversion repository.
-* Windows users have to option to install an application (TortoiseSVN) to checkout the code. This is recommended for people not familiar with subversion. Others (including mac, linux users) will use command line svn commands. There are instruction in the wiki on how to checkout the code using either option.
-* You may also require permissions to access the SVN repository
+* Windows users have to option to install an application (TortoiseSVN) to checkout the code. This is recommended for people not familiar with subversion. Others (including mac, linux users) will use command line svn commands. There are instruction in the wiki on how to [checkout the code](https://confluence.csiro.au/display/Atlantis/Getting+the+source+code) using either option.
+* Permissions to access the SVN repository should use the same credentials as provided to access the wiki
+
+### Installing, compiling, running the code
+
+* At this point you have two options, build and run atlantis inside a docker container, or build and run atlantis locally.
 
 
 
