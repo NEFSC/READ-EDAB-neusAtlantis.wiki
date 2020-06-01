@@ -14,7 +14,17 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 
 * At this point you have two options, build and run atlantis inside a docker container, or build and run atlantis locally.
 
+#### Using Docker containers
 
+* On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. There are two files `Makefile` and `Dockerfile` used to get atlantis running inside a docker container
+* Build the docker image, type
+
+    > make build
+
+This will take 10-15 mins to build the image. 
+* Now to run the image, type:
+
+    > docker run -it <image_id> bash
 
 
 
