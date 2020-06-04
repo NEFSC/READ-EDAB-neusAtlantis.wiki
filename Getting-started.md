@@ -9,6 +9,7 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 * You will be emailed a link to the code base section with instructions on how to get the latest model version or any previous revision you'd like. The code is in a subversion repository.
 * Windows users have to option to install an application (TortoiseSVN) to checkout the code. This is recommended for people not familiar with subversion. Others (including mac, linux users) will use command line svn commands. There are instruction in the wiki on how to [checkout the code](https://confluence.csiro.au/display/Atlantis/Getting+the+source+code) using either option.
 * Permissions to access the SVN repository should use the same credentials as provided to access the wiki
+* All versions of the code contain an *example* folder containing files to test your Atlantis setup
 
 ### Installing, compiling, running the code
 
