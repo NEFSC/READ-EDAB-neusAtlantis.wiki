@@ -65,3 +65,15 @@ This creates an image called `atlantis_docker`
 
     > ./run_LINUX.sh
 
+* The output folder is specified as the last argument to the command in `run_LINUX.sh`. You can navigate to this folder inside the container and view its contents
+
+    > cd outputFolderName
+    >
+    > ls
+
+* To copy all contents of this folder to your local machine, open an additional Windows PowerShell window, navigate to the folder where you'd like contents copied to then type
+
+    > docker cp <container_id>:/app/model/outputFolderName .
+
+Replace <container_id> with the 12 digit container id. (The dot indicates *this folder*, the folder you are currently inside on your local machine)
+
