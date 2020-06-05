@@ -64,6 +64,11 @@ This creates an image called `atlantis_docker`
 * Run Atlantis inside the container
 
     > ./run_LINUX.sh
+    >
+    > or run the following lines separately
+    >
+    > find /app/model -type f | xargs dos2unix
+    > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d outputFolder
 
 * The output folder is specified as the last argument to the command in `run_LINUX.sh`. You can navigate to this folder inside the container and view its contents
 
