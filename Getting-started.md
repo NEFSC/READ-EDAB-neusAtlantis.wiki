@@ -50,7 +50,8 @@ This confirms you are able to run atlantis inside a container.
 
 * Clone this repository and create a folder in the root directory called `atlantisCode`
 * Ensure that you get the appropriate revision of Atlantis (from the SVN repo) required to run NEUS-Atlantis (NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases))
-* Copy all of the source code from the SVN repo into `atlantisCode` folder
+* Copy all of the source code from the SVN repo into `atlantisCode` folder (just the contents of the `atlantis` folder)
+* Copy the `.svn` folder into the root directory
 * Open Windows PowerShell and navigate to the root directory of the cloned repo
 * Build the docker image using the `dockerfile` (already present in the root) using the following command:
 
