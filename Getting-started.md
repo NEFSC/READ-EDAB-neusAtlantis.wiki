@@ -71,15 +71,15 @@ This creates an image called `atlantis_docker`
     >
     > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d outputFolder
 
-* The output folder is specified as the last argument to the command in `run_LINUX.sh`. You can navigate to this folder inside the container and view its contents
+* The output folder is specified as the last argument to the command in `run_LINUX.sh`. You can navigate to this folder inside the container and view its contents (From the previous step this is `outputFolder`)
 
-    > cd outputFolderName
+    > cd outputFolder
     >
     > ls
 
 * To copy all contents of this folder to your local machine, open an additional Windows PowerShell window, navigate to the folder where you'd like contents copied to then type
 
-    > docker cp <container_id>:/app/model/outputFolderName .
+    > docker cp <container_id>:/app/model/outputFolder .
 
 Replace <container_id> with the 12 digit container id. (The dot indicates *this folder*, the folder you are currently inside on your local machine)
 
