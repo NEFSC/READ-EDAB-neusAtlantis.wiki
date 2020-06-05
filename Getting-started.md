@@ -38,8 +38,10 @@ WORKDIR /app/model
 This will take 10-15 mins to build the image. 
 * Now to run the image, type:
 
-    > docker run -it <image_id> bash
+    > docker run atlantis_docker
 
-
+You will see a lot of output printed to the terminal. No errors should be returned.
+This confirms you are able to run atlantis inside a container.
 
 ## Running NEUS-Atlantis 
+
