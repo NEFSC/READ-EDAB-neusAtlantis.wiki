@@ -17,14 +17,23 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 
 #### Using Docker containers
 
-* On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. There are two files `Makefile` and `Dockerfile` used to get atlantis running inside a docker container
+* On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Delete the `.dockerignore` file if present. Edit the `Dockerfile` to contain the following:
+
+```
+FROM debian:jessie
+RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
+
+COPY .svn /app/.svn
+COPY atlantis /app/atlantis
+COPY example /app/model
+
+RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
+WORKDIR /app/model
+```
+
 * Build the docker image, type
 
-    > make build 
-    >
-    > or
-    >
-    > docker build -t <image_name>
+    > docker build -t atlantis_docker .
 
 This will take 10-15 mins to build the image. 
 * Now to run the image, type:
