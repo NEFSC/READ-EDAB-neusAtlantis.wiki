@@ -17,6 +17,7 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 
 #### Using Docker containers
 
+* You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
 * On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Delete the `.dockerignore` file if present. Edit the `Dockerfile` to contain the following:
 
 ```
