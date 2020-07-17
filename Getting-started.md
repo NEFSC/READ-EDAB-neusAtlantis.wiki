@@ -48,7 +48,7 @@ This confirms you are able to run atlantis inside a container.
 
 You will first need to install  
 * Visual Studio C++ 2010 Express Edition
-* NetCDF 4
+* NetCDF4 (+DAP) which includes dependencies
 
 both of which can be found on the [atlantis](https://confluence.csiro.au/display/Atlantis/Building+under+windows) wiki
 
