@@ -44,6 +44,16 @@ This will take 10-15 mins to build the image.
 You will see a lot of output printed to the terminal. No errors should be returned.
 This confirms you are able to run atlantis inside a container.
 
+#### Local machine
+
+You will first need to install  
+* Visual Studio C++ 2010 Express Edition
+* NetCDF 4
+
+both of which can be found on the [atlantis](https://confluence.csiro.au/display/Atlantis/Building+under+windows) wiki
+
+
+
 ## Running NEUS-Atlantis 
 
 ### Using Docker containers
