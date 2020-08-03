@@ -11,11 +11,11 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 * Permissions to access the SVN repository should use the same credentials as provided to access the wiki
 * All versions of the code contain an *example* folder containing files to test your Atlantis setup
 
-### Installing, compiling, running the code
+## Installing and compiling the code
 
 * At this point you have two options, build and run atlantis inside a docker container, or build and run atlantis locally.
 
-#### Using Docker containers
+### Using Docker containers
 
 * You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
 * On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Delete the `.dockerignore` file if present. Edit the `Dockerfile` to contain the following:
@@ -44,7 +44,7 @@ This will take 10-15 mins to build the image.
 You will see a lot of output printed to the terminal. No errors should be returned.
 This confirms you are able to run atlantis inside a container.
 
-#### Local machine
+### Local machine
 
 You will first need to install  
 * Visual Studio C++ 2010 Express Edition
