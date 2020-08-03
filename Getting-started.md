@@ -50,8 +50,15 @@ You will first need to install
 * Visual Studio C++ 2010 Express Edition
 * NetCDF4 (+DAP) which includes dependencies
 
-both of which can be found on the [atlantis](https://confluence.csiro.au/display/Atlantis/Building+under+windows) wiki
+both of which can be found on the [atlantis](https://confluence.csiro.au/display/Atlantis/Building+under+windows) wiki.
 
+To build the source code
+
+* Open the `atlantis_VS2010.sln` file in Visual Studio C++ 2010
+* Right click on "solution atlantis_VS2020"
+* Select "Build solution" or hit F7
+
+The build process should show all projects succeeding and 0 failing. If you see errors please visit the [wiki](https://confluence.csiro.au/display/Atlantis/Building+under+windows). There are a list of common build errors with [fixes]()
 
 
 ## Running NEUS-Atlantis 
@@ -95,3 +102,15 @@ This creates an image called `atlantis_docker`
 
 Replace <container_id> with the 12 digit container id. (The dot indicates *this folder*, the folder you are currently inside on your local machine)
 
+### Local machine
+
+* Open up windows powershell
+* Navigate to `currentVersion` folder inside the `neus-atlantis` repo.
+* Enter the following:
+
+> .\atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1>1a.junk 2>2a.junk
+>
+
+* Alternatively you can run the batch file `run_command.sh`
+
+Note: replace `outputFolder` with the full path to where output from the model should be saved
