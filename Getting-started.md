@@ -105,12 +105,12 @@ Replace <container_id> with the 12 digit container id. (The dot indicates *this 
 ### Local machine
 
 * Open up windows powershell
-* Navigate to `currentVersion` folder inside the `neus-atlantis` repo.
+* Navigate to `currentVersion` directory inside the `neus-atlantis` repo.
 * Enter the following:
 
 > .\atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1>1a.junk 2>2a.junk
 >
 
-* Alternatively you can run the batch file `run_command.sh`
+* Alternatively you can run the batch file `run_command.sh` found in the `currentVersion` directory
 
 Note: replace `outputFolder` with the full path to where output from the model should be saved
