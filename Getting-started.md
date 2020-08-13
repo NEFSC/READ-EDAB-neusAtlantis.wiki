@@ -18,7 +18,7 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 ### Using Docker containers
 
 * You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
-* On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Delete the `.dockerignore` file if present. Edit the `Dockerfile` to contain the following:
+* On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
 
 ```
 FROM debian:jessie
@@ -26,23 +26,18 @@ RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev
 
 COPY .svn /app/.svn
 COPY atlantis /app/atlantis
-COPY example /app/model
 
 RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
 WORKDIR /app/model
+
+CMD ./RunAtlantis.sh
 ```
 
 * Build the docker image, type
 
     > docker build -t atlantis_docker .
 
-This will take 10-15 mins to build the image. 
-* Now to run the image, type:
-
-    > docker run atlantis_docker
-
-You will see a lot of output printed to the terminal. No errors should be returned.
-This confirms you are able to run atlantis inside a container.
+Don't forget to type the period! This will take 10-15 mins to build the image. 
 
 ### Local machine
 
@@ -76,31 +71,20 @@ The build process should show all projects succeeding and 0 failing. If you see 
 
 This creates an image called `atlantis_docker`
 
-* Run the docker image and enter the container
+* Run the container and export model output to folder
 
-    > docker run -it atlantis_docker bash
+    > docker run -v Full_Path_to_model_code:/app/model atlantis_docker
+    
+This will mount the model files to the app/model directory in the container. The model will run and the outpu will be exported to the folder name defined in the Run_Atlantis.sh shell script
 
-* Run Atlantis inside the container
+* Contents of RunAtlantis.sh script
 
-    > ./run_LINUX.sh
-    >
-    > or run the following lines separately
-    >
     > find /app/model -type f | xargs dos2unix
     >
     > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d outputFolder
 
-* The output folder is specified as the last argument to the command in `run_LINUX.sh`. You can navigate to this folder inside the container and view its contents (From the previous step this is `outputFolder`)
+The first line deals with line ending issues. It converts all windows line endings (in the files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified as the last argument to the command. It this case it is called `outputFolder` 
 
-    > cd outputFolder
-    >
-    > ls
-
-* To copy all contents of this folder to your local machine, open an additional Windows PowerShell window, navigate to the folder where you'd like contents copied to then type
-
-    > docker cp <container_id>:/app/model/outputFolder .
-
-Replace <container_id> with the 12 digit container id. (The dot indicates *this folder*, the folder you are currently inside on your local machine)
 
 ### Local machine
 
