@@ -9,13 +9,17 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 * You will be emailed a link to the code base section with instructions on how to get the latest model version or any previous revision you'd like. The code is in a subversion repository.
 * Windows users have to option to install an application (TortoiseSVN) to checkout the code. This is recommended for people not familiar with subversion. Others (including mac, linux users) will use command line svn commands. There are instruction in the wiki on how to [checkout the code](https://confluence.csiro.au/display/Atlantis/Getting+the+source+code) using either option.
 * Permissions to access the SVN repository should use the same credentials as provided to access the wiki
-* All versions of the code contain an *example* folder containing files to test your Atlantis setup
+* All versions of the code contain an *example* folder containing files to test your Atlantis setup. We will use this *example* in the instructions below
 
-## Installing and compiling the code
+Setting up atlantis is slightly different depending on the platform you are using.
 
-* At this point you have two options, build and run atlantis inside a docker container, or build and run atlantis locally.
 
-### Using Docker containers
+* [Docker on windows](#docker-on-a-windows-machine)
+* [Docker on Linux server](#docker-on-a-linux-server)
+* [Windows desktop](#windows-desktop)
+
+
+### Docker on a windows machine
 
 * You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
 * On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
@@ -39,9 +43,15 @@ CMD ./RunAtlantis.sh
 
 Don't forget to type the period! This will take 10-15 mins to build the image. 
 
-### Local machine
+
+
+
+## Docker on a Linux server
+
+## Windows desktop
 
 You will first need to install  
+
 * Visual Studio C++ 2010 Express Edition
 * NetCDF4 (+DAP) which includes dependencies
 
@@ -53,44 +63,17 @@ To build the source code
 * Right click on "solution atlantis_VS2020"
 * Select "Build solution" or hit F7
 
-The build process should show all projects succeeding and 0 failing. If you see errors please visit the [wiki](https://confluence.csiro.au/display/Atlantis/Building+under+windows). There are a list of common build errors with [fixes]()
-
-
-## Running NEUS-Atlantis 
-
-### Using Docker containers
-
-* Clone this repository and create a folder in the root directory called `atlantisCode`
-* Ensure that you get the appropriate revision of Atlantis (from the SVN repo) required to run NEUS-Atlantis (NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases))
-* Copy all of the source code from the SVN repo into `atlantisCode` folder (just the contents of the `atlantis` folder)
-* Copy the `.svn` folder into the root directory
-* Open Windows PowerShell and navigate to the root directory of the cloned repo
-* Build the docker image using the `dockerfile` (already present in the root) using the following command:
-
-    > docker build -t atlantis_docker .
-
-This creates an image called `atlantis_docker`
-
-* Run the container and export model output to folder
-
-    > docker run -v Full_Path_to_model_code:/app/model atlantis_docker
-    
-This will mount the model files to the app/model directory in the container. The model will run and the outpu will be exported to the folder name defined in the Run_Atlantis.sh shell script
-
-* Contents of RunAtlantis.sh script
-
-    > find /app/model -type f | xargs dos2unix
-    >
-    > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d outputFolder
-
-The first line deals with line ending issues. It converts all windows line endings (in the files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified as the last argument to the command. It this case it is called `outputFolder` 
-
-
-### Local machine
+The build process should show all projects succeeding and 0 failing. If you see errors please visit the [wiki](https://confluence.csiro.au/display/Atlantis/Building+under+windows). There are a list of common build errors with [fixes](https://confluence.csiro.au/display/Atlantis/Common+Windows+Build+Errors). Once the build process is a success:
 
 * Open up windows powershell
-* Navigate to `currentVersion` directory inside the `neus-atlantis` repo.
+* Navigate to `example` directory inside the repository files you downloaded
 * Enter the following:
+
+>   ./atlantismain -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d out
+
+
+
+
 
 > .\atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1>1a.junk 2>2a.junk
 >
@@ -98,3 +81,4 @@ The first line deals with line ending issues. It converts all windows line endin
 * Alternatively you can run the batch file `run_command.sh` found in the `currentVersion` directory
 
 Note: replace `outputFolder` with the full path to where output from the model should be saved
+
