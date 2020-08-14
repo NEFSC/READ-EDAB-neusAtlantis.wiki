@@ -2,10 +2,11 @@
 
 * [Home](https://github.com/NOAA-EDAB/neus-atlantis/wiki/)
 * [Getting started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started)
+* [Run NEUS Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 
 **Model Components**
 
-* [Running Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-Atlantis)
+
 * [Fleets](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Fleets)
 * [Functional groups](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Functional-Groups)
 * [Spatial extent](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Spatial-extent-of-model)
