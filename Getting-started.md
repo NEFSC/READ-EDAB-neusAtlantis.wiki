@@ -90,6 +90,7 @@ The build process should show all projects succeeding and 0 failing. If you see 
 
 >   ./atlantismain -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d out
 
+* The example model should run and output will be saved in `example\out`
 
 
 
