@@ -83,9 +83,9 @@ To build the source code
 
 The build process should show all projects succeeding and 0 failing. If you see errors please visit the [wiki](https://confluence.csiro.au/display/Atlantis/Building+under+windows). There are a list of common build errors with [fixes](https://confluence.csiro.au/display/Atlantis/Common+Windows+Build+Errors). Once the build process is a success:
 
-* Copy the atlantismain executable from `atlantismain/atlantis/Debug` to the `example` folder
+* Copy the atlantismain executable (`atlantismain.exe`) from `atlantismain/atlantis/Debug` to the `example` folder
 * Open up windows powershell
-* Navigate to `example` directory inside the repository files you downloaded
+* Navigate to `example` directory
 * Enter the following:
 
 >   ./atlantismain -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d out
