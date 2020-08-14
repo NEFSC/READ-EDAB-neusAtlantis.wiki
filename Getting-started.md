@@ -11,7 +11,7 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 * Permissions to access the SVN repository should use the same credentials as provided to access the wiki
 * All versions of the code contain an *example* folder containing files to test your Atlantis setup. We will use this *example* in the instructions below
 
-Setting up atlantis is slightly different depending on the platform you are using.
+Note: Setting up atlantis is slightly different depending on the platform you are using.
 
 
 * [Docker on windows](#docker-on-a-windows-machine)
@@ -55,13 +55,20 @@ This will mount the model files to the app/model directory in the container. The
     >
     > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
 
-The first line deals with line ending issues. It converts all windows line endings (in the files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. It this case it is called `outputFolder`. The other file names (.prm,csv,nc) are input files all found in the `example` folder
+The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm,csv,nc) are input files all found in the `example` folder
+
 
 ## Docker on a Linux server
 
+Docker is installed on `mars` server. You will need permissions to access the server. Your username will also need to be added to the docker group so you can access the daemon. Contact ITD.
+
+
+
+
+
 ## Windows desktop
 
-You will first need to install  
+You will first need to install
 
 * Visual Studio C++ 2010 Express Edition
 * NetCDF4 (+DAP) which includes dependencies
@@ -76,6 +83,7 @@ To build the source code
 
 The build process should show all projects succeeding and 0 failing. If you see errors please visit the [wiki](https://confluence.csiro.au/display/Atlantis/Building+under+windows). There are a list of common build errors with [fixes](https://confluence.csiro.au/display/Atlantis/Common+Windows+Build+Errors). Once the build process is a success:
 
+* Copy the atlantismain executable from `atlantismain/atlantis/Debug` to the `example` folder
 * Open up windows powershell
 * Navigate to `example` directory inside the repository files you downloaded
 * Enter the following:
@@ -85,11 +93,4 @@ The build process should show all projects succeeding and 0 failing. If you see 
 
 
 
-
-> .\atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1>1a.junk 2>2a.junk
->
-
-* Alternatively you can run the batch file `run_command.sh` found in the `currentVersion` directory
-
-Note: replace `outputFolder` with the full path to where output from the model should be saved
 

@@ -21,7 +21,7 @@ This creates an image called `atlantis_docker`
 
     > docker run -v Full_Path_to_currentVersion_folder:/app/model atlantis_docker
     
-This will mount the model files to the app/model directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `currntVersion` folder
+This will mount the model files to the app/model directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `currentVersion` folder
 
 * Contents of `RunAtlantis.sh` script
 
@@ -29,14 +29,23 @@ This will mount the model files to the app/model directory in the container. The
     >
     > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d outputFolder
 
-The first line deals with line ending issues. It converts all windows line endings (in the files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified as the last argument to the command. It this case it is called `outputFolder` 
+The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm,csv,nc) are input files all found in the `currentVersion` folder
 
+* There are a suite of scripts in the [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder of this repo to process the output.
 
 ## Running in docker on server
 
 
 
 ## running on windows locally
+
+
+> ./atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1>1a.junk 2>2a.junk
+>
+
+* Alternatively you can run the batch file `run_command.sh` found in the `currentVersion` directory
+
+Note: replace `outputFolder` with the full path to where output from the model should be saved
 
 
 ### 2019 run structure
