@@ -1,4 +1,4 @@
-There are several steps to be followed to get NEUS-Atlantis up and running on your machine. If you already have Atlantis running on your machine you can skip to [Running NEUS-Atlantis](#running-neus-atlantis) section
+There are several steps to be followed to get NEUS-Atlantis up and running on your machine. If you already have Atlantis running on your machine you can skip to [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis) section
 
 ## Setup
 
