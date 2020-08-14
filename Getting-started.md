@@ -22,7 +22,7 @@ Setting up atlantis is slightly different depending on the platform you are usin
 ### Docker on a windows machine
 
 * You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
-* On windows, open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
+* Open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
 
 ```
 FROM debian:jessie
@@ -43,8 +43,19 @@ CMD ./RunAtlantis.sh
 
 Don't forget to type the period! This will take 10-15 mins to build the image. 
 
+* Run the image
 
+    > docker run -v full_path_to_example:/app/model atlantis_docker
+    
+This will mount the model files to the app/model directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `example` folder
 
+* Contents of `RunAtlantis.sh` script
+
+    > find /app/model -type f | xargs dos2unix
+    >
+    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
+
+The first line deals with line ending issues. It converts all windows line endings (in the files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. It this case it is called `outputFolder`. The other file names (.prm,csv,nc) are input files all found in the `example` folder
 
 ## Docker on a Linux server
 

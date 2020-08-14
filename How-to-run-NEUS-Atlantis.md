@@ -19,7 +19,7 @@ This creates an image called `atlantis_docker`
 
 * Run the container and export model output to folder
 
-    > docker run -v Full_Path_to_model_files/currentVersion:/app/model atlantis_docker
+    > docker run -v Full_Path_to_currentVersion_folder:/app/model atlantis_docker
     
 This will mount the model files to the app/model directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `currntVersion` folder
 
