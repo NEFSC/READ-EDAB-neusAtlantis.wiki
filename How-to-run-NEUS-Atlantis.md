@@ -1,0 +1,73 @@
+Before you attempt run NEUS-Atlantis please ensure that the example model is running on your desired platform. Please make sure you have followed the instructions in [Getting Started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started) before you read further. The example program will run in seconds, NEUS-Atlantis may take 10-12 hours.
+
+## Setup
+
+* Clone this repository and create a folder in the root directory called `atlantisCode`
+* Ensure that you get the appropriate revision of Atlantis (from the SVN repo) required to run NEUS-Atlantis (NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases))
+* Copy all of the source code from the SVN repo into `atlantisCode` folder (just the contents of the `atlantis` folder)
+* Copy the `.svn` folder into the root directory
+
+## Running in docker locally (windows)
+
+* Start docker desktop (This will require elevated access)
+* Open Windows PowerShell and navigate to the root directory of the cloned repo
+* Build the docker image using the `dockerfile` (already present in the root) using the following command:
+
+    > docker build -t atlantis_docker .
+
+This creates an image called `atlantis_docker`
+
+* Run the container and export model output to folder
+
+    > docker run -v Full_Path_to_model_files/currentVersion:/app/model atlantis_docker
+    
+This will mount the model files to the app/model directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `currntVersion` folder
+
+* Contents of `RunAtlantis.sh` script
+
+    > find /app/model -type f | xargs dos2unix
+    >
+    > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d outputFolder
+
+The first line deals with line ending issues. It converts all windows line endings (in the files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified as the last argument to the command. It this case it is called `outputFolder` 
+
+
+## Running in docker on server
+
+
+
+## running on windows locally
+
+
+### 2019 run structure
+
+Includes fishing, last updated 20190917
+
+#### Under windows:
+   atlantismain\_6456 -i RMinit4\_2019.nc 0 -o
+    atneus\_v15\_test2008hydro\_20180208.nc -r
+    at\_run\_neus\_v15\_RM\_scale\_0503.prm -f
+    at\_force\_neus\_v15\_DE\_WIN\_RM\_newHydro\_highnuts.prm -p
+    at\_physics\_nuts\_neus\_v15\_DE\_eddys.prm -b
+    at\_biol\_neus\_v15\_scaled\_diet\_20181126\_2.prm -h
+    at\_harvest\_neus\_v15\_FC\_RG\_5\_16\_19.prm -e
+    at\_economics\_neus\_DE\_New.prm -s NeusGroups\_v15\_unix\_RM.csv -q
+    NeusFisheries\_v15\_5\_17\_19.csv -t C:.morse\_RM -d 20190916dta
+    1\>1a.junk 2\>2a.junk
+
+ 
+
+#### Under Linux
+ atlantisMerged -i RMinit4\_2019.nc 0 -o
+    atneus\_v15\_test2008hydro\_20180208.nc -r
+    at\_run\_neus\_v15\_RM\_scale\_0503.prm -f
+    at\_force\_neus\_v15\_DE\_LINUX\_RM\_newHydro\_highnuts.prm -p
+    at\_physics\_nuts\_neus\_v15\_DE\_eddys.prm -b
+    at\_biol\_neus\_v15\_scaled\_diet\_20181126\_2.prm -h
+    at\_harvest\_neus\_v15\_FC\_RG\_5\_16\_19.prm -e
+    at\_economics\_neus\_DE\_New.prm -s NeusGroups\_v15\_unix\_RM.csv -q
+    NeusFisheries\_v15\_5\_17\_19.csv -t /home/ryan/Git/atneus\_RM -d
+    20190626a 1\>1a.junk 2\>2a.junk
+
+t: location of local git folder
+
