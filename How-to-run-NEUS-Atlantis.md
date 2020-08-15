@@ -2,10 +2,12 @@ Before you attempt run NEUS-Atlantis please ensure that the example model is run
 
 ## Setup
 
-* Clone this repository and create a folder in the root directory called `atlantisCode`
-* Ensure that you get the appropriate revision of Atlantis (from the SVN repo) required to run NEUS-Atlantis (NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases))
-* Copy all of the source code from the SVN repo into `atlantisCode` folder (just the contents of the `atlantis` folder)
-* Copy the `.svn` folder into the root directory
+* Clone this repository (`neus-atlantis`)
+* Copy the source code (`atlantis` folder) from the CSIRO SVN into the root of the cloned repo
+* Copy the `.svn` folder into the root of the cloned repo
+
+NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN repo). NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases)
+
 
 ## Running in docker locally (windows)
 
