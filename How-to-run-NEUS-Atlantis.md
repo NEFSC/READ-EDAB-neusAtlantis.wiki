@@ -13,7 +13,7 @@ NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN rep
 
 * Start docker desktop (This will require elevated access)
 * Open Windows PowerShell and navigate to the root directory of the cloned repo
-* Build the docker image using the `dockerfile` (already present in the root) using the following command:
+* Build the docker image using the `Dockerfile` (already present in the root) using the following command:
 
     > docker build -t atlantis_docker .
 
@@ -23,7 +23,7 @@ This creates an image called `atlantis_docker`
 
     > docker run -v Full_Path_to_currentVersion_folder:/app/model atlantis_docker
     
-This will mount the model files to the app/model directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `currentVersion` folder
+This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `currentVersion` folder
 
 * Contents of `RunAtlantis.sh` script
 
@@ -35,11 +35,25 @@ The first line deals with line ending issues. It converts all windows line endin
 
 * There are a suite of scripts in the [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder of this repo to process the output.
 
-## Running in docker on server
+## Running in docker on server (mars)
+
+* Start PuTTY and log in to mars
+* Navigate to `EDAB/atlantis` directory. (Ultimate goal)
+* Build the docker image using the `Dockerfile` (already present in the root) using the following command:
+
+    > docker build -t atlantis_docker .
+    
+This creates an image called `atlantis_docker`
+Note: once this image has been built it only needs to be built again if the source code changes. This also assumes the SVN repo has been copied to the `EDAB/atlantis` folder
+
+* Run the container and export model output to folder
+
+    > docker run -v currentVersion:/app/model atlantis_docker
+    
+This will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container called `atlantis_docker`. The model will run and the output will be exported to the directory name defined in the `Run_Atlantis.sh` shell script. The output directory will be created insde the `currentVersion` directory.
 
 
-
-## running on windows locally
+## Running on windows locally
 
 
 > ./atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1>1a.junk 2>2a.junk
