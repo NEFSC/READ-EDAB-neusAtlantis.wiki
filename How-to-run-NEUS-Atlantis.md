@@ -38,7 +38,7 @@ The first line deals with line ending issues. It converts all windows line endin
 ## Running in docker on server (mars)
 
 * Start PuTTY and log in to mars
-* Navigate to `EDAB/atlantis` directory. (Ultimate goal)
+* Navigate to `EDAB/ATLANTIS` directory. (Ultimate goal)
 * Build the docker image using the `Dockerfile` (already present in the root) using the following command:
 
     > docker build -t atlantis_docker .
@@ -48,7 +48,7 @@ Note: once this image has been built it only needs to be built again if the sour
 
 * Run the container and export model output to folder
 
-    > docker run -v currentVersion:/app/model atlantis_docker
+    > docker run -v Full_Path_to_currentVersion_folder:/app/model atlantis_docker
     
 This will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container called `atlantis_docker`. The model will run and the output will be exported to the directory name defined in the `Run_Atlantis.sh` shell script. The output directory will be created insde the `currentVersion` directory.
 
