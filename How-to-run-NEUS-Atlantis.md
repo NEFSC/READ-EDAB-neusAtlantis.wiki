@@ -44,7 +44,10 @@ The first line deals with line ending issues. It converts all windows line endin
     > docker build -t atlantis_docker .
     
 This creates an image called `atlantis_docker`
+
 Note: once this image has been built it only needs to be built again if the source code changes. This also assumes the SVN repo has been copied to the `EDAB/atlantis` folder
+
+***If you receive an error message like "cannot connect to the Docker daemon", please send a ticket to ITD helpdesk asking if you can be added to the docker group for running apps on mars***
 
 * Run the container and export model output to folder
 
