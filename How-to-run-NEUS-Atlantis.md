@@ -51,9 +51,18 @@ Note: once this image has been built it only needs to be built again if the sour
 
 * Run the container and export model output to folder
 
-    > docker run -v Full_Path_to_currentVersion_folder:/app/model atlantis_docker
+    > docker run -v /full_path_to_currentVersion_folder:/app/model atlantis_docker
     
 This will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container called `atlantis_docker`. The model will run and the output will be exported to the directory name defined in the `Run_Atlantis.sh` shell script. The output directory will be created insde the `currentVersion` directory.
+
+* To create an output directory in a location other than within `currentVersion`
+
+    >  docker run -v /full_path_to_currentVersion_folder:/app/model \
+ -v /full_path_to_newDir:/app/model/outputFolder \
+ atlantis_docker
+ 
+This will save the output from the model run to the `newDir` folder. Note: The `outputFolder` name needs to match the folder name specified in the `Run_Atlantis.sh` script.
+
 
 
 ## Running on windows locally
