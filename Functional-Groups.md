@@ -1,6 +1,6 @@
 A comprehensive list of the species/functional groups used in the NEUS Atlantis model
 
-Note: To sort this table you'll need to install the chrome extension [Tampermonkey](https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) then the [Github sort content](https://raw.githubusercontent.com/Mottie/GitHub-userscripts/master/github-sort-content.user.js) script
+Note: To sort this table you'll need to install the chrome extension [Tampermonkey](https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) then the [Github sort content](https://raw.githubusercontent.com/Mottie/GitHub-userscripts/master/github-sort-content.user.js) script. For additional [userscripts](https://github.com/Mottie/GitHub-userscripts) to add functionality to GitHub
 
 |Group Code|Group Name|
 | -- | -- |
