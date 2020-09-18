@@ -65,9 +65,9 @@ This will save the output from the model run to the `newDir` folder. Note: The `
 
 As an alternative to using `-v` you can use `--mount` (Docker now recommends this!).
 
-    > docker run --mount "type=bind,src=/full_path_on_server/currentVersion,dst=/app/model" \
- --mount "type=bind,src=/full_path_on_server_to_output_directory,dst=/app/model/output"  \
- atlantis_docker
+   > docker run --mount "type=bind,src=/full_path_on_server/currentVersion,dst=/app/model" \
+    --mount "type=bind,src=/full_path_on_server_to_output_directory,dst=/app/model/output"  \
+    atlantis_docker
 
 
 
