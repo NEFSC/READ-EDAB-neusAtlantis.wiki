@@ -1,5 +1,10 @@
 Before you attempt run NEUS-Atlantis please ensure that the example model is running on your desired platform. Please make sure you have followed the instructions in [Getting Started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started) before you read further. The example program will run in seconds, NEUS-Atlantis may take 10-12 hours.
 
+* [Setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup)
+* [Running docker locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-locally-windows)
+* [Running docker on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-on-server)
+* [Running on Windows](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-on-windows-locally)
+
 ## Setup
 
 * Clone this repository (`neus-atlantis`)
@@ -9,7 +14,7 @@ Before you attempt run NEUS-Atlantis please ensure that the example model is run
 NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN repo). NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases)
 
 
-## Running in docker locally (windows)
+## Running docker locally (windows)
 
 * Start docker desktop (This will require elevated access)
 * Open Windows PowerShell and navigate to the root directory of the cloned repo
@@ -35,7 +40,7 @@ The first line deals with line ending issues. It converts all windows line endin
 
 * There are a suite of scripts in the [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder of this repo to process the output.
 
-## Running in docker on server (mars)
+## Running docker on server (mars)
 
 * Start PuTTY and log in to mars
 * Navigate to `EDAB/ATLANTIS` directory. (Ultimate goal)
@@ -80,37 +85,4 @@ As an alternative to using `-v` you can use `--mount` (Docker now recommends thi
 * Alternatively you can run the batch file `run_command.sh` found in the `currentVersion` directory
 
 Note: replace `outputFolder` with the full path to where output from the model should be saved
-
-
-### 2019 run structure
-
-Includes fishing, last updated 20190917
-
-#### Under windows:
-   atlantismain\_6456 -i RMinit4\_2019.nc 0 -o
-    atneus\_v15\_test2008hydro\_20180208.nc -r
-    at\_run\_neus\_v15\_RM\_scale\_0503.prm -f
-    at\_force\_neus\_v15\_DE\_WIN\_RM\_newHydro\_highnuts.prm -p
-    at\_physics\_nuts\_neus\_v15\_DE\_eddys.prm -b
-    at\_biol\_neus\_v15\_scaled\_diet\_20181126\_2.prm -h
-    at\_harvest\_neus\_v15\_FC\_RG\_5\_16\_19.prm -e
-    at\_economics\_neus\_DE\_New.prm -s NeusGroups\_v15\_unix\_RM.csv -q
-    NeusFisheries\_v15\_5\_17\_19.csv -t C:.morse\_RM -d 20190916dta
-    1\>1a.junk 2\>2a.junk
-
- 
-
-#### Under Linux
- atlantisMerged -i RMinit4\_2019.nc 0 -o
-    atneus\_v15\_test2008hydro\_20180208.nc -r
-    at\_run\_neus\_v15\_RM\_scale\_0503.prm -f
-    at\_force\_neus\_v15\_DE\_LINUX\_RM\_newHydro\_highnuts.prm -p
-    at\_physics\_nuts\_neus\_v15\_DE\_eddys.prm -b
-    at\_biol\_neus\_v15\_scaled\_diet\_20181126\_2.prm -h
-    at\_harvest\_neus\_v15\_FC\_RG\_5\_16\_19.prm -e
-    at\_economics\_neus\_DE\_New.prm -s NeusGroups\_v15\_unix\_RM.csv -q
-    NeusFisheries\_v15\_5\_17\_19.csv -t /home/ryan/Git/atneus\_RM -d
-    20190626a 1\>1a.junk 2\>2a.junk
-
-t: location of local git folder
 
