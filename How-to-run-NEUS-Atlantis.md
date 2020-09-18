@@ -63,6 +63,12 @@ This will mount the model files (in the `currentVersion` directory) to the `app/
  
 This will save the output from the model run to the `newDir` folder. Note: The `outputFolder` name needs to match the folder name specified in the `Run_Atlantis.sh` script.
 
+As an alternative to using `-v` you can use `--mount` (Docker now recommends this!).
+
+    > docker run --mount "type=bind,src=/full_path_on_server/currentVersion,dst=/app/model"  
+--mount "type=bind,src=/full_path_on_server_to_output_directory,dst=/app/model/output"  
+atlantis_docker
+
 
 
 ## Running on windows locally
