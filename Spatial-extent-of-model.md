@@ -5,3 +5,7 @@ boxes.
 
 Show box structure ...
 Show box layer structure ...
+
+### The spatial domain
+
+![](https://raw.githubusercontent.com/NOAA-EDAB/neus-atlantis/master/Geometry/AtlantisNeusDomain.PNG)<!-- -->
