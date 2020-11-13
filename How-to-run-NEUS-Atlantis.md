@@ -10,6 +10,7 @@ Before you attempt run NEUS-Atlantis please ensure that the example model is run
 * Clone this repository (`neus-atlantis`)
 * Copy the source code (`atlantis` folder) from the CSIRO SVN into the root of the cloned repo
 * Copy the `.svn` folder into the root of the cloned repo
+* Do not copy the Dockerfile or makefile (they already exist in the repo)
 
 NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN repo). NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases)
 
@@ -27,8 +28,10 @@ This creates an image called `atlantis_docker`
 * Run the container and export model output to folder
 
     > docker run -v Full_Path_to_currentVersion_folder:/app/model atlantis_docker
-    
-This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `currentVersion` folder
+    >
+    > eg. docker run -v /c/users/.../currentVersion:/app/model atlantis_docker
+
+This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script found in `currentVersion` folder
 
 * Contents of `RunAtlantis.sh` script
 
@@ -37,6 +40,8 @@ This will mount the model files to the `app/model` directory in the container. T
     > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d outputFolder
 
 The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm,csv,nc) are input files all found in the `currentVersion` folder
+
+**PLEASE SAVE `RunAtlantis.sh` WITH UNIX LINE ENDINGS** (You can do this using notepad++ or textpad)
 
 * There are a suite of scripts in the [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder of this repo to process the output.
 
