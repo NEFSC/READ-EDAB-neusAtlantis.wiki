@@ -19,7 +19,7 @@ NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN rep
 
 * Start docker desktop (This will require elevated access)
 * Open Windows PowerShell and navigate to the root directory of the cloned repo
-* Build the docker image using the `Dockerfile` (already present in the root) using the following command:
+* Build the docker image using the `Dockerfile` (already present in the root) using the following command (don't forget the trailing period!):
 
     > docker build -t atlantis_docker .
 
