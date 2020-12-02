@@ -49,7 +49,7 @@ The first line deals with line ending issues. It converts all windows line endin
 
 * Start PuTTY and log in to mars
 * Navigate to `EDAB/ATLANTIS` directory. (Ultimate goal)
-* Build the docker image using the `Dockerfile` (already present in the root) using the following command:
+* Build the docker image using the `Dockerfile` (already present in the root) using the following command (don't forget the trailing period!):
 
     > docker build -t atlantis_docker .
     
@@ -63,7 +63,7 @@ Note: once this image has been built it only needs to be built again if the sour
 
     > docker run -v /full_path_to_currentVersion_folder:/app/model atlantis_docker
     
-This will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container called `atlantis_docker`. The model will run and the output will be exported to the directory name defined in the `Run_Atlantis.sh` shell script. The output directory will be created insde the `currentVersion` directory.
+This will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container called `atlantis_docker`. The model will run and the output will be exported to the directory name defined in the `Run_Atlantis.sh` shell script. The output directory will be created inside the `currentVersion` directory.
 
 * To create an output directory in a location other than within `currentVersion`
 
@@ -83,11 +83,11 @@ As an alternative to using `-v` you can use `--mount` (Docker now recommends thi
 
 ## Running on windows locally
 
+As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker.
 
+Legacy code: 
 > ./atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1>1a.junk 2>2a.junk
 >
-
-* Alternatively you can run the batch file `run_command.sh` found in the `currentVersion` directory
 
 Note: replace `outputFolder` with the full path to where output from the model should be saved
 
