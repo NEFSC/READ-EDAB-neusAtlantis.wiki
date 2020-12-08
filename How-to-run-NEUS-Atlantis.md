@@ -1,11 +1,13 @@
 Before you attempt run NEUS-Atlantis please ensure that the example model is running on your desired platform. Please make sure you have followed the instructions in [Getting Started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started) before you read further. The example program will run in seconds, NEUS-Atlantis may take 10-12 hours.
 
-* [Setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup)
+* [Setup locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-locally)
+* [Login to server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server)
+* [Setup on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-on-server)
 * [Running docker locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-locally-windows)
 * [Running docker on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-on-server)
 * [Running on Windows](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-on-windows-locally)
 
-## Setup
+## Setup locally
 
 * Clone this repository (`neus-atlantis`)
 * Copy the source code (`atlantis` folder) from the CSIRO SVN into the root of the cloned repo
@@ -14,10 +16,32 @@ Before you attempt run NEUS-Atlantis please ensure that the example model is run
 
 NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN repo). NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases)
 
+## Login to server
+
+* Log on to the server using windows powershell (recommended on windows) or PuTTY
+* For windows powershell type `ssh username@mars.nefsc.noaa.gov` at the prompt and enter your password.
+* Navigate to `EDAB/atlantis` directory. (`net/work3/EDAB/atlantis`)
+
+
+## Setup on server
+
+Existing versions of the atlantis source code can be found in `net/work3/EDAB/atlantis/atlantisCode`. Each version will reside in its own folder titled `vxxxx` where `xxxx` is the version number. If a version you want to run doesn't exist then you will need to:
+
+* Make a new directory with the name `vxxxx`, eg. `v6536` for atlantis version 6536
+* Copy the `atlantis` and the `.svn` directories from the atlantis SVN repository into this new directory.
+* Copy the Dockerfile from a preexisting directory on the server into this new directory
+* [Login](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server) to server
+* Navigate to new directory (`EDAB/atlantis/atlantisCode/vxxxx`)
+* create the docker file for this version (don't forget the period!):
+
+    > docker build -t atlantis_xxxx .
+    
+* This creates an image called `atlantis_xxxx` where `xxxx` is the atlantis version number. 
+
 
 ## Running docker locally (windows)
 
-* Start docker desktop (This will require elevated access)
+* Start docker desktop (This will require elevated access - ITD can help with this)
 * Open Windows PowerShell and navigate to the root directory of the cloned repo
 * Build the docker image using the `Dockerfile` (already present in the root) using the following command (don't forget the trailing period!):
 
@@ -45,17 +69,11 @@ The first line deals with line ending issues. It converts all windows line endin
 
 * There are a suite of scripts in the [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder of this repo to process the output.
 
+
 ## Running docker on server (mars)
 
-* Start PuTTY and log in to mars
-* Navigate to `EDAB/ATLANTIS` directory. (Ultimate goal)
-* Build the docker image using the `Dockerfile` (already present in the root) using the following command (don't forget the trailing period!):
-
-    > docker build -t atlantis_docker .
-    
-This creates an image called `atlantis_docker`
-
-Note: once this image has been built it only needs to be built again if the source code changes. This also assumes the SVN repo has been copied to the `EDAB/atlantis` folder
+* [Login](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server) to server
+* The docker file should already be made. If you need to run a different version of the model you'll need to follow the [setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-on-server) 
 
 ***If you receive an error message like "cannot connect to the Docker daemon", please send a ticket to ITD helpdesk asking if you can be added to the docker group for running apps on mars***
 
