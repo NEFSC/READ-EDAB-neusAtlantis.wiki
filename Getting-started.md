@@ -4,95 +4,94 @@ There are several steps to be followed to get NEUS-Atlantis up and running on yo
 
 ### Permissions to access code
 
-* Request access to [Atlantis wiki](https://confluence.csiro.au/display/Atlantis/) and to the [google-group](https://groups.google.com/forum/#!forum/atlantis-ecosystem-model) by sending an email to atlantis@csiro.au. You will be provided a user name and password to access the wiki.
-* Log in to the wiki. Print, sign, scan, and email a copy of the license to CSIRO to receive access to the code base.
-* You will be emailed a link to the code base section with instructions on how to get the latest model version or any previous revision you'd like. The code is in a subversion repository.
-* Windows users have to option to install an application (TortoiseSVN) to checkout the code. This is recommended for people not familiar with subversion. Others (including mac, linux users) will use command line svn commands. There are instruction in the wiki on how to [checkout the code](https://confluence.csiro.au/display/Atlantis/Getting+the+source+code) using either option. (Note: Try `svn co -r versionNumber https://svnserv.csiro.au/svn/ext/atlantis/Atlantis/trunk` if you dont want to install TortoiseSVN)
+-   Request access to [Atlantis wiki](https://confluence.csiro.au/display/Atlantis/) and to the [google-group](https://groups.google.com/forum/#!forum/atlantis-ecosystem-model) by sending an email to [atlantis\@csiro.au](mailto:atlantis@csiro.au){.email}. You will be provided a user name and password to access the wiki.
 
-* Permissions to access the SVN repository should use the same credentials as provided to access the wiki
-* All versions of the code contain an *example* folder containing files to test your Atlantis setup. We will use this *example* in the instructions below
+-   Log in to the wiki. Print, sign, scan, and email a copy of the license to CSIRO to receive access to the code base.
+
+-   You will be emailed a link to the code base section with instructions on how to get the latest model version or any previous revision you'd like. The code is in a subversion repository.
+
+-   Windows users have to option to install an application (TortoiseSVN) to checkout the code. This is recommended for people not familiar with subversion. Others (including mac, linux users) will use command line svn commands. There are instruction in the wiki on how to [checkout the code](https://confluence.csiro.au/display/Atlantis/Getting+the+source+code) using either option. (Note: Try `svn co -r versionNumber https://svnserv.csiro.au/svn/ext/atlantis/Atlantis/trunk` if you dont want to install TortoiseSVN)
+
+-   Permissions to access the SVN repository should use the same credentials as provided to access the wiki
+
+-   All versions of the code contain an *example* folder containing files to test your Atlantis setup. We will use this *example* in the instructions below
 
 Note: Setting up atlantis is slightly different depending on the platform you are using.
 
+-   [Docker on windows](#docker-on-a-windows-machine)
+-   [Docker on Linux server](#docker-on-a-linux-server)
+-   [Windows desktop](#windows-desktop)
 
-* [Docker on windows](#docker-on-a-windows-machine)
-* [Docker on Linux server](#docker-on-a-linux-server)
-* [Windows desktop](#windows-desktop)
+### Docker on a windows machine {#docker-on-a-windows-machine}
 
+-   You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
+-   Open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
 
-### Docker on a windows machine
+<!-- -->
 
-* You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
-* Open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
+    FROM debian:jessie
+    RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
 
-```
-FROM debian:jessie
-RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
+    COPY .svn /app/.svn
+    COPY atlantis /app/atlantis
 
-COPY .svn /app/.svn
-COPY atlantis /app/atlantis
+    RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
+    WORKDIR /app/model
 
-RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
-WORKDIR /app/model
+    CMD ./RunAtlantis.sh
 
-CMD ./RunAtlantis.sh
-```
-
-* Build the docker image, type
+-   Build the docker image, type
 
     > docker build -t atlantis_docker .
 
-Don't forget to type the period! This will take 10-15 mins to build the image. 
+Don't forget to type the period! This will take 10-15 mins to build the image.
 
-* Run the image
+-   Run the image
 
-    > docker run -v full_path_to_example:/app/model atlantis_docker
-    
-This will mount the model files to the app/model directory in the container. The model will run and the output will be exported to the folder name defined in the `Run_Atlantis.sh` shell script found in `example` folder
+    > docker run\
+    > --mount "type=bind, src=/full_path_to_example, dst=/app/model"\
+    > atlantis_docker
 
-* Contents of `RunAtlantis.sh` script
+This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script found in `example` folder
 
-    > find /app/model -type f | xargs dos2unix
+-   Contents of `RunAtlantis.sh` script
+
+    > find /app/model -type f \| xargs dos2unix
     >
-    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
+    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F\_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F\_Trunk.prm -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
 
-The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm,csv,nc) are input files all found in the `example` folder
+The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are input files all found in the `example` folder
 
+## Docker on a Linux server {#docker-on-a-linux-server}
 
-## Docker on a Linux server
+Docker is installed on `mars` server. You will need permissions to access the server. Your username will also need to be added to the docker group so you can access the daemon. Contact ITD. Since docker is configured on the server no set up it required. Read [Running NEUS-Atlantis](%22https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 
-Docker is installed on `mars` server. You will need permissions to access the server. Your username will also need to be added to the docker group so you can access the daemon. Contact ITD.
+## Windows desktop {#windows-desktop}
 
+As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker.
 
-
-
-
-## Windows desktop
+### Legacy workflow
 
 You will first need to install
 
-* Visual Studio C++ 2010 Express Edition
-* NetCDF4 (+DAP) which includes dependencies
+-   Visual Studio C++ 2010 Express Edition
+-   NetCDF4 (+DAP) which includes dependencies
 
 both of which can be found on the [atlantis](https://confluence.csiro.au/display/Atlantis/Building+under+windows) wiki.
 
 To build the source code
 
-* Open the `atlantis_VS2010.sln` file in Visual Studio C++ 2010
-* Right click on "solution atlantis_VS2020"
-* Select "Build solution" or hit F7
+-   Open the `atlantis_VS2010.sln` file in Visual Studio C++ 2010
+-   Right click on "solution atlantis_VS2020"
+-   Select "Build solution" or hit F7
 
 The build process should show all projects succeeding and 0 failing. If you see errors please visit the [wiki](https://confluence.csiro.au/display/Atlantis/Building+under+windows). There are a list of common build errors with [fixes](https://confluence.csiro.au/display/Atlantis/Common+Windows+Build+Errors). Once the build process is a success:
 
-* Copy the atlantismain executable (`atlantismain.exe`) from `atlantismain/atlantis/Debug` to the `example` folder
-* Open up windows powershell
-* Navigate to `example` directory
-* Enter the following:
+-   Copy the atlantismain executable (`atlantismain.exe`) from `atlantismain/atlantis/Debug` to the `example` folder
+-   Open up windows powershell
+-   Navigate to `example` directory
+-   Enter the following:
 
->   ./atlantismain -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d out
+> ./atlantismain -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F\_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F\_Trunk.prm -s SETasGroupsDem.csv -q SETasFisheries.csv -d out
 
-* The example model should run and output will be saved in `example\out`
-
-
-
-
+-   The example model should run and output will be saved in `example\out`
