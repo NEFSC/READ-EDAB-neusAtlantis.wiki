@@ -44,9 +44,9 @@ Existing versions of the atlantis source code can be found in `net/work3/EDAB/at
 -   Run the container and export model output to folder, for example
 
     > docker run -it\
-    > --mount "type=bind,src=\$PWD/currentVersion,dst=/app/model"\
-    > --mount "type=bind,src=/full_path_to_output_folder, dst=/app/model/output"\
-    > --user userID:groupID atlantis_6527
+    > `--`mount "type=bind, src=\$PWD/currentVersion, dst=/app/model"\
+    > `--`mount "type=bind, src=\$PWD/out, dst=/app/model/output"\
+    > `--`user userID:groupID atlantis_6527
 
 where userID and groupID can be obtained by typing `echo` \``id -u`\` and `echo` \``id -g`\` at the prompt.
 
@@ -78,15 +78,15 @@ This creates an image called `atlantis_docker`
 -   Run the container and export model output to folder
 
     > docker run -it\
-    > --mount "type=bind,src=/full_path_to_currentVersion, dst=/app/model"\
-    > --mount "type=bind,src=/full_path_to_output_folder, dst=/app/model/output"\
+    > `--` mount "type=bind,src=/full_path_to_currentVersion, dst=/app/model"\
+    > `--`mount "type=bind,src=/full_path_to_output_folder, dst=/app/model/output"\
     > atlantis_docker
     >
     > e.g.
     >
     > docker run -it\
-    > --mount "type=bind,src=/c/users/.../currentVersion, dst=/app/model"\
-    > --mount "type=bind,src=/c/users/.../out, dst=/app/model/output"\
+    > `--`mount "type=bind,src=/c/users/.../currentVersion, dst=/app/model"\
+    > `--`mount "type=bind,src=/c/users/.../out, dst=/app/model/output"\
     > atlantis_docker
 
 This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the `out` folder. Note: the output folder defined in the `Run_Atlantis.sh` shell script must match the name defined in the `dst` argument.

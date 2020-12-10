@@ -49,7 +49,7 @@ Don't forget to type the period! This will take 10-15 mins to build the image.
 -   Run the image
 
     > docker run\
-    > --mount "type=bind, src=/full_path_to_example, dst=/app/model"\
+    > `--`mount "type=bind, src=/full_path_to_example, dst=/app/model"\
     > atlantis_docker
 
 This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script found in `example` folder
