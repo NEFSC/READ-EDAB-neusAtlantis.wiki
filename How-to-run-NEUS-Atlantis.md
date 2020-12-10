@@ -43,7 +43,7 @@ Existing versions of the atlantis source code can be found in `net/work3/EDAB/at
 
 -   Run the container and export model output to folder, for example
 
-    > docker run\
+    > docker run -it\
     > --mount "type=bind,src=\$PWD/currentVersion,dst=/app/model"\
     > --mount "type=bind,src=/full_path_to_output_folder, dst=/app/model/output"\
     > --user userID:groupID atlantis_6527
@@ -77,14 +77,14 @@ This creates an image called `atlantis_docker`
 
 -   Run the container and export model output to folder
 
-    > docker run\
+    > docker run -it\
     > --mount "type=bind,src=/full_path_to_currentVersion, dst=/app/model"\
     > --mount "type=bind,src=/full_path_to_output_folder, dst=/app/model/output"\
     > atlantis_docker
     >
     > e.g.
     >
-    > docker run\
+    > docker run -it\
     > --mount "type=bind,src=/c/users/.../currentVersion, dst=/app/model"\
     > --mount "type=bind,src=/c/users/.../out, dst=/app/model/output"\
     > atlantis_docker
