@@ -2,11 +2,11 @@ Before you attempt run NEUS-Atlantis please ensure that the example model is run
 
 -   [Login to server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server)
 -   [Setup on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-on-server)
--   [Running docker on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-on-server)
+-   [Running docker on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-on-server-mars)
 -   [Setup locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-locally)
 -   [Running docker locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-locally-windows)
 -   [Running on Windows](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-on-windows-locally)
--   [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#RunAtlantis.sh)
+-   [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#RunAtlantissh)
 
 ## Login to server
 
@@ -36,7 +36,7 @@ Existing versions of the atlantis source code can be found in `net/work3/EDAB/at
 
 ## Running docker on server (mars)
 
--   [Login](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server) to server
+-   [Login](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server) to server (`mars.nefsc.noaa.gov`)
 -   The docker image should already be made and ready for you to run. If you need to run a different version of the model you'll need to follow the [setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-on-server)
 
 ***If you receive an error message like "cannot connect to the Docker daemon", please send a ticket to ITD help desk asking if you can be added to the docker group for running apps on mars***
