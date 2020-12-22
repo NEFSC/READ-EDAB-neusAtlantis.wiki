@@ -22,7 +22,7 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 -   [Docker on Linux server](#docker-on-a-linux-server)
 -   [Windows desktop](#windows-desktop)
 
-### Docker on a windows machine
+### Docker on a windows machine {#docker-on-a-windows-machine}
 
 -   You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
 -   Open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
@@ -42,7 +42,7 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 
 -   Build the docker image, type
 
-    > docker build -t atlantis_docker .
+    > docker build -t atlantis_example .
 
 Don't forget to type the period! This will take 10-15 mins to build the image.
 
@@ -50,7 +50,13 @@ Don't forget to type the period! This will take 10-15 mins to build the image.
 
     > docker run\
     > `--`mount "type=bind, src=/full_path_to_example, dst=/app/model"\
-    > atlantis_docker
+    > atlantis_example
+    >
+    > eg.
+    >
+    > docker run\
+    > `--`mount "type=bind, src=\$pwd/example, dst=/app/model"\
+    > atlantis_example
 
 This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script found in `example` folder
 
@@ -62,11 +68,11 @@ This will mount the model files to the `app/model` directory in the container. T
 
 The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are input files all found in the `example` folder
 
-## Docker on a Linux server
+## Docker on a Linux server {#docker-on-a-linux-server}
 
 Docker is installed on `mars` server. You will need permissions to access the server. Your username will also need to be added to the docker group so you can access the daemon. Contact ITD. Since docker is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 
-## Windows desktop
+## Windows desktop {#windows-desktop}
 
 As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker.
 
