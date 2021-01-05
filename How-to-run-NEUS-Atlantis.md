@@ -2,17 +2,19 @@ Before you attempt run NEUS-Atlantis please ensure that the example model is run
 
 -   [Login to server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server)
 
--   [Running Atlantis in a container (on server)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-on-server)
+-   [Running Atlantis in a container (on server)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-atlantis-in-a-container-on-server)
 
-    -   [Setup on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-on-server)
+    -   [Setup on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup)
+    -   [Run on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#run-model)
 
--   [Running Atlantis in a container (Windows PC)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-docker-locally-windows)
+-   [Running Atlantis in a container (Windows PC)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-atlantis-in-a-container-windows-pc)
 
-    -   [Setup locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-locally)
+    -   [Setup locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-1)
+    -   [Run locally](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#run-model-1)
 
--   [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#RunAtlantissh)
+-   [Transfer files to/from server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#transferring-files-to-server)
 
--   [Transfering files to server](transferring-files-to-server)
+-   [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#runatlantissh)
 
 -   [Running Atlantis on Windows PC (not supported)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-on-windows-locally)
 
@@ -26,7 +28,7 @@ Before you attempt run NEUS-Atlantis please ensure that the example model is run
 
 ### Setup
 
-Existing versions of the atlantis source code can be found in `home/EDAB/atlantis/atlantisCode`. Each version will reside in its own folder titled `vxxxx` where `xxxx` is the version number. If a version you want to run doesn't exist then you will need to create an image from the source code by following the following steps. Otherwise skip to [Run Model]()
+Existing versions of the atlantis source code can be found in `home/EDAB/atlantis/atlantisCode`. Each version will reside in its own folder titled `vxxxx` where `xxxx` is the version number. If a version you want to run doesn't exist then you will need to create an image from the source code by following the following steps. Otherwise skip to [Run Model](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#run-model)
 
 -   [Login](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server) to server
 
@@ -48,7 +50,7 @@ Existing versions of the atlantis source code can be found in `home/EDAB/atlanti
 
 -   [Login](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server) to server
 
--   The image should already be made and ready for you to run. If you need to run a different version of the model you'll need to follow the [setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup-on-server)
+-   The image should already be made and ready for you to run. If you need to run a different version of the model you'll need to follow the [setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup)
 
 -   Run the container and export model output to folder, for example
 
