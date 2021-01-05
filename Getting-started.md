@@ -70,7 +70,7 @@ The first line deals with line ending issues. It converts all windows line endin
 
 ## Docker on a Linux server {#docker-on-a-linux-server}
 
-Docker is installed on `mars` server. You will need permissions to access the server. Your username will also need to be added to the docker group so you can access the daemon. Contact ITD. Since docker is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
+Docker is installed on an internal server. You will need permissions to access the server. Your username will also need to be added to the docker group so you can access the daemon. Contact ITD. Since docker is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 
 ## Windows desktop {#windows-desktop}
 
