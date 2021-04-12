@@ -8,4 +8,4 @@ Show box layer structure ...
 
 ### The spatial domain
 
-![](https://raw.githubusercontent.com/NOAA-EDAB/neus-atlantis/master/Geometry/AtlantisNeusDomain.PNG)<!-- -->
+![](https://raw.githubusercontent.com/NOAA-EDAB/neus-atlantis/master/Geometry/Neus_1_5_with_Coastline.png)<!-- -->
