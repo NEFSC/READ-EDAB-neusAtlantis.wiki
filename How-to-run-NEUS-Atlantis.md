@@ -1,5 +1,7 @@
 Before you attempt run NEUS-Atlantis please ensure that the example model is running on your Windows machine (Please make sure you have followed the instructions in [Getting Started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started) before you read further). The example program will run in seconds, NEUS-Atlantis may take 10-12 hours.
 
+Note: In all following content assume docker = podman. They can be used interchangeably
+
 -   [Login to server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server)
 
 -   [Running Atlantis in a container (on server)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-atlantis-in-a-container-on-server)
@@ -103,6 +105,21 @@ This creates an image called `atlantis_6536`
     *Note: `$pwd` is a variable that stores the present working directory. It should contain the path to the root directory of the repo.*
 
 ## Transferring Files to Server
+
+-   Connect to the server. For windows powershell users type sftp username@servername at the prompt and enter your password. This uses ssh ftp (a secure file transfer protocol).
+
+-   Navigate to directory on the server where you wish to copy from/to using `cd` command
+
+-   Navigate to directory on the local machine where you wish to copy from/to using `lcd` command (Note `lpwd` will print the local working directory)
+
+-   To copy from the local machine to the server `put filename`
+
+-   To download from the server to local machine `get filename`
+
+-   Alternatively you can do this in one step `get remotePath localPath` or `put localPath remotePath`
+
+For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-examples/)
+
 
 ## RunAtlantis.sh
 
