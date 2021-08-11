@@ -112,9 +112,11 @@ This creates an image called `atlantis_6536`
 
 -   Navigate to directory on the local machine where you wish to copy from/to using `lcd` command (Note `lpwd` will print the local working directory)
 
--   To copy from the local machine to the server `put filename`
+-   To copy a file from the local machine to the server `put filename`
 
--   To download from the server to local machine `get filename`
+-   To download a file from the server to local machine `get filename`
+
+-   To copy/download a directory and its contents use the `-r` flag. eg. `put -r folderName`
 
 -   Alternatively you can do this in one step `get remotePath localPath` or `put localPath remotePath`
 
