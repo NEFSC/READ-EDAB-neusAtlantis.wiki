@@ -1,1 +1,0 @@
-The procedure for setting up and tuning a group with Biomass Based Recruitment.
