@@ -6,7 +6,7 @@
 
 **Calibration**
 
-*[Biomass Based Recruitment](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Biomass-Based-Recruitment)
+* [Biomass Based Recruitment](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Biomass-Based-Recruitment)
 
 
 **Model Components**
