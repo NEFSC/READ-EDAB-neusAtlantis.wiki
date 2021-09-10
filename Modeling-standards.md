@@ -14,7 +14,7 @@
 
 
 * [Minimum performance standards](https://academic.oup.com/icesjms/article/73/7/1715/2458746#41177690) These were developed specifically to use an Atlantis model for strategic management applications. The California Current model was successfully reviewed for use by the Pacific FMC using these criteria.
-    1. All  functional groups persist ([more info](https://github.com/NOAA-EDAB/atneus_RM/wiki/persistence))
+    1. All  functional groups persist ([more info](https://github.com/NOAA-EDAB/neus-atlantis/wiki/persistence))
     1. Model stabilizes for the last ~20 years of an unfished, unperturbed 80-100 year run ([more info](https://github.com/NOAA-EDAB/atneus_RM/wiki/Model-stabilizes-for-the-last-~20-years-of-an-unfished,-unperturbed-80-100-year-run))
     1. Hindcast period established where we have survey/assessment time series with error bounds
     1. Species groups totaling ~80% of system biomass should qualitatively match hindcast biomass trends
