@@ -21,7 +21,7 @@
 
 * [Modeling standards](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Modeling-standards)
 * [Stability](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Model-stabilizes-for-the-last-~20-years-of-an-unfished,-unperturbed-80-100-year-run)
-* [Persistence](https://github.com/NOAA-EDAB/neus-atlantis/wiki/All-functional-groups-persist)
+* [Persistence](https://github.com/NOAA-EDAB/neus-atlantis/wiki/persistence)
 
 **Documentation**
 
