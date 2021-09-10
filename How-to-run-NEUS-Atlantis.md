@@ -16,7 +16,7 @@ Note: In all following content assume docker = podman. They can be used intercha
 
 -   [Transfer files to/from server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#transferring-files-to-server)
 
--   [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#runatlantissh)
+-   [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#runatlantissh) - Problems running the model
 
 -   [Running Atlantis on Windows PC (not supported)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-on-windows-locally)
 
@@ -24,7 +24,7 @@ Note: In all following content assume docker = podman. They can be used intercha
 
 -   Log on to the server using windows powershell (recommended on windows) or PuTTY
 -   For windows powershell type `ssh username@servername` at the prompt and enter your password.
--   Navigate to `EDAB/atlantis` directory.
+-   Navigate to `EDAB/atlantis` or `Atlantis_Share/atlantis` directory depending on the server you are accessing.
 
 ## Running Atlantis in a container (on server)
 
@@ -57,11 +57,11 @@ Existing versions of the atlantis source code can be found in `home/EDAB/atlanti
 -   Run the container and export model output to folder, for example
 
     > podman run -it\
-    > `--`mount "type=bind, src=currentVersion, dst=/app/model"\
-    > `--`mount "type=bind, src=out, dst=/app/model/output"\
+    > `--`mount "type=bind, src=\$PWD/currentVersion, dst=/app/model"\
+    > `--`mount "type=bind, src=\$PWD/out, dst=/app/model/output"\
     > atlantis_6536
 
-This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis_6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `Run_Atlantis.sh` shell script must match the name defined in the `dst` argument.
+This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis_6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `Run_Atlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#runatlantissh)
 
 ## Running Atlantis in a container (windows PC)
 
@@ -116,7 +116,7 @@ This creates an image called `atlantis_6536`
 
 -   To download a file from the server to local machine `get filename`
 
--   To copy/download a directory and its contents use the `-r` flag. eg. `put -r folderName`
+-   To copy a directory and its contents use the `-r` flag. eg. `put -r localFolder remoteFolder`. The folder has to exist on the remote server for this to copy correctly
 
 -   Alternatively you can do this in one step `get remotePath localPath` or `put localPath remotePath`
 
@@ -133,14 +133,24 @@ For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-e
 
 The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `output` (this must match the name specified in the `dst` argument). The other file names (.prm, .csv, .nc) are input files all found in the `currentVersion` folder
 
-**PLEASE SAVE `RunAtlantis.sh` WITH UNIX LINE ENDINGS** . You can do this using notepad++ (Edit -\> EOL Conversions -\> Unix (LF))
+**PLEASE SAVE `RunAtlantis.sh` WITH UNIX LINE ENDINGS** . You can do this using notepad++ (Edit -\> EOL Conversions -\> Unix (LF)).
 
+If you receive the following error when trying to run the model
+
+    > "/bin/sh: 1: ./RunAtlantis.sh: Permission denied"
+
+then the permissions are such that the file isn't executable. To rectify this type:
+
+    > chmod 777 RunAtlantis.sh
+    
 -   There are a suite of scripts in the [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder of this repo to process the output.
 
 ## Running on windows locally
 
 As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Containers.
 
-Legacy code: \> ./atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1\>1a.junk 2\>2a.junk \>
+Legacy code: 
+
+    > atlantismain -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_WIN.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t path-to-repo\currentVersion -d outputFolder 1\>1a.junk 2\>2a.junk 
 
 Note: replace `outputFolder` with the full path to where output from the model should be saved
