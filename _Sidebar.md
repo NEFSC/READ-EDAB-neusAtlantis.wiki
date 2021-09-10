@@ -4,6 +4,11 @@
 * [Getting started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started)
 * [Run NEUS Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 
+**Calibration**
+
+* [Biomass Based Recruitment](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Biomass-Based-Recruitment)
+
+
 **Model Components**
 
 
