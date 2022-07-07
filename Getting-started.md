@@ -21,7 +21,7 @@ Note: In all following content assume docker = podman. They can be used intercha
 Note: Setting up atlantis is slightly different depending on the platform you are using.
 
 -   [Docker on windows](#docker-on-a-windows-machine)
--   [Docker on Linux server](#docker-on-a-linux-server)
+-   [Docker on Linux server](#dockerpodman-on-a-linux-server)
 -   [Windows desktop](#windows-desktop)
 
 ### Docker on a windows machine
