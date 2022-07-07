@@ -83,15 +83,26 @@ This will take 10-15 mins to build the image. An image will be built with the na
 
 This will mount the model input files (prm, bgn, csvs etc) to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script. This output folder will be created inside the `example` folder
 
--   Contents of `RunAtlantis.sh` script will look something like this for the `example` (prior to version )
+-   Contents of `RunAtlantis.sh` script will look something like this for the `example` (prior to version v6627)
 
+    > #!/bin/bash
+    >
     > find /app/model -type f \| xargs dos2unix
     >
     > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F\_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F\_Trunk.prm -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
+    
+-   And something like this from v6627 (a migration input file was added)
 
-The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. 
+    > #!/bin/bash
+    >
+    > find /app/model -type f \| xargs dos2unix
+    >
+    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -m SETas_Migrations.csv  -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
 
-The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are all input files that can be found in the `example` folder
+
+The first line is required to allow for execution of the commands that follow. The second line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. 
+
+The third line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are all input files that can be found in the `example` folder
 
 ### Docker on a Linux server
 
