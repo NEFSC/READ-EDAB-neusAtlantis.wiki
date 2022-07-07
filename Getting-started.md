@@ -104,15 +104,17 @@ The first line is required to allow for execution of the commands that follow. T
 
 The third line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are all input files that can be found in the `example` folder
 
-### Docker on a Linux server
+### Docker/Podman on a Linux server
 
-Docker is installed on an internal server. You will need permissions to access the server. Your username will also need to be added to the docker group so you can access the daemon. Contact ITD. Since docker is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
+Docker/Podman is installed on an internal server. You will need permissions to access the server. Your username will also need to be added to the Docker/Podman group so you can access the daemon. Contact ITD. Since Docker/Podman is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 
 ### Windows desktop
 
-As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker.
+As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker/Podman.
 
-### Legacy workflow
+### Legacy workflow (Windows)
+
+Note: This approach should be avoided.
 
 You will first need to install
 
