@@ -6,7 +6,7 @@ Note: In all following content assume docker = podman. They can be used intercha
 
 ### Permissions to access code
 
--   Request access to [Atlantis wiki](https://confluence.csiro.au/display/Atlantis/) and to the [google-group](https://groups.google.com/forum/#!forum/atlantis-ecosystem-model) by sending an email to [atlantis\@csiro.au](mailto:atlantis@csiro.au){.email}. You will be provided a user name and password to access the wiki.
+-   Request access to [Atlantis wiki](https://confluence.csiro.au/display/Atlantis/) and to the [google-group](https://groups.google.com/forum/#!forum/atlantis-ecosystem-model) by sending an email to [atlantis\@csiro.au](mailto:atlantis@csiro.au). You will be provided a user name and password to access the wiki.
 
 -   Log in to the wiki. Print, sign, scan, and email a copy of the license to CSIRO to receive access to the code base.
 
@@ -27,8 +27,9 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 ### Docker on a windows machine
 
 -   You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
--   Open Windows Powershell, and navigate to the folder containing the files downloaded from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
+-   Open Windows Powershell, and navigate to the folder containing the downloaded files from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
 
+For Atlantis version prior to v6554, use this Dockerfile
 <!-- -->
 
     FROM debian:jessie
@@ -42,11 +43,31 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 
     CMD ./RunAtlantis.sh
 
--   Build the docker image, type
+
+For Atlantis versions v6554 to the current version, use this Dockerfile
+
+    FROM ubuntu:18.04
+    RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix gawk nano
+
+    COPY .svn /app/.svn
+    COPY atlantis /app/atlantis
+
+    RUN gcc -v
+
+    RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
+
+    WORKDIR /app/model
+
+    CMD ./RunAtlantis.sh
+
+
+-   Build the docker image. From within the directory containing the Dockerfile, type
 
     > docker build -t atlantis_example .
 
-Don't forget to type the period! This will take 10-15 mins to build the image.
+Don't forget to type the period!
+
+This will take 10-15 mins to build the image. An image will be built with the name `atlantis_example` (Note: the `-t` flag is used to give the image a name)
 
 -   Run the image
 
@@ -57,18 +78,20 @@ Don't forget to type the period! This will take 10-15 mins to build the image.
     > eg.
     >
     > docker run\
-    > `--`mount "type=bind, src=\$pwd/example, dst=/app/model"\
+    > `--`mount "type=bind, src=\$PWD/example, dst=/app/model"\
     > atlantis_example
 
-This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script found in `example` folder
+This will mount the model input files (prm, bgn, csvs etc) to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script. This output folder will be created inside the `example` folder
 
--   Contents of `RunAtlantis.sh` script
+-   Contents of `RunAtlantis.sh` script will look something like this for the `example` (prior to version )
 
     > find /app/model -type f \| xargs dos2unix
     >
     > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F\_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F\_Trunk.prm -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
 
-The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are input files all found in the `example` folder
+The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. 
+
+The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are all input files that can be found in the `example` folder
 
 ### Docker on a Linux server
 
