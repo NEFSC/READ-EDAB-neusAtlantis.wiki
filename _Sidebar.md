@@ -3,7 +3,7 @@
 * [Home](https://github.com/NOAA-EDAB/neus-atlantis/wiki/)
 * [Getting started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started)
 * [Run NEUS Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
-* [Common issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/compile-runtime-issues)
+* [Common issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues)
 
 **Calibration**
 
