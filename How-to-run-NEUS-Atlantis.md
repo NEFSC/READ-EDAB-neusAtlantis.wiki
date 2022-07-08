@@ -129,7 +129,7 @@ For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-e
 
 ## RunAtlantis.sh
 
--   Contents of `RunAtlantis.sh` script (v6536)
+-   Contents of `RunAtlantis.sh` script (v6536, Nov 2020)
 
     > find /app/model -type f \| xargs dos2unix
     >
@@ -137,7 +137,7 @@ For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-e
 
 The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `output` (this must match the name specified in the `dst` argument). The other file names (.prm, .csv, .nc) are input files all found in the `currentVersion` folder
 
--   Contents of `RunAtlantis.sh` script (v6626)
+-   Contents of `RunAtlantis.sh` script (v6626, May 2022)
 
     > find /app/model -type f \| xargs dos2unix
     >
