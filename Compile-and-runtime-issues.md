@@ -19,9 +19,9 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 * Updates in the code often contain additional parameters in the prm files. Errors at run time will often inform you which parameter(s) can't be located in which prm file. Often adding the parameter with a default value = 0 will be sufficient.
 
 
-* `./RunAtlantis.sh: not found` - often due to having a windows end of line (EOL) format (CR LF). Convert to Linux EOF (LF) using notepad++.
+* `/bin/sh: 1: ./RunAtlantis.sh: not found` - often due to having a windows end of line (EOL) format (CR LF). Convert to Linux EOF (LF) using notepad++. See [here](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis#runatlantissh)
 
-* Depending on how `RunAtlantis.sh` is copied to a Linux server you may need to change the permissions so that it can be executed. `chmod 774 RunAtlantis.sh` should make it executable to you and your group
+* `/bin/sh: 1: ./RunAtlantis.sh: Permission denied` - often due to the file not being executable. This can happen if copied from a windows machine to a Linux server. `chmod 774 RunAtlantis.sh` should make it executable to you and your group
 
 
 

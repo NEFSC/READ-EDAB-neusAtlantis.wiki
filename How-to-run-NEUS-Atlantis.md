@@ -56,12 +56,14 @@ Existing versions of the atlantis source code can be found in `home/EDAB/atlanti
 
 -   Run the container and export model output to folder, for example
 
-    > podman run -it\
+    > podman run -rm --name user_taskName\
     > `--`mount "type=bind, src=\$PWD/currentVersion, dst=/app/model"\
     > `--`mount "type=bind, src=\$PWD/out, dst=/app/model/output"\
     > atlantis_6536
 
-This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis_6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `Run_Atlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [RunAtlantis.sh](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#runatlantissh)
+This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis_6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `Run_Atlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [common issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues) section.
+
+Note: The flag `-rm` removes the container after exiting. This is good practice to clean up exited containers. Use `docker ps -a` to view all exited containers remaining in your environment. The flag `--name` is followed by a text string provided by the user to name the container. Useful for identifying your containers if you have several containers running at once or if you are on a network with others running containers
 
 ## Running Atlantis in a container (windows PC)
 
@@ -75,11 +77,11 @@ This docker command will mount the model files (in the `currentVersion` director
 
 -   Do not copy the Dockerfile or makefile (they already exist in the repo)
 
-*NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN repo). NEUS-Atlantis may or may not utilize the latest version, please check the latest release*
+*NOTE: Ensure that you get the appropriate revision of Atlantis (from the SVN repo). NEUS-Atlantis may or may not utilize the latest version, please check the latest [release](https://github.com/NOAA-EDAB/neus-atlantis/releases)*
 
 ### Run Model
 
--   Start docker desktop (This will require elevated access - ITD can help with this)
+-   Start docker desktop
 
 -   Open Windows PowerShell and navigate to the root directory of the cloned repo
 
@@ -91,12 +93,12 @@ This docker command will mount the model files (in the `currentVersion` director
 
     > docker build -t atlantis_6536 .
 
-This creates an image called `atlantis_6536`
+This creates an image called `atlantis_6536`. (This assumes that the source code used in this build is v6536)
 
 -   Run the container and export model output to folder, for example:
 
-    > docker run -it\
-    > `--` mount "type=bind,src=\$pwd/currentVersion,dst=/app/model"\
+    > docker run -rm --name user_taskName\
+    > `--`mount "type=bind,src=\$pwd/currentVersion,dst=/app/model"\
     > `--`mount "type=bind,src=\$pwd/out,dst=/app/model/output"\
     > atlantis_6536
 
@@ -116,16 +118,18 @@ This creates an image called `atlantis_6536`
 
 -   To download a file from the server to local machine `get filename`
 
--   To copy a directory and its contents use the `-r` flag. eg. `put -r localFolder remoteFolder`. The folder has to exist on the remote server for this to copy correctly
+-   To copy ALL CONTENT from a directory on your local machine to the server use the `-r` flag. eg. `put -r localFolder remoteFolder`. The folder has to exist on the remote server for this to copy correctly. All *CONTENT* in `localFolder` will be copied to `remoteFolder`.
+-   Conversely to copy from the server to your local machine `get -r remoteFolder localFolder`
+-   Rather than navigating to respective folders on the server and your local machine you can define the full path in your `get` or `put` command. eg. `get -r remotePath localPath` or `put localPath remotePath`
 
--   Alternatively you can do this in one step `get remotePath localPath` or `put localPath remotePath`
+Note: The order of the argument matter (Always source-destination, from-to)
 
 For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-examples/)
 
 
 ## RunAtlantis.sh
 
--   Contents of `RunAtlantis.sh` script
+-   Contents of `RunAtlantis.sh` script (v6536)
 
     > find /app/model -type f \| xargs dos2unix
     >
@@ -133,17 +137,16 @@ For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-e
 
 The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `output` (this must match the name specified in the `dst` argument). The other file names (.prm, .csv, .nc) are input files all found in the `currentVersion` folder
 
+-   Contents of `RunAtlantis.sh` script (v6626)
+
+    > find /app/model -type f \| xargs dos2unix
+    >
+    > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -m neus_migration.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output
+
+Note: the addition of the `migration.csv` term
+
 **PLEASE SAVE `RunAtlantis.sh` WITH UNIX LINE ENDINGS** . You can do this using notepad++ (Edit -\> EOL Conversions -\> Unix (LF)).
 
-If you receive the following error when trying to run the model
-
-    > "/bin/sh: 1: ./RunAtlantis.sh: Permission denied"
-
-then the permissions are such that the file isn't executable. To rectify this type:
-
-    > chmod 777 RunAtlantis.sh
-    
--   There are a suite of scripts in the [R](https://github.com/NOAA-EDAB/neus-atlantis/tree/master/R) folder of this repo to process the output.
 
 ## Running on windows locally
 
