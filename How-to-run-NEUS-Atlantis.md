@@ -4,7 +4,7 @@ Note: In all following content assume docker = podman. They can be used intercha
 
 -   [Login to server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server)
 
--   [Running Atlantis in a container (on server)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#running-atlantis-in-a-container-on-server)
+-   [Running Atlantis in a container (on server)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis#running-atlantis-in-a-container-on-server)
 
     -   [Setup on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup)
     -   [Run on server](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#run-model)
