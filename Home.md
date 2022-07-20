@@ -5,4 +5,4 @@ Atlantis is a series of submodels (biological, geophysical, fishing, assessment,
 
 ### Publications
 
-* Caracappa, J., Beet, A., Gaichas, S., Gamble, R., Hyde, K., Large, S., Morse, R., Stock, C., Saba, V. (2022). **A northeast United States Atlantis marine ecosystem model with ocean reanalysis and ocean color forcing** *Ecological Modelling* 471 1-16. (DOI: [10.1016/j.ecolmodel.2022.110038](https://www.sciencedirect.com/science/article/pii/S030438002200148X?via%3Dihub))
+* Caracappa, J., Beet, A., Gaichas, S., Gamble, R., Hyde, K., Large, S., Morse, R., Stock, C., Saba, V. (2022). **A northeast United States Atlantis marine ecosystem model with ocean reanalysis and ocean color forcing**. *Ecological Modelling*. 471:1-16. (DOI: [10.1016/j.ecolmodel.2022.110038](https://www.sciencedirect.com/science/article/pii/S030438002200148X?via%3Dihub))
