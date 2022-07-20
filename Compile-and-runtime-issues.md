@@ -31,6 +31,29 @@ Only some versions of the code base can be compiled or run. We have had success 
 
 * 6536
 * 6626
+* 6631
+* 6645 (requires changes to nc file)
+
+
+## How to edit nc files
+
+Atlantis manual chapter 2.7 describes how to edit nc files using two functions, [ncdump](http://www.bic.mni.mcgill.ca/users/sean/Docs/netcdf/guide.txn_79.html) and [ncgen](http://www.bic.mni.mcgill.ca/users/sean/Docs/netcdf/guide.txn_78.html), from the NetCDF libraries.
+
+To edit an nc file called neus-init.nc, navigate to directory (using powershell) where nc file lives:
+
+  > ncdump neus-init.nc > neus-init.cdf
+  
+This creates a file called neus-init.cdf which can be edited in any text editor. Make any changes needed.
+
+When finished, save the cdf file and then convert it back to an nc file using [ncgen](http://www.bic.mni.mcgill.ca/users/sean/Docs/netcdf/guide.txn_78.html)
+
+  > ncgen -b -o neus-init.nc neus-init.cdf
+  
+If you receive a message *Input file contains a BOM indicating a non-UTF8 encoding* you will need to encode the file prior to saving. To do this:
+
+* Open notepad+ 
+* Select Encoding -> Convert to UTF-8
+* Save
 
 
 
