@@ -131,15 +131,3 @@ Need to add the migrations.csv to the Run command
 This is the version used for the initial [release](https://github.com/NOAA-EDAB/neus-atlantis/releases/tag/v2.0.0) of the Northeast United States Atlantis model
 
 
-## Compiler issues
-
-### preRules.am
-
-You may need to comment out:
-
-WARN += -Wno-error=pointerbool-conversion
-
-You may need to add:
-
-WARN += -Wno-error=misleading-indentation
-
