@@ -16,7 +16,7 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 
 ## Run time
 
-* Updates in the code often contain additional parameters in the prm files. Errors at run time will often inform you which parameter(s) can't be located in which prm file. Often adding the parameter with a default value = 0 will be sufficient.
+* Updates in the atlantis code base often contain additional parameters in the prm files. Errors at run time will often inform you which parameter(s) are [missing from which prm file(s)](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates). Often adding the parameter with a default value = 0 will be sufficient.
 
 
 * `/bin/sh: 1: ./RunAtlantis.sh: not found` - often due to having a windows end of line (EOL) format (CR LF). Convert to Linux EOF (LF) using notepad++ (Edit -\> EOL Conversions -\> Unix (LF)).
@@ -27,7 +27,7 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 
 ## Stable versions
 
-Only some versions of the code base can be compiled or run. We have had success with the following versions. While getting the model to compile is a good first step. Getting it to run for different versions of the code base using the same parameter files can be challenging since the models requirements for inputs changes over time.
+Only some versions of the code base can be compiled or run. We have had success with the following versions. While getting the model to compile is a good first step. Getting it to run for different versions of the code base using the same parameter files can be challenging since the models requirements for inputs [changes over time](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates).
 
 * 6536
 * 6626
