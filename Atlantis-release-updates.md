@@ -1,0 +1,145 @@
+Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model
+
+
+## v6645
+
+### run.prm
+
+Relevant to Australia model. Maximum number of species in basket quota
+
+    > K_num_basket 1 
+    
+
+### harvest.prm
+
+Required for each species (XXX) in the model followed by nn, the number of fleets in the model.
+
+    spawn_closure_XXX nn
+    Vector of zeros and ones of length nn
+
+eg. for Mackerel (MAK) with 28 fleets in the model
+
+    spawn_closure_MAK 28
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+
+### initial conditions nc
+
+The nc file will need to be edited using ncdump, ncgen functions from NetCDF libraries.
+
+    `DayLight` variable will need to be added
+
+Copy all entries related to `Light` found in the nc file and name them `DayLight`. There will probably be a light entries for each forced lower trophic group.
+
+### fishing.prm
+
+Flag indicating whether warning messages about spawn and movement being environmentally constrained are activated
+
+    flagenviro_warn 0
+
+### biology.prm
+
+Contaminants added. Not used in neus-model.
+
+
+## v6631
+
+### run.prm 
+
+Flag indicating polar - so there will be 24 hrs of daylight/night seasonally
+
+    flagIsPolar 0 
+
+### forcing.prm
+
+Prior to v6631 each tracer had a single entry of the form: eg, for tracer `Diatom_N`
+
+    Diatom_N_use_resets 0
+  
+This line is now replaced by multiple lines. One line for each forcing file. For example if the model is forced with 10 years of `Diatom_N` data, the entries would have the form:
+
+    Diatom_N_File0.use_resets 0 
+    Diatom_N_File1.use_resets 0
+    Diatom_N_File2.use_resets 0
+    Diatom_N_File3.use_resets 0
+    Diatom_N_File4.use_resets 0
+    Diatom_N_File5.use_resets 0
+    Diatom_N_File6.use_resets 0
+    Diatom_N_File7.use_resets 0
+    Diatom_N_File8.use_resets 0
+    Diatom_N_File9.use_resets 0
+    Diatom_N_File10.use_resets 0
+
+
+## v6626
+
+### run.prm
+
+    flag_pollutants_factors 0
+    flag_pollutant_impacts 0
+    flag_migration_on 0
+    flag_contam_sanity_check 0
+
+### forcing.prm
+
+    use_pollutantfiles 0
+    Diatom_N_use_resets 0
+    PicoPhytopl_N_use_resets 0 
+    Diatom_S_use_resets 0
+    DinoFlag_N_use_resets 0 
+    Lab_Det_N_use_resets 0 
+    
+Forcing movement parameters (see v6598 for details). Not used in NEUS model
+
+### biology.prm
+
+lines containing XXX need to be replicated for each species in the model
+
+    juv_transition_thresh 0 
+    mat_transition_thresh 0 
+    rugosity_bozec_a 16.0
+    rugosity_bozec_b 1.5
+    rugosity_bozec_c 8.0
+    rugosity_bozec_d 3.0
+    flag_keep_plusgroupXXX 0
+    XXXBMS_cohort_recruit_entry 0
+
+### harvest.prm
+
+    flagKeepZeroCatchTS 0
+    discardTAC 0 
+
+### Migration.csv
+
+Migration file required specifying which species migrate and when. See the [blog](https://confluence.csiro.au/pages/viewpage.action?spaceKey=Atlantis&postingDay=2022%2F5%2F2&title=Migration+Upgrade) for details n how to structure this file
+
+### groups.csv
+
+Two additional columns are required named. 
+
+* `NumMigrations`.  Indicating the number of migrations initiated per calendar year. 
+* `MultiYrMigrations` A value of 1 indicates at least one of the migrations started per year can last for many years
+
+### RunAtlantis.sh
+
+Need to add the migrations.csv to the Run command
+
+    ... -m migrations.csv ...
+
+
+## v6536
+
+This is the version used for the initial [release](https://github.com/NOAA-EDAB/neus-atlantis/releases/tag/v2.0.0) of the Northeast United States Atlantis model
+
+
+## Compiler issues
+
+### preRules.am
+
+You may need to comment out:
+
+WARN += -Wno-error=pointerbool-conversion
+
+You may need to add:
+
+WARN += -Wno-error=misleading-indentation
+
