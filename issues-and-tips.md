@@ -1,13 +1,13 @@
 
-- [Compilation issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues#compilation)
+- [Compilation issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#compilation)
 
-- [Run time issues]()
+- [Run time issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#run-time)
 
-- [Stable Atlantis versions]()
+- [Stable Atlantis versions](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#stable-versions)
 
-- [How to edit nc files]()
+- [How to edit nc files](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#how-to-edit-nc-files)
 
-- [Podman tips]()
+- [Podman tips](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#podman-tips)
 
 
 
