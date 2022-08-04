@@ -1,5 +1,5 @@
 
-- [Compilation issues](compilation)
+- [Compilation issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues#compilation)
 
 - [Run time issues]()
 
