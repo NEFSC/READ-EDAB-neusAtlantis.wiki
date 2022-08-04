@@ -55,5 +55,13 @@ If you receive a message *Input file contains a BOM indicating a non-UTF8 encodi
 * Select Encoding -> Convert to UTF-8
 * Save
 
+## Podman tips
+
+* To run multiple containers with each container dedicated to its own core
+
+  > podman run --cpuset-cpus=X
+  
+where X is the core number
+ 
 
 
