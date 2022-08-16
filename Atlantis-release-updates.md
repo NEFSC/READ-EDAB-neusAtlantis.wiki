@@ -1,7 +1,7 @@
 Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model
 
 
-## v6645
+# v6645
 
 ### run.prm
 
@@ -41,7 +41,7 @@ Flag indicating whether warning messages about spawn and movement being environm
 Contaminants added. Not used in neus-model.
 
 
-## v6631
+# v6631
 
 ### run.prm 
 
@@ -70,18 +70,15 @@ This line is now replaced by multiple lines. One line for each forcing file. For
     Diatom_N_File10.use_resets 0
 
 
-## v6626
+# v6626
 
 ### run.prm
 
-    flag_pollutants_factors 0
-    flag_pollutant_impacts 0
     flag_migration_on 0
     flag_contam_sanity_check 0
 
 ### forcing.prm
 
-    use_pollutantfiles 0
     Diatom_N_use_resets 0
     PicoPhytopl_N_use_resets 0 
     Diatom_S_use_resets 0
@@ -96,17 +93,8 @@ lines containing XXX need to be replicated for each species in the model
 
     juv_transition_thresh 0 
     mat_transition_thresh 0 
-    rugosity_bozec_a 16.0
-    rugosity_bozec_b 1.5
-    rugosity_bozec_c 8.0
-    rugosity_bozec_d 3.0
     flag_keep_plusgroupXXX 0
-    XXXBMS_cohort_recruit_entry 0
 
-### harvest.prm
-
-    flagKeepZeroCatchTS 0
-    discardTAC 0 
 
 ### Migration.csv
 
@@ -125,8 +113,46 @@ Need to add the migrations.csv to the Run command
 
     ... -m migrations.csv ...
 
+# v6599
 
-## v6536
+Changes required in configure.ac before success in building
+
+  * AC_PREREQ([2.71]) to AC_PREREQ([2.64])
+  * Comment out line: AC_CHECK_INCLUDES_DEFAULT
+
+
+### forcing.prm
+
+    use_pollutantfiles 0
+
+### run.prm
+
+    flag_pollutants_factors 0
+    flag_pollutant_impacts 0
+
+### harvest.prm
+
+    flagKeepZeroCatchTS 0
+
+
+# v5680
+
+### biology.prm
+
+lines containing XXX need to be replicated for each species in the model
+
+    rugosity_bozec_a 16.0
+    rugosity_bozec_b 1.5
+    rugosity_bozec_c 8.0
+    rugosity_bozec_d 3.0
+    XXX_cohort_recruit_entry 0
+
+### harvest.prm
+
+    discardTAC 0 
+
+
+# v6536
 
 This is the version used for the initial [release](https://github.com/NOAA-EDAB/neus-atlantis/releases/tag/v2.0.0) of the Northeast United States Atlantis model
 
