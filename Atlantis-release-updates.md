@@ -30,7 +30,7 @@ The nc file will need to be edited using ncdump, ncgen functions from NetCDF lib
 
 Copy all entries related to `Light` found in the nc file and name them `DayLight`. There will probably be a light entries for each forced lower trophic group.
 
-### fishing.prm
+### run.prm
 
 Flag indicating whether warning messages about spawn and movement being environmentally constrained are activated
 
