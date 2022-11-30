@@ -127,7 +127,7 @@ Changes required in configure.ac before success in building
 
 ### run.prm
 
-    flag_pollutants_factors 0
+    flag_pollutant_factors 0
     flag_pollutant_impacts 0
 
 ### harvest.prm
