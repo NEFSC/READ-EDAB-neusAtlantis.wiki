@@ -9,6 +9,9 @@ Relevant to Australia model. Maximum number of species in basket quota
 
     > K_num_basket 1 
     
+Flag indicating whether warning messages about spawn and movement being environmentally constrained are activated
+
+    > flagenviro_warn 0
 
 ### harvest.prm
 
@@ -29,12 +32,6 @@ The nc file will need to be edited using ncdump, ncgen functions from NetCDF lib
     `DayLight` variable will need to be added
 
 Copy all entries related to `Light` found in the nc file and name them `DayLight`. There will probably be a light entries for each forced lower trophic group.
-
-### run.prm
-
-Flag indicating whether warning messages about spawn and movement being environmentally constrained are activated
-
-    flagenviro_warn 0
 
 ### biology.prm
 
