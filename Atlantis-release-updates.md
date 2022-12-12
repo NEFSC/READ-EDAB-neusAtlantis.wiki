@@ -1,11 +1,34 @@
 Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model
 
 
+# [v6665](https://confluence.csiro.au/display/Atlantis/2022/11/04/Changed+Handling+of+Reproduction+Parameters)
+
+### run.prm
+
+Dumps total biomass (across every MIGID entry) from migration array into biomindx.txt. Previously while migrators were outside the model, their biomass was not reported inn the NetCDF output file
+
+    > flag_mig_in_bioindx 1 
+    
+### biology.prm
+
+The parameters `flaglocalrecruitXXX` and `flagext_reprodXXX` have been removed and added to the `groups.csv` file
+
+### groups.csv
+
+Two additional columns are required
+
+* `ExternalReproduction`. Indicates if the group spawn inside the model domain (0) or outside (1). Replaces `flagext_reprodXXX` parameter in `biology.prm`
+* `RecruitType` - Indicates Recruitment. 0 = independent distribution (use recruit_hdistrib), 1 = at parental locations, 2 = external (into Migration Array), 3 = using a forced larval dispersal matrix, 4 = salmonid lifestyle where recruit into the model before then migrating out again as a juvenile (returning later as an adult) Replaces `flaglocalrecruitXXX` parameter in `biology.prm`
+
+### harvest.prm
+
+Added `XXX_mFC_endage` to mirror `XXX_mFC_startage`. Confluence [blog](https://confluence.csiro.au/display/Atlantis/2022/09/27/End+age+for+the+application+of+fishing+mortality). NEUS forces catch so these are ignored.
+
 # v6645
 
 ### run.prm
 
-Relevant to Australia model. Maximum number of species in basket quota
+Relevant to Australia model. Maximum number of species in [basket quota](https://confluence.csiro.au/display/Atlantis/2022/07/17/Basket+Quotas)
 
     > K_num_basket 1 
     
@@ -25,7 +48,7 @@ eg. for Mackerel (MAK) with 28 fleets in the model
     spawn_closure_MAK 28
     0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
 
-### initial conditions nc
+### [initial conditions nc](https://confluence.csiro.au/display/Atlantis/2022/06/27/Daylight)
 
 The nc file will need to be edited using ncdump, ncgen functions from NetCDF libraries.
 
@@ -99,7 +122,7 @@ Migration file required specifying which species migrate and when. See the [blog
 
 ### groups.csv
 
-Two additional columns are required named. 
+Two additional columns are required. 
 
 * `NumMigrations`.  Indicating the number of migrations initiated per calendar year. 
 * `MultiYrMigrations` A value of 1 indicates at least one of the migrations started per year can last for many years
