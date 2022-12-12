@@ -17,7 +17,7 @@ The parameters `flaglocalrecruitXXX` and `flagext_reprodXXX` have been removed a
 
 Two additional columns are required
 
-* `ExternalReproduction`. Indicates if the group spawn inside the model domain (0) or outside (1). Replaces `flagext_reprodXXX` parameter in `biology.prm`
+* `ExternalReproduction` -  Indicates if the group spawn inside the model domain (0) or outside (1). Replaces `flagext_reprodXXX` parameter in `biology.prm`
 * `RecruitType` - Indicates Recruitment. 0 = independent distribution (use recruit_hdistrib), 1 = at parental locations, 2 = external (into Migration Array), 3 = using a forced larval dispersal matrix, 4 = salmonid lifestyle where recruit into the model before then migrating out again as a juvenile (returning later as an adult) Replaces `flaglocalrecruitXXX` parameter in `biology.prm`
 
 ### harvest.prm
@@ -124,8 +124,8 @@ Migration file required specifying which species migrate and when. See the [blog
 
 Two additional columns are required. 
 
-* `NumMigrations`.  Indicating the number of migrations initiated per calendar year. 
-* `MultiYrMigrations` A value of 1 indicates at least one of the migrations started per year can last for many years
+* `NumMigrations` - Indicating the number of migrations initiated per calendar year. 
+* `MultiYrMigrations` - A value of 1 indicates at least one of the migrations started per year can last for many years
 
 ### RunAtlantis.sh
 
