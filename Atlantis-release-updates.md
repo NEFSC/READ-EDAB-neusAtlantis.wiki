@@ -1,4 +1,4 @@
-Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model
+Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model. Each release assumes all prior release changes have been implemented.
 
 
 # [v6665](https://confluence.csiro.au/display/Atlantis/2022/11/04/Changed+Handling+of+Reproduction+Parameters)
