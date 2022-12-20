@@ -109,10 +109,13 @@ Forcing movement parameters (see v6598 for details). Not used in NEUS model
 
 ### biology.prm
 
+By default mat_transition_thresh should be something high like 0.99 and juv_transition_thresh something lower like 0.1 or 0.5 etc, so this only comes into play when the majority of the adult population is outside the model and juveniles not (v6617)
+
+    juv_transition_thresh 0.1 
+    mat_transition_thresh 0.99 
+
 lines containing XXX need to be replicated for each species in the model
 
-    juv_transition_thresh 0 
-    mat_transition_thresh 0 
     flag_keep_plusgroupXXX 0
 
 
