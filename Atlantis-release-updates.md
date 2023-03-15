@@ -116,7 +116,7 @@ By default mat_transition_thresh should be something high like 0.99 and juv_tran
 
 lines containing XXX need to be replicated for each species in the model
 
-    flag_keep_plusgroupXXX 0
+    flagkeep_plusgroupXXX 0
 
 
 ### Migration.csv
