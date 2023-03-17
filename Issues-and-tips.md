@@ -42,7 +42,7 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 
 * `/bin/sh: 1: ./RunAtlantis.sh: Permission denied` - often due to the file not being executable. This can happen if copied from a windows machine to a Linux server. `chmod 774 RunAtlantis.sh` should make it executable to you and your group
 
-
+* `Util_Read_Functional_Group_XML: you have MAK as fished but not impacted, set impacted to 1 for this group to continue please` - ???
 
 ## Stable versions
 
@@ -51,9 +51,9 @@ Only some versions of the code base can be compiled or run. We have had success 
 * 6536
 * 6580 (Wont run with migration turned on for NEUS model)
 * 6599 (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
-* 6626
-* 6631
-* 6645 (requires changes to nc file)
+[* 6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626)
+[* 6631](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6631)
+* [6645](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6645) (requires changes to nc file)
 
 
 ## How to edit nc files
