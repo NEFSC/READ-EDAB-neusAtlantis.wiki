@@ -51,8 +51,8 @@ Only some versions of the code base can be compiled or run. We have had success 
 * 6536
 * 6580 (Wont run with migration turned on for NEUS model)
 * 6599 (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
-[* 6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626)
-[* 6631](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6631)
+* [6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626)
+* [6631](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6631)
 * [6645](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6645) (requires changes to nc file)
 
 
