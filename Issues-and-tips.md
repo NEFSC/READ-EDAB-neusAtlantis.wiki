@@ -19,13 +19,19 @@ Some common issues we've encountered during compilation or run time and how they
 
 You may need to add:
 
-    > WARN += -Wno-error=pointerbool-conversion
+    > WARN += -Wno-error=pointer-bool-conversion
 
 This prevents warnings associated with converting pointers to boolean from halting compilation
 
     > WARN += -Wno-error=misleading-indentation
 
 This prevents warnings associated with improper indentation (Due to stricter rules as newer versions of gcc are used) from halting compilation
+
+    > WARN += -Wno-nullability-completeness
+    > WARN += -Wno-error=unused-but-set-variable
+    > WARN += -Wno-error=implicit-function-declaration
+
+
 
 ## Run time
 
