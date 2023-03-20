@@ -42,7 +42,7 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 
 * `/bin/sh: 1: ./RunAtlantis.sh: Permission denied` - often due to the file not being executable. This can happen if copied from a windows machine to a Linux server. `chmod 774 RunAtlantis.sh` should make it executable to you and your group
 
-* `Util_Read_Functional_Group_XML: you have MAK as fished but not impacted, set impacted to 1 for this group to continue please` - ???
+* `Util_Read_Functional_Group_XML: you have MAK as fished but not impacted, set impacted to 1 for this group to continue please` - The order of columns in groups file are not correct. (NumMigrations, MultiYrMigrations, ExternalReproduction, RecruitType)
 
 ## Stable versions
 
