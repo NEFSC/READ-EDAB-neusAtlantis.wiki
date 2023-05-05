@@ -51,10 +51,26 @@ Only some versions of the code base can be compiled or run. We have had success 
 * [6536](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6536)
 * [6580](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6580) (Wont run with migration turned on for NEUS model)
 * [6599](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6599) (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
-* [6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626)(requires changes to groups.csv)
+* [6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626) (requires changes to groups.csv)
 * [6631](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6631)
 * [6645](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6645) (requires changes to nc file)
-* [6665](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6665)(requrires changes to groups.csv)
+* [6665](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6665) (requires changes to groups.csv)
+
+## Model output comparison among versions
+
+NEUS atlantis focused much of its energy calibrating to atlantis v6536. 
+Demands on the NEUS atlantis model required an update to a later version of the atlantis code. 
+Later versions contain increased functionality (integration with R, forcing spatial abundance -box level proportions through time, forcing growth by scaling `mum` parameter, including contaminants and pollutants) and various bug fixes, one of which related to migrating species. 
+
+Comparisons of model output between different versions of the code is vitally important. Updates to the code should not drastically effect the behavior of the model. However when updating from NEUS from v6536 to v6665 the model output was drastically different.
+
+This was due to several reasons:
+
+1. There is a bug with constant recruitment `flagrecruitXXX = 1`. Solution: Changed to Beverton-Holt recruitment (`flagrecruitXXX = 3`)
+2. There still seems to be an issue with migrating species. Solution: Unresolved
+3. Set `flagtempdepend = 1` to get the proper environmental scaling on recruitment.
+4. Set `XXX_k_temp_const = 2` as a requiremnt for `flagtempdepend` (although doesn't have a function in model). Expand ...
+5. Some internal calibration groups with `flagrecruitXXX = 12`. Expand ...
 
 
 ## How to edit nc files

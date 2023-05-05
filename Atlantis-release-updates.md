@@ -5,7 +5,7 @@ Updating to more recent versions of the source code is not always straightforwar
 
 ### run.prm
 
-Dumps total biomass (across every MIGID entry) from migration array into biomindx.txt. Previously while migrators were outside the model, their biomass was not reported inn the NetCDF output file
+Dumps total biomass (across every MIGID entry) from migration array into biomindx.txt. Previously while a migrator was outside the model, its biomass was not reported in the NetCDF output file
 
     > flag_mig_in_bioindx 1 
     > flag_old_embryo_init 0
@@ -14,10 +14,6 @@ Dumps total biomass (across every MIGID entry) from migration array into biomind
 
 The parameters `flaglocalrecruitXXX` and `flagext_reprodXXX` have been removed and added to the `groups.csv` file
 
-`flagtempdepend 1` to get the proper environmental scaling on recruitment 
-`XXX_k_temp_const 2` as a requiremnt for flagtempdepend (although doesn't have a function in model)
-
-Some internal calibration groups with `flagrecruitXXX 12`
 
 ### groups.csv
 
