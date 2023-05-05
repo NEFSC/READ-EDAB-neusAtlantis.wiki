@@ -44,9 +44,9 @@ Existing versions of the atlantis source code can be found in `home/EDAB/atlanti
 
 -   Create the docker file for this version (don't forget the period!):
 
-    > podman build -t atlantis_xxxx .
+    > podman build -t atlantis:xxxx .
 
--   This creates an image called `atlantis_xxxx` where `xxxx` is the atlantis version number.
+-   This creates an image called `atlantis:xxxx` where `xxxx` is the atlantis version number (tag).
 
 ### Run Model
 
@@ -59,11 +59,11 @@ Existing versions of the atlantis source code can be found in `home/EDAB/atlanti
     > podman run -rm --name user_taskName\
     > `--`mount "type=bind, src=\$PWD/currentVersion, dst=/app/model"\
     > `--`mount "type=bind, src=\$PWD/out, dst=/app/model/output"\
-    > atlantis_6536
+    > atlantis:6536
 
-This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis_6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `Run_Atlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [common issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues) section.
+This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis:6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `RunAtlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [common issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues) section.
 
-Note: The flag `-rm` removes the container after exiting. This is good practice to clean up exited containers. Use `docker ps -a` to view all exited containers remaining in your environment. The flag `--name` is followed by a text string provided by the user to name the container. Useful for identifying your containers if you have several containers running at once or if you are on a network with others running containers
+Note: The flag `-rm` removes the container after exiting. This is good practice to clean up exited containers. `$PWD$` can be substituted for the full path. Use `docker ps -a` to view all exited containers remaining in your environment. The flag `--name` is followed by a text string provided by the user to name the container. Useful for identifying your containers if you have several containers running at once or if you are on a network with others running containers
 
 ## Running Atlantis in a container (windows PC)
 
@@ -87,24 +87,24 @@ Note: The flag `-rm` removes the container after exiting. This is good practice 
 
 -   Build the docker image using the `Dockerfile` (already present in the root) using the following command (don't forget the trailing period!):
 
-    > docker build -t atlantis_xxxx .
+    > docker build -t atlantis:xxxx .
 
     where `xxxx` is the version of Atlantis you intend to use. For example:
 
-    > docker build -t atlantis_6536 .
+    > docker build -t atlantis:6536 .
 
-This creates an image called `atlantis_6536`. (This assumes that the source code used in this build is v6536)
+This creates an image called `atlantis:6536`, with a tag of 6536 (This assumes that the source code used in this build is v6536)
 
 -   Run the container and export model output to folder, for example:
 
     > docker run -rm --name user_taskName\
     > `--`mount "type=bind,src=\$pwd/currentVersion,dst=/app/model"\
     > `--`mount "type=bind,src=\$pwd/out,dst=/app/model/output"\
-    > atlantis_6536
+    > atlantis:6536
 
--   This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the `out` folder. Note: the output folder defined in the `Run_Atlantis.sh` shell script must match the name defined in the `dst` argument.
+-   This will mount the model files to the `app/model` directory in the container. The model will run and the output will be exported to the `out` folder. Note: the output folder defined in the `RunAtlantis.sh` shell script must match the name defined in the `dst` argument.
 
-    *Note: `$pwd` is a variable that stores the present working directory. It should contain the path to the root directory of the repo.*
+    *Note: `$pwd` is a variable that stores the present working directory. It should contain the path to the root directory of the repo. You can replace with the full path if desired*
 
 ## Transferring Files to Server
 
