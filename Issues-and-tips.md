@@ -48,12 +48,13 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 
 Only some versions of the code base can be compiled or run. We have had success with the following versions. While getting the model to compile is a good first step. Getting it to run for different versions of the code base using the same parameter files can be challenging since the models requirements for inputs [changes over time](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates).
 
-* 6536
-* 6580 (Wont run with migration turned on for NEUS model)
-* 6599 (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
-* [6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626)
+* [6536](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6536)
+* [6580](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6580) (Wont run with migration turned on for NEUS model)
+* [6599](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6599) (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
+* [6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626)(requires changes to groups.csv)
 * [6631](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6631)
 * [6645](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6645) (requires changes to nc file)
+* [6665](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6665)(requrires changes to groups.csv)
 
 
 ## How to edit nc files
