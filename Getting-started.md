@@ -45,9 +45,9 @@ For Atlantis version prior to v6554, use this Dockerfile
 
     CMD ["RunAtlantis.sh"]
 
-Note: You can also use debian:stretch if you have build errors
+Note: You can also use `debian:stretch` if you have build errors
 
-For Atlantis versions v6554 to v6671, use this Dockerfile
+For Atlantis versions v6554 to v6668, use this Dockerfile
 
     FROM ubuntu:18.04
     RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix gawk nano
@@ -65,7 +65,7 @@ For Atlantis versions v6554 to v6671, use this Dockerfile
 
     CMD ["RunAtlantis.sh"]
 
-For Atlantis versions v6673 to the current version, use this Dockerfile (R is added to the build)
+For Atlantis versions v6669 to the current version, use this Dockerfile (R is added to the build)
 
     FROM ubuntu:18.04
 
