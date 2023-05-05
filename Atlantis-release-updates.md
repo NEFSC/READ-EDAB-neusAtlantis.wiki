@@ -8,8 +8,7 @@ Updating to more recent versions of the source code is not always straightforwar
 Dumps total biomass (across every MIGID entry) from migration array into biomindx.txt. Previously while a migrator was outside the model, its biomass was not reported in the NetCDF output file
 
     > flag_mig_in_bioindx 1 
-    > flag_old_embryo_init 0
-    
+
 ### biology.prm
 
 The parameters `flaglocalrecruitXXX` and `flagext_reprodXXX` have been removed and added to the `groups.csv` file
