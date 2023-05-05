@@ -41,10 +41,13 @@ For Atlantis version prior to v6554, use this Dockerfile
     RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
     WORKDIR /app/model
 
-    CMD ./RunAtlantis.sh
+    ENTRYPOINT ["sh"]
 
+    CMD ["RunAtlantis.sh"]
 
-For Atlantis versions v6554 to the current version, use this Dockerfile
+Note: You can also use debian:stretch if you have build errors
+
+For Atlantis versions v6554 to v6671, use this Dockerfile
 
     FROM ubuntu:18.04
     RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix gawk nano
@@ -58,28 +61,50 @@ For Atlantis versions v6554 to the current version, use this Dockerfile
 
     WORKDIR /app/model
 
-    CMD ./RunAtlantis.sh
+    ENTRYPOINT ["sh"]
+
+    CMD ["RunAtlantis.sh"]
+
+For Atlantis versions v6673 to the current version, use this Dockerfile (R is added to the build)
+
+    FROM ubuntu:18.04
+
+    ENV TZ=America/New_York
+    RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+    RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev     libproj-dev subversion valgrind dos2unix nano r-base
+
+    COPY .svn /app/.svn
+    COPY atlantis /app/atlantis
+
+    RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure --enable-rassesslink && make && make install
+
+    WORKDIR /app/model
+
+    ENTRYPOINT ["sh"]
+
+    CMD ["RunAtlantis.sh"]
 
 
 -   Build the docker image. From within the directory containing the Dockerfile, type
 
-    > docker build -t atlantis_example .
+    > docker build -t atlantis:example .
 
 Don't forget to type the period!
 
-This will take 10-15 mins to build the image. An image will be built with the name `atlantis_example` (Note: the `-t` flag is used to give the image a name)
+This will take 10-15 mins to build the image. An image will be built with the name `atlantis:example` (Note: the `-t` flag is used to give the image a name)
 
 -   Run the image
 
     > docker run\
     > `--`mount "type=bind, src=/full_path_to_example, dst=/app/model"\
-    > atlantis_example
+    > atlantis:example
     >
     > eg.
     >
     > docker run\
     > `--`mount "type=bind, src=\$PWD/example, dst=/app/model"\
-    > atlantis_example
+    > atlantis:example
 
 This will mount the model input files (prm, bgn, csvs etc) to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script. This output folder will be created inside the `example` folder
 
