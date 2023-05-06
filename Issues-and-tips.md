@@ -5,7 +5,7 @@
 
 - [Stable Atlantis versions](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#stable-versions)
 
-- [Model output comparison among versions](#comps)
+- [Model output comparison among versions](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#model-output-comparison-among-versions-comps)
 
 - [How to edit nc files](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#how-to-edit-nc-files)
 
@@ -58,7 +58,7 @@ Only some versions of the code base can be compiled or run. We have had success 
 * [6645](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6645) (requires changes to nc file)
 * [6665](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6665) (requires changes to groups.csv)
 
-## Model output comparison among versions {#comps}
+## Model output comparison among versions
 
 NEUS atlantis focused much of its energy calibrating to atlantis v6536. 
 Demands on the NEUS atlantis model required an update to a later version of the atlantis code. 
