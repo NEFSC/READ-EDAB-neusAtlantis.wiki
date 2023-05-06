@@ -5,7 +5,7 @@
 
 - [Stable Atlantis versions](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#stable-versions)
 
-- [Model output comparison among versions](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#model-output-comparison-among-versions-comps)
+- [Model output comparison among versions](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#model-output-comparison-among-versions)
 
 - [How to edit nc files](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips#how-to-edit-nc-files)
 
