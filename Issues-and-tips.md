@@ -33,6 +33,10 @@ This prevents warnings associated with improper indentation (Due to stricter rul
     > WARN += -Wno-error=unused-but-set-variable
     > WARN += -Wno-error=implicit-function-declaration
 
+### Errors:
+
+* `dfRead: Can't open /app/model/xxxx` - Check that there are no trailing spaces at end of file path
+
 
 
 ## Run time
