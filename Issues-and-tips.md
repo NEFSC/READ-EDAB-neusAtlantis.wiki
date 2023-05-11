@@ -72,12 +72,12 @@ Comparisons of model output between different versions of the code is vitally im
 
 This was due to several reasons:
 
-1. There is a bug with constant recruitment `flagrecruitXXX = 1`. Solution: Changed to Beverton-Holt recruitment (`flagrecruitXXX = 3`)
-2. There still seems to be an issue with migrating species. Solution: Unresolved
-3. Set `flagtempdepend = 1` to get the proper environmental scaling on recruitment.
-4. Set `XXX_k_temp_const = 2` as a requiremnt for `flagtempdepend` (although doesn't have a function in model). Expand ...
-5. Some internal calibration groups with `flagrecruitXXX = 12`. Expand ...
-6.  Set `flag_old_embryo_init = 0` Expand ...
+1. There is a bug with constant recruitment `flagrecruitXXX = 1`. Solution: Changed to Beverton-Holt recruitment (`flagrecruitXXX = 3`) or pupping recruitment (type 12)
+2. Migration operates differently and species tuned to prior migration bugs needs to be recalibrated with new migration parameters
+3. Recruitment was "zeroed out" due to the `min_spawn_temp` and `max_spawn_temp` not getting read in properly. Set `flagtempdepend = 1` to get the proper environmental scaling on recruitment.
+4. Set `XXX_k_temp_const = 2` as a requirement for `flagtempdepend`. This seems to be a required parameter if `flagtempdepend` is turned on, but doesn't get actively used
+5. Apex predators and mammals behaving differently between versions (maybe due to migration changes)
+
 
 
 ## How to edit nc files
