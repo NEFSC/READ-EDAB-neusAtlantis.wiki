@@ -21,6 +21,7 @@ Note: In all following content assume docker = podman. They can be used intercha
 Note: Setting up atlantis is slightly different depending on the platform you are using.
 
 -   [Docker on windows](#docker-on-a-windows-machine)
+-   [Docker on linux/mac](#dockerpodman-on-a-linux-or-mac)
 -   [Docker on Linux server](#dockerpodman-on-a-linux-server)
 -   [Windows desktop](#windows-desktop)
 -   [Build a docker image and run it](#build-and-run-the-docker-image)
@@ -28,11 +29,16 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 ### Docker on a windows machine
 
 -   You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
--   Open Windows Powershell, and navigate to the folder containing the downloaded files from CSIRO SVN repo. Edit the [`Dockerfile`](#Building-and-running-a-docker-image)
+-   Alternatively you can install [Podman](https://podman.io/docs/installation) (This has not been tested)
+
+### Docker/Podman on a linux or mac
+
+-   You will first need to install [Docker Desktop](https://docs.docker.com/desktop/install/linux-install/) on your system and create an account on Docker Hub (From which you will be pulling base images)
+-   Alternatively you can install [Podman](https://podman.io/docs/installation)
 
 ### Docker/Podman on a Linux server
 
-Docker/Podman is installed on an internal server. You will need permissions to access the server. Your username will also need to be added to the Docker/Podman group so you can access the daemon. Contact ITD. Since Docker/Podman is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
+You will need to make sure Docker or Podman is installed on an internal server. You will need permissions to access the server. Your username will also need to be added to the Docker/Podman group so you can access the daemon (Docker only). Since Docker/Podman is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 
 ### Windows desktop
 
