@@ -23,11 +23,24 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 -   [Docker on windows](#docker-on-a-windows-machine)
 -   [Docker on Linux server](#dockerpodman-on-a-linux-server)
 -   [Windows desktop](#windows-desktop)
+-   [Build a docker image and run it](#build-and-run-the-docker-image)
 
 ### Docker on a windows machine
 
 -   You will first need to install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your system and create an account on Docker Hub (From which you will be pulling base images)
--   Open Windows Powershell, and navigate to the folder containing the downloaded files from CSIRO SVN repo. Edit the `Dockerfile` to contain the following:
+-   Open Windows Powershell, and navigate to the folder containing the downloaded files from CSIRO SVN repo. Edit the [`Dockerfile`](#Building-and-running-a-docker-image)
+
+### Docker/Podman on a Linux server
+
+Docker/Podman is installed on an internal server. You will need permissions to access the server. Your username will also need to be added to the Docker/Podman group so you can access the daemon. Contact ITD. Since Docker/Podman is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
+
+### Windows desktop
+
+As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker/Podman.
+
+### Build and run the docker image
+
+Locate the `Dockerfile` that is bundled with the Atlantis code and edit the file to replace the contents with:
 
 For Atlantis version prior to v6554, use this Dockerfile
 <!-- -->
@@ -128,14 +141,6 @@ This will mount the model input files (prm, bgn, csvs etc) to the `app/model` di
 The first line is required to allow for execution of the commands that follow. The second line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. 
 
 The third line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are all input files that can be found in the `example` folder
-
-### Docker/Podman on a Linux server
-
-Docker/Podman is installed on an internal server. You will need permissions to access the server. Your username will also need to be added to the Docker/Podman group so you can access the daemon. Contact ITD. Since Docker/Podman is configured on the server no set up it required. Read [Running NEUS-Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
-
-### Windows desktop
-
-As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker/Podman.
 
 ### Legacy workflow (Windows)
 
