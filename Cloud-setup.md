@@ -7,7 +7,7 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
 
 ## Contents
 
-1.  [Log into Parallel works](#login)
+1.  [Log into Parallel works](#log-into-parallel-works)
 2.  [Create a snapshot](#create-a-snapshot)
 3.  [Create a Resource](#create-a-resource)
 4.  [Add code in User Bootstrap section of resource](#bootstrap)
