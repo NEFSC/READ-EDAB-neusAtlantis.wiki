@@ -1,6 +1,6 @@
 
 
-## NOAA Cloud {#noaa-cloud}
+## NOAA Cloud
 
 NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currently the underlying operating system on Azure is RHEL7/Centos7 which reaches end of life in June 2024. "There is no plan for OS upgrade until 09/30/2023. We have suggested an OS version upgrade to RL8, which is being reviewed by NOAA RDHPCS." Once there is an OS update some of the set up below will break (since it is dependent on Centos7)
 
@@ -10,25 +10,25 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
 1.  [Log into Parallel works](#log-into-parallel-works)
 2.  [Create a snapshot](#create-a-snapshot)
 3.  [Create a Resource](#create-a-resource)
-4.  [Add code in User Bootstrap section of resource](#bootstrap)
-5.  [Create a compute partition (to run the model)](#partition)
+4.  [Add code in User Bootstrap section of resource](#add-code-in-user-bootstrap)
+5.  [Create a compute partition (to run the model)](#create-a-compute-partition)
 6.  [Boot the resource](#boot-the-resource)
-7.  [Add/Run Rstudio workflow from marketplace](#add-workflow)
-8.  [Using the Parallel Works IDE](#ide)
-9. [Clone the neus-atlantis repo in /contrib](#clone-repo)
+7.  [Add/Run Rstudio workflow from marketplace](#add-and-run-rstudio-workflow-from-marketplace)
+8.  [Using the Parallel Works IDE](#using-the-ide)
+9. [Clone the neus-atlantis repo in /contrib](#clone-the-neus-atlantis-repo)
 10. [Run Atlantis](#run-atlantis)
-    *   [Podman](#pod)
-    *   [Singularity](#sing)
-    *   [Using SLURM](#slurm)
-    *   [Useful example](#sbatch)
+    *   [Podman](#podman)
+    *   [Singularity](#singularity)
+    *   [Using SLURM](#using-slurm)
+    *   [Useful example](#a-useful-example)
 
 
 
-## Log into Parallel works {#login}
+## Log into Parallel works
 
 [Parallel works](https://noaa.parallel.works/login) requires a CAC card and an account on the cloud. To request an account you'll need to log in to [AIM](https://aim.rdhpcs.noaa.gov/), the Account Information Management System.
 
-## Create a snapshot {#create-a-snapshot}
+## Create a snapshot
 
 A snapshot results in a running container that is used to spin up your resource. By including code in the snapshot it saves you having to install software on the resource when it is up an running.
 
@@ -106,7 +106,7 @@ This script will install podman, git, netcdf, nco. It will then log in to Docker
 
 -   Confirm it built successfully. This can take 10-15 minutes
 
-## Create a resource {#create-a-resource}
+## Create a resource
 
 -   Click on the Resource tab
 
@@ -116,7 +116,7 @@ This script will install podman, git, netcdf, nco. It will then log in to Docker
 
 -   Alternatively you can duplicate a resource already listed and then change the configurations (recommended)
 
-## Add code in User Bootstrap {#bootstrap}
+## Add code in User Bootstrap
 
 The User bootstrap text field (found in the resource properties) is a location to add linux command line operations that will get executed after the cluster is booted up.
 
@@ -125,7 +125,7 @@ The User bootstrap text field (found in the resource properties) is a location t
 
 This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal) from \\contrib (permanent storage location) to your user profile. You can also copy any other content you like. It will then install R packages to your environment
 
-## Create a compute partition (to run the model) {#partition}
+## Create a compute partition
 
 In the resource properties
 
@@ -137,13 +137,13 @@ In the resource properties
 
 Note: You do not get charged for any of these machines unless you send a job to the SLURM resource manager. At that point a node will be booted up and the job run. After the job has finished, the node will remain idle for a small amount of time before being shutdown
 
-## Boot the resource {#boot-the-resource}
+## Boot the resource
 
 On the compute tab
 
 -   Click the big button. The resource will boot up. This can take up 5-15 mins
 
-## Add/Run Rstudio workflow from marketplace {#add-workflow}
+## Add and Run Rstudio workflow from marketplace
 
 You will need to first get the workflow from the "marketplace" then you'll need to apply it to the active resource
 
@@ -165,7 +165,7 @@ You will need to first get the workflow from the "marketplace" then you'll need 
 
 -   From the compute tab you should see the RSTUDIO_CLOUD workflow in a running status. After a minute or so click the blue eye icon to launch Rstudio.
 
-## Using the IDE {#ide}
+## Using the IDE
 
 Once the resource has fully booted, the "power" button next to the resource will turn bright green and a line (bright green) will appear under the resource. You will also see an ip address.
 
@@ -177,7 +177,7 @@ Once the resource has fully booted, the "power" button next to the resource will
 
 You are now logged into the resource and can use any linux command to explore the environment
 
-## Clone the neus-atlantis repo in \\contrib {#clone-repo}
+## Clone the neus-atlantis repo
 
 The neus-atlantis dev branch is stored in the \contrib directory, which is permanent storage, and is accessible to anyone in the atlantis cloud team. It can then be copied to your personal environment in the [User Bootrap](#bootstrap) script if desired.
 
@@ -192,7 +192,7 @@ It will then clone a single branch of the neus-atlantis repo into the folder `/c
 
 Podman can not be used on centos7 in combination with SLURM. The version bundled with Centos7 (v1.6.4) can not be successfully updated to a more recent version. Because of this there are issues relating to the queueing of jobs dependent on podman. When a resource becomes available podman jobs all attempt to start at the same time and conflict with each other. Some jobs terminate. However this is unlikely to be an issue on ubuntu where we can update podman to a version where this bug has been resolved.
 
-### Podman {#pod}
+### Podman
 
 -   You'll need to use `sudo` for all podman commands, eg `sudo podman images`
 
@@ -205,7 +205,7 @@ Podman can not be used on centos7 in combination with SLURM. The version bundled
 
 -   Unless you save output in `/contrib` folder it will not persist after the cluster is shut down
 
-### Singularity {#sing}
+### Singularity
 
 Alternatively another container option is Singularity. This is supported on NOAAs HPC and cloud mounted volumes. Docker/Podman utilizes a Dockerfile from which an image is built, Singularity has a recipe file from which an image is built. A singularity image has an `.sif` extension and can be stored anywhere. 
 
@@ -221,7 +221,7 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
 -   Unless you save output in `/contrib` folder it will not persist after the cluster is shut down
 
 
-### Using SLURM {#slurm}
+### Using SLURM
 
 To send a job to the partition and boot up an additional node (other than the main controller node) you can use the SLURM resource manager
 
@@ -249,7 +249,7 @@ This will request a single node from the partition and run the commands found in
 
 **Note: In the above example all output will be saved in the folder `out1`**
 
-### A useful example {#sbatch}
+### A useful example
 
 In practice we want to submit multiple jobs, each job with a different set of input files, with each job outputting model results to its own folder. For example suppose we want 30 model runs each one with different initial starting value scalars (`init_scalar` in the `at_run.prm` file)
 
