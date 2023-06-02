@@ -188,7 +188,7 @@ If the dev branch is updated on GitHub, it will need to be pulled again.
 
 It will then clone a single branch of the neus-atlantis repo into the folder `/contrib/neus-atlantis` folder. In this example it will clone the `dev_branch`
 
-## Run atlantis {#run-atlantis}
+## Run atlantis
 
 Podman can not be used on centos7 in combination with SLURM. The version bundled with Centos7 (v1.6.4) can not be successfully updated to a more recent version. Because of this there are issues relating to the queueing of jobs dependent on podman. When a resource becomes available podman jobs all attempt to start at the same time and conflict with each other. Some jobs terminate. However this is unlikely to be an issue on ubuntu where we can update podman to a version where this bug has been resolved.
 
