@@ -211,8 +211,13 @@ Alternatively another container option is Singularity. This is supported on NOAA
 
 You will find the file `atlantis6536.sif` file and the `Singularity` recipe file in the `/contrib/atlantisCode` folder
 
--   `sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out1:/app/model/output`
+-   `sudo singularity run --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out1:/app/model/output`
     `/contrib/atlantisCode/atlantis6536.sif` (By default this will run `RunAtlantis.sh` found in currentVersion)
+    
+-   `sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out1:/app/model/output`
+    `/contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis2.sh`(Will run an alternative shell script mounted to the container from currentVersion)
+    
+    **NOTE: `singularity run` vs `singularity exec`. `singularity run` runs the default sh in the image. `singularity exec` allows you pass a sh script to override the default.**
 
 -   You'll need to have created the output folder for the run (in this case `mkdir /contrib/First.Last/out1`)
 
