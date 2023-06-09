@@ -120,7 +120,7 @@ This script will install podman, git, netcdf, nco. It will then log in to Docker
 
 The User bootstrap text field (found in the resource properties) is a location to add linux command line operations that will get executed after the cluster is booted up.
 
-        cp /contrib/.Rprofile /home/First.Last/.Rprofile
+        cp /contrib/.Rprofile /home/$USER/.Rprofile
         sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisdiagnostics')";
 
 This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal) from \\contrib (permanent storage location) to your user profile. You can also copy any other content you like. It will then install R packages to your environment
