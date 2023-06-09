@@ -165,6 +165,10 @@ You will need to first get the workflow from the "marketplace" then you'll need 
 
 -   From the compute tab you should see the RSTUDIO_CLOUD workflow in a running status. After a minute or so click the blue eye icon to launch Rstudio.
 
+**NOTE: RStudio is launched inside a Gnome desktop environment. Within this environment is a application called `tracker`. This indexes all files to enable fast searching. For some reason the tracker database gets very large (100s GB) when running many SLURM jobs. Because Rstudio is launched via a workflow after the Cluster has booted we can not add any command during boot up to disable the tracker. So each user must kill the tracker once Rstudio is running**
+
+-   On the command IDE command line (not in Rstudio) type: `tracker daemon --kill`. This should stop all indexing while you have the cluster up. This will need to be repeated EVERY time you boot a cluster and initiate the Rstudio workflow.
+
 ## Using the IDE
 
 Once the resource has fully booted, the "power" button next to the resource will turn bright green and a line (bright green) will appear under the resource. You will also see an ip address.
@@ -268,7 +272,7 @@ In practice we want to submit multiple jobs, each job with a different set of in
     >
     > cd /app/model
     >
-    > find /app/model -type f | xargs dos2unix
+    > find /app/model -type f | xargs dos2unix (This line no longer needed in the shell script.)
     >
     > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run1.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output
 
