@@ -211,7 +211,7 @@ Podman can not be used on centos7 in combination with SLURM. The version bundled
 
 ### Singularity
 
-Alternatively another container option is Singularity. This is supported on NOAAs HPC and cloud mounted volumes. Docker/Podman utilizes a Dockerfile from which an image is built, Singularity has a recipe file from which an image is built. A singularity image has an `.sif` extension and can be stored anywhere. 
+This is the preferred option on Linux Centos7. Another container option is Singularity. This is supported on NOAAs HPC and cloud mounted volumes. Docker/Podman utilizes a Dockerfile from which an image is built, Singularity has a recipe file from which an image is built. A singularity image has an `.sif` extension and can be stored anywhere. 
 
 You will find the file `atlantis6536.sif` file and the `Singularity` recipe file in the `/contrib/atlantisCode` folder
 
@@ -232,9 +232,11 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
 
 ### Using SLURM
 
-To send a job to the partition and boot up an additional node (other than the main controller node) you can use the SLURM resource manager
+To send a job to the "compute" partition and boot up additional nodes (other than the main controller node) you can use the SLURM resource manager (Simple Linux Utility for Resource Management)
 
--   Configure your resource to have a additional partition. Name it "compute" and select a resource. The 44 core machine `Standard_HC44rs` has been tested and recommended. Then select the number of nodes (how many of this type of resource you want to make available)
+-   Configure your resource to have a additional partition. Name it "compute" and select a resource. Both the 44 core machine `Standard_HC44rs` and the 120 core machine `Standard_HB120rs_v2` have been tested and are recommended. Then select the number of nodes (how many of this type of resource you want to make available). For example if you want to submit 500 atlantis runs to SLURM then you'll need at least 500 cores. Using the `Standard_HB120rs_v2` machine you will need to select 5 of them to accomodate all of the runs.
+
+#### A single run
 
 -   Create a file with the .sh extension (for this example, job.sh) and copy the following
 
@@ -242,13 +244,13 @@ To send a job to the partition and boot up an additional node (other than the ma
 
     > #!/bin/bash
     >
-    > sudo podman run --rm --name scenario1 --mount "type=bind,src=/contrib/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/First.Last/out1,dst=/app/model/output/" atlantis:6536
+    > sudo podman run --rm --name scenario1 --mount "type=bind,src=/contrib/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/$USER/out1,dst=/app/model/output/" atlantis:6536
     
     For Singularity
     
     > #!/bin/bash
     >
-    > sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out1:/app/model/output /contrib/atlantisCode/atlantis6536.sif 
+    > sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/out1:/app/model/output /contrib/atlantisCode/atlantis6536.sif 
     
 -   On the command line type
 
@@ -256,17 +258,18 @@ To send a job to the partition and boot up an additional node (other than the ma
 
 This will request a single node from the partition and run the commands found in `job.sh` If this is run again it will run an addition job on the next free core on the node. If all cores are used a new node will be launched. Use commands `sinfo`, `scancel`, `squeue` to inspect resource usage and cancel jobs.
 
-**Note: In the above example all output will be saved in the folder `out1`**
+**However using this method to submit many jobs (where an additional node is required) is not recommended.**
 
-### A useful example
 
-In practice we want to submit multiple jobs, each job with a different set of input files, with each job outputting model results to its own folder. For example suppose we want 30 model runs each one with different initial starting value scalars (`init_scalar` in the `at_run.prm` file)
+### Multiple runs
 
--   Create the 30 `at_run.prm` files and save them in the `currentVersion` folder (eg, `at_run1.prm`, ..., `at_run30.prm`)
+In practice we want to submit multiple jobs, each job with a different set of input files, with each job outputting model results to its own folder. For example suppose we want 500 model runs each one with different initial starting value scalars (`init_scalar` in the `at_run.prm` file)
 
--   The Singularity image located in `\contrib\atlantisCode\atlantis6536.sif` can take a shell script as an argument. This script be executed instead of the default script (`RunAtlantis.sh`) embedded in the container.
+-   Create the 500 `at_run.prm` files and save them in the `currentVersion` folder (eg, `at_run1.prm`, ..., `at_run500.prm`)
 
--   Create a `RunAtlantis.sh` file for each run (eg `RunAtlantis1.sh`, ..., `RunAtlantis30.sh`. Each of these shell scripts will have the form:
+-   The Singularity image located in `\contrib\atlantisCode\atlantis6536.sif` can take a shell script as an argument. This script will be executed instead of the default script (`RunAtlantis.sh`) embedded in the container.
+
+-   Create a `RunAtlantis.sh` file for each run (eg `RunAtlantis1.sh`, ..., `RunAtlantis500.sh`. Each of these shell scripts will have the form:
 
     > #!/bin/bash
     >
@@ -274,74 +277,47 @@ In practice we want to submit multiple jobs, each job with a different set of in
     >
     > find /app/model -type f | xargs dos2unix (This line no longer needed in the shell script.)
     >
-    > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run1.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output
+    > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_runxxx.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output
 
 Note: the addition of the line `cd /app/model`. This is required for Singularity because unlike Podman/Docker you can not specify a working directory inside the container.
 
--   Create output folders for each run (eg, `out1`, ..., `out30`)
-
--   Create a `job.sh` for each run that will execute the `RunAtlantis.sh`. The `job.sh` will have the form
+-   Create a `job.sh` specifying an `array` of 500. The `job.sh` will have the form
 
     > #!/bin/bash
+    > #SBATCH --nodes=1
+    > #SBATCH --array=1-500
     >
-    > sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out1:/app/model/output /contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis1.sh
+    > sudo mkdir -p /contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID
+    >
+    > sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID:/app/model/output /contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis$SLURM_ARRAY_TASK_ID.sh
 
 Note: the full path to the `sif` file needs to be included. The path to the location of the `RunAtlantis.sh` INSIDE the container needs to be specified
 
--   Send each job (`job.sh`) to be managed by SLUM 
+-   Submit the batch (`job.sh`) to be managed by SLUM 
 
-    > sbatch -N 1 /pathtojob/job.sh
+    > sbatch job.sh
     
--   Monitor batch progress using `squeue` and `sinfo` command line functions. To view run specific progress you can access the slurm-xx.out logs from parallel works IDE. In the left hand side column (The explorer), click on the named resource you are using then select the slurm job `out` file. This will contain all of the information that atlantis would print to standard out.
+-   Monitor batch progress using `squeue` and `sinfo` command line functions. To view run specific progress you can access the slurm-xx.out logs from parallel works IDE. These can be found in directory that contain your output folder. Select the slurm job `out` file. This will contain all of the information that atlantis would print to standard out.
+
+**In the job.sh file above the `--array` flag specifies the number of runs to execute. The `sudo mkdir` line will create all 500 output directories with the names `out1, ..., out500`. The `singularity` line will run each of the 500 jobs using separate `RunAtlantisxxx.sh` scripts and outputting results into corresponding directories `outxxx`. The variable `$SLURM_ARRAY_TASK_ID` takes the values of 1-500. The loop is implicit**
 
 
 ### Example r script
 
 ```
-#' Test cloud atlantis RunAtlantis.sh 
-#'
-#' Use singularity with individual RunAtlantisx.sh scripts
-#' 30 at_run.prm scripts all different initial scalars
-#' run on a 44 core compute node 
-#' 
-
-nfolders <- 30
+nfolders <- 500
 for (ifolder in 1:nfolders) {
-  # create folder for output
-  folder <- paste0("/contrib/First.Last/out",ifolder)
-  if (!dir.exists(folder)){
-    dir.create(paste0("/contrib/First.Last/out",ifolder))
-  }
-  
-  # create sh script to run model
+
+  # create Atlantis sh script
   filenm <- paste0("/contrib/neus-atlantis/currentVersion/RunAtlantis",ifolder,".sh")
   fileConn<-file(filenm,open="w")
   cat("#!/bin/bash\n",file=fileConn,append=T)
   cat("cd /app/model\n",file=fileConn,append=T)
-  cat("find /app/model -type f | xargs dos2unix\n",file=fileConn,append=T)
   cat(paste0("atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run",ifolder,".prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output\n"),file = fileConn,append=T)
   close(fileConn)
   system(paste0("chmod 775 ",filenm))
   
+}
 
-  # create batch sh script to submit to slurm
-  filenmjob <- paste0("/contrib/First.Last/job",ifolder,".sh")
-  fileConn2<-file(filenmjob,open="w")
-  cat("#!/bin/bash\n",file=fileConn2,append=T)
-  runString <- paste0("sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out",ifolder,":/app/model/output /contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis",ifolder,".sh") 
-  
-
-  cat(runString,file=fileConn2,append=T)
-  close(fileConn)
-  system(paste0("chmod 775 ",filenmjob))
-  
-  
-  # print to make sure working
-  message(ifolder)
-  message(runString)
-  
-  # submit job to slurm
-  batchString <- paste0("sbatch -N 1 /contrib/First.Last/job",ifolder,".sh")
-  system(batchString)
 
 ```
