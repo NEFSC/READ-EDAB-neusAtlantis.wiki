@@ -69,7 +69,7 @@ A snapshot results in a running container that is used to spin up your resource.
         sudo yum -y install fontconfig-devel
         # install package manager for gdal, geos, proj4
         sudo yum -y install https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-        sudo yum install -y proj-devel
+        sudo yum -y install proj-devel
         sudo yum -y install gdal34-devel geos311-devel proj81-developer
         sudo yum -y install harfbuzz-devel
         sudo yum -y install fribidi-devel
