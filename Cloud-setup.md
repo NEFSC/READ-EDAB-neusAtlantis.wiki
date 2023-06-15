@@ -20,7 +20,9 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
     *   [Podman](#podman)
     *   [Singularity](#singularity)
     *   [Using SLURM](#using-slurm)
-    *   [Useful example](#a-useful-example)
+        *   [Single Run](#a-single-run)
+        *   [Multiple Runs](#multiple-runs)
+    *   [Example r script](#example-r-script)
 
 
 
@@ -41,17 +43,22 @@ A snapshot results in a running container that is used to spin up your resource.
 -   Name = give the snapshot a name
 
 -   Add following code in Build script field
-
-        sudo yum -y install podman;
+```
         sudo yum -y install git;
-        sudo yum -y install netcdf-devel; 
+        sudo yum -y install netcdf-devel;
         sudo dnf -y install nco;
-        sudo podman login --username=andybeet --password=secretKey docker.io; 
+        # Dont use podman on cloud (not friendly with centos7 + slurm) but installed for future use
+        sudo yum -y install podman;
+        sudo podman login --username=andybeet --password=secretKey docker.io;
         sudo podman pull docker.io/andybeet/atlantis:6536;
-        sudo podman login --username=andybeet --password=secretKey docker.io; 
+        sudo podman login --username=andybeet --password=secretKey docker.io;
         sudo podman pull docker.io/andybeet/atlantis:6665;
-        sudo yum-config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-rhel7.repo;
+        # repo is cloned on contrib
+        # can not do this in snapshot since /contrib isn't available at this time in boot
+        #sudo git clone -b dev_branch --single-branch https://github.com/NOAA-EDAB/neus-atlantis.git /usr/local/neus-atlantis;
 
+
+        sudo yum-config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-rhel7.repo;
         sudo -n yum install tigervnc-server -y;
         sudo -n yum install python3 -y;
         sudo -n yum groupinstall "Server with GUI" -y;
@@ -63,19 +70,20 @@ A snapshot results in a running container that is used to spin up your resource.
         curl -O https://cdn.rstudio.com/r/centos-7/pkgs/R-${R_VERSION}-1-1.x86_64.rpm;
         yum -y install R-${R_VERSION}-1-1.x86_64.rpm;
         ln -s /opt/R/${R_VERSION}/bin/R /usr/local/bin/R;
-        ln -s /opt/R/${R_VERSION}/bin/Rscript /usr/local/bin/Rscript;
+        ln -s /opt/R/${R_VERSION}/bin/Rscript   /usr/local/bin/Rscript;
 
         # required for some other R packages
         sudo yum -y install fontconfig-devel
         # install package manager for gdal, geos, proj4
         sudo yum -y install https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-        sudo yum install -y proj-devel
-        sudo yum -y install gdal34-devel geos311-devel proj81-developer
+        sudo yum -y install proj-devel
+        sudo yum -y install gdal34-devel geos311-devel     proj81-developer
         sudo yum -y install harfbuzz-devel
         sudo yum -y install fribidi-devel
         sudo yum -y install libjpeg-devel
 
-        # install packages
+        # install packages ahead of time
+        # used in atlantistools
         sudo /usr/local/bin/Rscript -e "install.packages('remotes', repos='http://cran.rstudio.com/')";
         sudo /usr/local/bin/Rscript -e "install.packages('dplyr', repos='http://cran.rstudio.com/')";
         sudo /usr/local/bin/Rscript -e "install.packages('tidyr', repos='http://cran.rstudio.com/')";
@@ -89,14 +97,24 @@ A snapshot results in a running container that is used to spin up your resource.
         sudo /usr/local/bin/Rscript -e "install.packages('grid', repos='http://cran.rstudio.com/')";
         sudo /usr/local/bin/Rscript -e "install.packages('gridextra', repos='http://cran.rstudio.com/')";
         sudo /usr/local/bin/Rscript -e "install.packages('xml2', repos='http://cran.rstudio.com/')";
-        #sudo /usr/local/bin/Rscript -e "remotes::install_github('atlantistools','Atlantis-Ecosystem-Model/atlantistools')";
-        #sudo /usr/local/bin/Rscript -e "remotes::install_github('atlantisdiagnostics','NOAA-EDAB/atlantisdiagnostics')";
-
-
+        # used in atlantisom
+        sudo /usr/local/bin/Rscript -e "install.packages('data.table', repos='http://cran.rstudio.com/')";
+        sudo /usr/local/bin/Rscript -e "install.packages('chron', repos='http://cran.rstudio.com/')";
+        sudo /usr/local/bin/Rscript -e "install.packages('r4ss', repos='http://cran.rstudio.com/')";
+        sudo /usr/local/bin/Rscript -e "install.packages('DirichletReg', repos='http://cran.rstudio.com/')";
+        # used in atlantisprocessing
+        sudo /usr/local/bin/Rscript -e "install.packages('reshape2', repos='http://cran.rstudio.com/')";
+        sudo /usr/local/bin/Rscript -e "install.packages('RcolorBrewer', repos='http://cran.rstudio.com/')";
+        sudo /usr/local/bin/Rscript -e "install.packages('scales', repos='http://cran.rstudio.com/')";
+        sudo /usr/local/bin/Rscript -e "install.packages('lazyeval', repos='http://cran.rstudio.com/')";
 
         # old Rstudio version
         wget https://download1.rstudio.org/desktop/centos7/x86_64/rstudio-2022.07.2-576-x86_64.rpm;
         sudo -n yum install rstudio-2022.07.2-576-x86_64.rpm -y;
+        # new rstudio has issues with centos7
+        #wget https://download1.rstudio.org/electron/centos7/x86_64/rstudio-2023.03.0-386-x86_64.rpm;
+        #sudo -n yum install rstudio-2023.03.0-386-x86_64.rpm -y;
+```
 
 This script will install podman, git, netcdf, nco. It will then log in to Dockerhub and pull the atlantis images for both model 6536 and 6665. Rstudio and R version 4.2.2 are then installed. Note you'll need to add the `secretKey`
 
@@ -120,8 +138,15 @@ This script will install podman, git, netcdf, nco. It will then log in to Docker
 
 The User bootstrap text field (found in the resource properties) is a location to add linux command line operations that will get executed after the cluster is booted up.
 
-        cp /contrib/.Rprofile /home/$USER/.Rprofile
+```
+        #echo "Install R packages .... Moved to snapshot";
+        # Rprofile contains Rstudio start up  instructions to add path to spatial libraries
+        cp /contrib/.Rprofile /home/Andrew.Beet/.Rprofile
+        # installs atlantistools as a dependency
         sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisdiagnostics')";
+        # installs atlantisom as a dependency
+        sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisprocessing')";
+```
 
 This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal) from \\contrib (permanent storage location) to your user profile. You can also copy any other content you like. It will then install R packages to your environment
 
@@ -261,7 +286,7 @@ This will request a single node from the partition and run the commands found in
 **However using this method to submit many jobs (where an additional node is required) is not recommended.**
 
 
-### Multiple runs
+#### Multiple runs
 
 In practice we want to submit multiple jobs, each job with a different set of input files, with each job outputting model results to its own folder. For example suppose we want 500 model runs each one with different initial starting value scalars (`init_scalar` in the `at_run.prm` file)
 
