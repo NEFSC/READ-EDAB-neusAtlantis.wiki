@@ -1,4 +1,4 @@
-**Wiki**
+**Running Atlantis**
 
 * [Home](https://github.com/NOAA-EDAB/neus-atlantis/wiki/)
 * [Getting started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started)
