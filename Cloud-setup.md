@@ -86,28 +86,9 @@ A snapshot results in a running container that is used to spin up your resource.
         # install packages ahead of time
         # used in atlantistools
         sudo /usr/local/bin/Rscript -e "install.packages('remotes', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('dplyr', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('tidyr', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('ggplot2', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('here', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('purr', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('magrittr', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('rlang', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('tibble', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('stringr', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('grid', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('gridextra', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('xml2', repos='http://cran.rstudio.com/')";
-        # used in atlantisom
-        sudo /usr/local/bin/Rscript -e "install.packages('data.table', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('chron', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('r4ss', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('DirichletReg', repos='http://cran.rstudio.com/')";
-        # used in atlantisprocessing
-        sudo /usr/local/bin/Rscript -e "install.packages('reshape2', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('RcolorBrewer', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('scales', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "install.packages('lazyeval', repos='http://cran.rstudio.com/')";
+        sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisprocessing')";
+        sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisdiagnostics')";
+
 
         # old Rstudio version
         wget https://download1.rstudio.org/desktop/centos7/x86_64/rstudio-2022.07.2-576-x86_64.rpm;
@@ -117,7 +98,7 @@ A snapshot results in a running container that is used to spin up your resource.
         #sudo -n yum install rstudio-2023.03.0-386-x86_64.rpm -y;
 ```
 
-This script will install podman, git, netcdf, nco. It will then log in to Dockerhub and pull the atlantis images for both model 6536 and 6665. Rstudio and R version 4.2.2 are then installed. Note you'll need to add the `secretKey`
+This script will install podman, git, netcdf, nco, and several other libraries. It will then log in to Dockerhub and pull the atlantis images for both model 6536 and 6665. Rstudio and R version 4.2.2 are then installed. Note you'll need to add the `secretKey`
 
 -   Click "Save snapshot config"
 
@@ -143,13 +124,10 @@ The User bootstrap text field (found in the resource properties) is a location t
         #echo "Install R packages .... Moved to snapshot";
         # Rprofile contains Rstudio start up  instructions to add path to spatial libraries
         cp /contrib/.Rprofile /home/Andrew.Beet/.Rprofile
-        # installs atlantistools as a dependency
-        sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisdiagnostics')";
-        # installs atlantisom as a dependency
-        sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisprocessing')";
+
 ```
 
-This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal) from \\contrib (permanent storage location) to your user profile. You can also copy any other content you like. It will then install R packages to your environment
+This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal from RStduio) from \\contrib (permanent storage location) to your user profile. You can also copy any other content you like.
 
 ## Create a compute partition
 
