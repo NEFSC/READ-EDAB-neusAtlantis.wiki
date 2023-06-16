@@ -20,9 +20,9 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
     *   [Podman](#podman)
     *   [Singularity](#singularity)
     *   [Running the model - Using SLURM](#using-slurm)
-        *   [Single Run](#a-single-run)
-        *   [Multiple Runs](#multiple-runs)
-        *   [Example r script](#example-r-script)
+    *   [Single Run](#a-single-run)
+    *   [Multiple Runs](#multiple-runs)
+    *   [Example r script](#example-r-script)
     *   [Processing output - using SLURM](#processing-the-output)
 
 
@@ -263,7 +263,7 @@ To send a job to the "compute" partition and boot up additional nodes (other tha
 
 -   Configure your resource to have a additional partition. Name it "compute" and select a resource. Both the 44 core machine `Standard_HC44rs` and the 120 core machine `Standard_HB120rs_v2` have been tested and are recommended. Then select the number of nodes (how many of this type of resource you want to make available). For example if you want to submit 500 atlantis runs to SLURM then you'll need at least 500 cores. Using the `Standard_HB120rs_v2` machine you will need to select 5 of them to accomodate all of the runs.
 
-#### A single run
+### A single run
 
 -   Create a file with the .sh extension (for this example, job.sh) and copy the following
 
@@ -292,7 +292,7 @@ This will request a single node from the partition and run the commands found in
 **However using this method to submit many jobs (where an additional node is required) is not recommended.**
 
 
-#### Multiple runs
+### Multiple runs
 
 In practice we want to submit multiple jobs, each job with a different set of input files, with each job outputting model results to its own folder. For example suppose we want 500 model runs each one with different initial starting value scalars (`init_scalar` in the `at_run.prm` file)
 
@@ -335,7 +335,7 @@ Note: the full path to the `sif` file needs to be included. The path to the loca
 **In the job.sh file above the `--array` flag specifies the number of runs to execute. `--partition` specifies the name of the partition on the cluster. The `sudo mkdir` line will create all 500 output directories with the names `out1, ..., out500`. The `singularity` line will run each of the 500 jobs using separate `RunAtlantisxxx.sh` scripts and outputting results into corresponding directories `outxxx`. The variable `$SLURM_ARRAY_TASK_ID` takes the values of 1-500. The loop is implicit**
 
 
-#### Example r script
+### Example r script
 
 ```
     nfolders <- 500
