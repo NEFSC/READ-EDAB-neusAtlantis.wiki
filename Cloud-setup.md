@@ -15,11 +15,11 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
 6.  [Boot the resource](#boot-the-resource)
 7.  [Add/Run Rstudio workflow from marketplace](#add-and-run-rstudio-workflow-from-marketplace)
 8.  [Using the Parallel Works IDE](#using-the-ide)
-9. [Clone the neus-atlantis repo in /contrib](#clone-the-neus-atlantis-repo)
+9.  [Clone the neus-atlantis repo in /contrib](#clone-the-neus-atlantis-repo)
 10. [Run Atlantis](#run-atlantis)
     *   [Podman](#podman)
     *   [Singularity](#singularity)
-    *   [Running th model - Using SLURM](#using-slurm)
+    *   [Running the model - Using SLURM](#using-slurm)
         *   [Single Run](#a-single-run)
         *   [Multiple Runs](#multiple-runs)
         *   [Example r script](#example-r-script)
@@ -212,9 +212,10 @@ You are now logged into the resource and can use any linux command to explore th
 The neus-atlantis dev branch is stored in the \contrib directory, which is permanent storage, and is accessible to anyone in the atlantis cloud team. It can then be copied to your personal environment in the [User Bootrap](#bootstrap) script if desired.
 
 If the dev branch is updated on GitHub, it will need to be pulled again.
-
-    > cd \contrib
-    > sudo git clone -b dev_branch --single-branch https://github.com/NOAA-EDAB/neus-atlantis.git;
+```
+     cd \contrib
+     sudo git clone -b dev_branch --single-branch https://github.com/NOAA-EDAB/neus-atlantis.git;
+```
 
 It will then clone a single branch of the neus-atlantis repo into the folder `/contrib/neus-atlantis` folder. In this example it will clone the `dev_branch`
 
@@ -271,8 +272,10 @@ To send a job to the "compute" partition and boot up additional nodes (other tha
      #!/bin/bash
     
      sudo podman run --rm --name scenario1 --mount "type=bind,src=/contrib/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/$USER/out1,dst=/app/model/output/" atlantis:6536
-```    
-    For Singularity
+``` 
+
+    For Singularity:
+    
 ```    
      #!/bin/bash
     
