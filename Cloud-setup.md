@@ -19,10 +19,11 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
 10. [Run Atlantis](#run-atlantis)
     *   [Podman](#podman)
     *   [Singularity](#singularity)
-    *   [Using SLURM](#using-slurm)
+    *   [Running th model - Using SLURM](#using-slurm)
         *   [Single Run](#a-single-run)
         *   [Multiple Runs](#multiple-runs)
-    *   [Example r script](#example-r-script)
+        *   [Example r script](#example-r-script)
+    *   [Processing output - using SLURM](#processing-the-output)
 
 
 
@@ -266,20 +267,22 @@ To send a job to the "compute" partition and boot up additional nodes (other tha
 -   Create a file with the .sh extension (for this example, job.sh) and copy the following
 
     For Podman:
-
-    > #!/bin/bash
-    >
-    > sudo podman run --rm --name scenario1 --mount "type=bind,src=/contrib/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/$USER/out1,dst=/app/model/output/" atlantis:6536
+```
+     #!/bin/bash
     
+     sudo podman run --rm --name scenario1 --mount "type=bind,src=/contrib/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/$USER/out1,dst=/app/model/output/" atlantis:6536
+```    
     For Singularity
+```    
+     #!/bin/bash
     
-    > #!/bin/bash
-    >
-    > sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/out1:/app/model/output /contrib/atlantisCode/atlantis6536.sif 
+     sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/out1:/app/model/output /contrib/atlantisCode/atlantis6536.sif 
+```    
     
 -   On the command line type
-
-    > sbatch -N 1 job.sh
+```
+     sbatch -N 1 job.sh
+```
 
 This will request a single node from the partition and run the commands found in `job.sh` If this is run again it will run an addition job on the next free core on the node. If all cores are used a new node will be launched. Use commands `sinfo`, `scancel`, `squeue` to inspect resource usage and cancel jobs.
 
@@ -295,54 +298,97 @@ In practice we want to submit multiple jobs, each job with a different set of in
 -   The Singularity image located in `\contrib\atlantisCode\atlantis6536.sif` can take a shell script as an argument. This script will be executed instead of the default script (`RunAtlantis.sh`) embedded in the container.
 
 -   Create a `RunAtlantis.sh` file for each run (eg `RunAtlantis1.sh`, ..., `RunAtlantis500.sh`. Each of these shell scripts will have the form:
-
-    > #!/bin/bash
-    >
-    > cd /app/model
-    >
-    > find /app/model -type f | xargs dos2unix (This line no longer needed in the shell script.)
-    >
-    > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_runxxx.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output
+```
+     #!/bin/bash
+     cd /app/model
+    
+     find /app/model -type f | xargs dos2unix (This line no longer needed in the shell script.)
+    
+     atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_runxxx.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output
+```
 
 Note: the addition of the line `cd /app/model`. This is required for Singularity because unlike Podman/Docker you can not specify a working directory inside the container.
 
--   Create a `job.sh` specifying an `array` of 500. The `job.sh` will have the form
-
-    > #!/bin/bash
-    > #SBATCH --nodes=1
-    > #SBATCH --array=1-500
-    >
-    > sudo mkdir -p /contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID
-    >
-    > sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID:/app/model/output /contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis$SLURM_ARRAY_TASK_ID.sh
-
-Note: the full path to the `sif` file needs to be included. The path to the location of the `RunAtlantis.sh` INSIDE the container needs to be specified
-
--   Submit the batch (`job.sh`) to be managed by SLUM 
-
-    > sbatch job.sh
+-   Create a `runjob.sh` specifying an `array` of 500. The `runjob.sh` will have the form
+```
+     #!/bin/bash
+     #SBATCH --nodes=1
+     $SBATCH --partition=compute
+     #SBATCH --array=1-500
     
+     sudo mkdir -p /contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID
+    
+     sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID:/app/model/output /contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis$SLURM_ARRAY_TASK_ID.sh
+```
+
+Note: the full path to the `sif` file needs to be included. The path to the location of the `RunAtlantis.sh` INSIDE the container needs to be specified. 
+
+-   Submit the batch (`runjob.sh`) to be managed by SLUM 
+```
+    sbatch runjob.sh
+``` 
 -   Monitor batch progress using `squeue` and `sinfo` command line functions. To view run specific progress you can access the slurm-xx.out logs from parallel works IDE. These can be found in directory that contain your output folder. Select the slurm job `out` file. This will contain all of the information that atlantis would print to standard out.
 
-**In the job.sh file above the `--array` flag specifies the number of runs to execute. The `sudo mkdir` line will create all 500 output directories with the names `out1, ..., out500`. The `singularity` line will run each of the 500 jobs using separate `RunAtlantisxxx.sh` scripts and outputting results into corresponding directories `outxxx`. The variable `$SLURM_ARRAY_TASK_ID` takes the values of 1-500. The loop is implicit**
+**In the job.sh file above the `--array` flag specifies the number of runs to execute. `--partition` specifies the name of the partition on the cluster. The `sudo mkdir` line will create all 500 output directories with the names `out1, ..., out500`. The `singularity` line will run each of the 500 jobs using separate `RunAtlantisxxx.sh` scripts and outputting results into corresponding directories `outxxx`. The variable `$SLURM_ARRAY_TASK_ID` takes the values of 1-500. The loop is implicit**
 
 
-### Example r script
-
-```
-nfolders <- 500
-for (ifolder in 1:nfolders) {
-
-  # create Atlantis sh script
-  filenm <- paste0("/contrib/neus-atlantis/currentVersion/RunAtlantis",ifolder,".sh")
-  fileConn<-file(filenm,open="w")
-  cat("#!/bin/bash\n",file=fileConn,append=T)
-  cat("cd /app/model\n",file=fileConn,append=T)
-  cat(paste0("atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run",ifolder,".prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output\n"),file = fileConn,append=T)
-  close(fileConn)
-  system(paste0("chmod 775 ",filenm))
-  
-}
-
+#### Example r script
 
 ```
+    nfolders <- 500
+    for (ifolder in 1:nfolders) {
+    
+      # create Atlantis sh script
+      filenm <- paste0("/contrib/neus-atlantis/currentVersion/RunAtlantis",ifolder,".sh")
+      fileConn<-file(filenm,open="w")
+      cat("#!/bin/bash\n",file=fileConn,append=T)
+      cat("cd /app/model\n",file=fileConn,append=T)
+      cat(paste0("atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run",ifolder,".prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output\n"),file = fileConn,append=T)
+      close(fileConn)
+      system(paste0("chmod 775 ",filenm))
+    }
+
+
+```
+
+### Processing the output
+
+We can use an additional partition on the cluster (named `process`) to do all of the processing of the Atlantis output. Like the compute cluster we can select several 120 node machines. The partition is required to have R installed and all of the necessary dependencies.
+
+Continuing from the example above, all of the output are stored in the folders `out1`, ..., `out500` under  `/contrib/$USER/slurm_array`. To process the data we create the shell script, `processjob.sh`
+
+```
+     #!/bin/bash
+     #SBATCH --nodes=1
+     $SBATCH --partition=process
+     #SBATCH --array=1-500
+    
+     Rscript --no-restore --no-save /contrib/$USER/test_processing.r out$SLURM_ARRAY_TASK_ID
+
+```
+
+**Note: The work will be sent to the partition called `process` each job in the array of 500 will be run on a separate node. The R script, `test_processing.r` will be run with an argument. The argument will be the name of the folder to be processed.**
+
+- `test_processing.r` will look something like this
+
+```
+    arg <- commandArgs(trailingOnly=T)
+    runname<- arg[1]
+    print(runname)
+
+    run.prefix <- "neus_output"
+    atl.dir <- file.path("/contrib/First.Last/slurm_array",runname)
+    param.dir <- "path to parameterfiles for this run"
+    fig.dir <- file.path(alt.dir,"Post_Processed")
+    out.dir <- file.path(fig.dir,"Data")
+
+    param.ls <- atlantisprocessing::get_atl_paramfiles(...)
+
+    atlantisprocessing::get_atl_paramfiles(...)
+
+    atlantisprocessing::make_atlantis_diagnostic_figures(...)
+
+```
+
+
+
