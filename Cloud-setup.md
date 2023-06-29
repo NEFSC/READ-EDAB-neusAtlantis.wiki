@@ -116,6 +116,11 @@ This script will install podman, git, netcdf, nco, and several other libraries. 
 
 -   Alternatively you can duplicate a resource already listed and then change the configurations (recommended)
 
+We recommend using a low performance machine as your `Controller` resource:
+
+* Standard_D4_v3 (4 CPUs, 16 GB Memoey, amd64)
+
+
 ## Add code in User Bootstrap
 
 The User bootstrap text field (found in the resource properties) is a location to add linux command line operations that will get executed after the cluster is booted up.
@@ -129,7 +134,35 @@ The User bootstrap text field (found in the resource properties) is a location t
 
 This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal from RStduio) from \\contrib (permanent storage location) to your user profile. You can also copy any other content you like.
 
+You will need to create the `.Rprofile` file and save it into your `\contrib` folder if you are not part of the neus-atlantis group.
+
+```
+    # For gdal, geos and proj to work we prefix PKG_CONFIG_PATH and PATH 
+    # https://support.posit.co/hc/en-us/articles/10784536440855?_gl=1*2zieqw*_ga*MTkyNDQzNDM0LjE2NTU0ODMyMTk.*_ga_2C0WZ1JHG0*MTY4NTU1OTEwMi4zLjEuMTY4NTU1OTExNS4wLjAuMA..*_ga_8PLL5FXR9M*MTY4NTU1OTEwMi4zLjEuMTY4NTU1OTExNS4wLjAuMA..
+
+    temp_pkg_path<-Sys.getenv("PKG_CONFIG_PATH")
+    new_pkg_path<-"/usr/gdal34/lib/pkgconfig:/usr/geos311/lib64/pkgconfig:/usr/proj81/lib/pkgconfig"
+
+    if (is.na(temp_pkg_path) || temp_pkg_path != '') {
+      Sys.setenv(PKG_CONFIG_PATH=paste0(new_pkg_path,":",temp_pkg_path))
+    } else {
+      Sys.setenv(PKG_CONFIG_PATH=new_pkg_path)
+    }
+
+    temp_path<-Sys.getenv("PATH")
+    new_path<-"/usr/gdal34/bin:/usr/geos311/bin:/usr/proj81/bin"
+
+    if (is.na(temp_path) || temp_path != '') {
+      Sys.setenv(PATH=paste0(new_path,":",temp_path))
+    } else {
+      Sys.setenv(PATH=new_path)
+    }
+
+```
+
 ## Create a compute partition
+
+We separate the the main "controller" machine from the cluster of machines you will use to do all of the computation. This cluster of machines will be configured as a separate partition. We will name this cluster of machines as the `compute` partition
 
 In the resource properties
 
@@ -139,7 +172,13 @@ In the resource properties
 
 -   Max Nodes (This is the number of these machines that you want available)
 
-Note: You do not get charged for any of these machines unless you send a job to the SLURM resource manager. At that point a node will be booted up and the job run. After the job has finished, the node will remain idle for a small amount of time before being shutdown
+Note: You do not get charged for any of these machines unless you send a job to the SLURM resource manager. At that point a node will be booted up and the job run. After the job has finished, the node will remain idle for a small amount of time before being shutdown.
+
+Depending on the size of the job submitted to SLURM we recommend any of the following types:
+
+* Standard_D4_v3 (4 CPUs, 16 GB Memoey, amd64)
+* Standard_HC44rs (44 vCPUs, 352 GB Memory, amd64)
+* Standard_HB120rs_v2 (120 vCPUs, 456 GB Memory, amd64)
 
 ## Boot the resource
 
