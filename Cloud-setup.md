@@ -176,7 +176,7 @@ Note: You do not get charged for any of these machines unless you send a job to 
 
 Depending on the size of the job submitted to SLURM we recommend any of the following types:
 
-* Standard_D4_v3 (4 CPUs, 16 GB Memoey, amd64)
+* Standard_D4_v3 (4 CPUs, 16 GB Memory, amd64)
 * Standard_HC44rs (44 vCPUs, 352 GB Memory, amd64)
 * Standard_HB120rs_v2 (120 vCPUs, 456 GB Memory, amd64)
 
@@ -239,6 +239,7 @@ It will then clone a single branch of the neus-atlantis repo into the folder `/c
 ## Run atlantis
 
 Podman can not be used on centos7 in combination with SLURM. The version bundled with Centos7 (v1.6.4) can not be successfully updated to a more recent version. Because of this there are issues relating to the queueing of jobs dependent on podman. When a resource becomes available podman jobs all attempt to start at the same time and conflict with each other. Some jobs terminate. However this is unlikely to be an issue on ubuntu where we can update podman to a version where this bug has been resolved.
+**Note:The version of Docker bundled with Centos7 is also dated (1.13.1) and updating to a newer version is cumbersome and has not been attempted. Like podman this should not be an issue under ubuntu** 
 
 ### Podman
 
@@ -255,7 +256,40 @@ Podman can not be used on centos7 in combination with SLURM. The version bundled
 
 ### Singularity
 
-This is the preferred option on Linux Centos7. Another container option is Singularity. This is supported on NOAAs HPC and cloud mounted volumes. Docker/Podman utilizes a Dockerfile from which an image is built, Singularity has a recipe file from which an image is built. A singularity image has an `.sif` extension and can be stored anywhere. 
+Another container option is Singularity. This is the preferred option on Linux Centos7. This is also supported on NOAAs HPC and cloud mounted volumes. Docker/Podman utilizes a `Dockerfile` from which an image is built, Singularity has a `recipe` file from which an image is built. A singularity image has an `.sif` extension and can be stored and shared like any other file. 
+
+Below are the contents of the Singularity `recipe` file. This will need to be built. 
+**Note:the path to the source code under the `%files` section. You will need to have the source code (version 6536 in this example) residing in this location if you want to build the image yourself**
+
+```
+    Bootstrap: docker
+    From: debian:buster
+
+    %help
+      Atlantis v6536 model
+
+    %labels
+      Author andrew.beet@noaa.gov
+  
+    %files
+      /contrib/atlantisCode/v6536/atlantis /app/atlantis
+      /contrib/atlantisCode/v6536/svn /app/.svn
+
+    %post
+      apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
+      cd /app/atlantis
+      aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
+      mkdir /app/model
+  
+    %runscript
+      cd /app/model 
+      ./RunAtlantis.sh
+  
+    %startscript
+     cd /app/model
+     ./RunAtlantis.sh
+```
+
 
 You will find the file `atlantis6536.sif` file and the `Singularity` recipe file in the `/contrib/atlantisCode` folder
 
