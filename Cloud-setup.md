@@ -260,6 +260,7 @@ Another container option is Singularity. This is the preferred option on Linux C
 
 Below are the contents of the Singularity `recipe` file. This will need to be built. 
 **Note:the path to the source code under the `%files` section. You will need to have the source code (version 6536 in this example) residing in this location if you want to build the image yourself**
+Save the contents in a file called `Singularity`
 
 ```
     Bootstrap: docker
@@ -290,6 +291,11 @@ Below are the contents of the Singularity `recipe` file. This will need to be bu
      ./RunAtlantis.sh
 ```
 
+Build the Singularity recipe image from the command line. The following will create a singularity image called `atlantis6536.sif`
+
+```
+sudo singularity build atlantis6536.sif Singularity
+```
 
 You will find the file `atlantis6536.sif` file and the `Singularity` recipe file in the `/contrib/atlantisCode` folder
 
