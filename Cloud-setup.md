@@ -256,6 +256,8 @@ Podman can not be used on centos7 in combination with SLURM. The version bundled
 
 ### Singularity
 
+#### Pre v6554
+
 Another container option is Singularity. This is the preferred option on Linux Centos7. This is also supported on NOAAs HPC and cloud mounted volumes. Docker/Podman utilizes a `Dockerfile` from which an image is built, Singularity has a `recipe` file from which an image is built. A singularity image has an `.sif` extension and can be stored and shared like any other file. 
 
 Below are the contents of the Singularity `recipe` file. This will need to be built. 
@@ -313,6 +315,73 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
 
 -   Unless you save output in `/contrib` folder it will not persist after the cluster is shut down
 
+#### v6554 - v6668
+
+
+```
+    Bootstrap: docker
+    From: ubuntu:18.04
+
+    %help
+      Atlantis v???? model
+
+    %labels
+      Author ????
+  
+    %files
+      /contrib/atlantisCode/v6665/atlantis /app/atlantis
+      /contrib/atlantisCode/v6665/svn /app/.svn
+
+    %post
+      apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
+      cd /app/atlantis
+      aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
+      mkdir /app/model
+  
+    %runscript
+      cd /app/model 
+      ./RunAtlantis.sh
+  
+    %startscript
+     cd /app/model
+     ./RunAtlantis.sh
+```
+
+#### v6669 + (untested)
+
+
+```
+    Bootstrap: docker
+    From: ubuntu:18.04
+
+    %help
+      Atlantis v???? model
+
+    %labels
+      Author ????
+      
+    %environment
+      TZ=America/New_York
+  
+    %files
+      /contrib/atlantisCode/v6681/atlantis /app/atlantis
+      /contrib/atlantisCode/v6681/svn /app/.svn
+
+    %post
+      ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+      apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano r-base
+      cd /app/atlantis
+      aclocal && autoheader && autoconf && automake -a && ./configure --enable-rassesslink && make && make install
+      mkdir /app/model
+  
+    %runscript
+      cd /app/model 
+      ./RunAtlantis.sh
+  
+    %startscript
+     cd /app/model
+     ./RunAtlantis.sh
+```
 
 ### Using SLURM
 
