@@ -57,8 +57,8 @@ Existing versions of the atlantis source code can be found in `home/EDAB/atlanti
 -   Run the container and export model output to folder, for example
 
     > podman run -rm --name user_taskName\
-    > `--`mount "type=bind, src=\$PWD/currentVersion, dst=/app/model"\
-    > `--`mount "type=bind, src=\$PWD/out, dst=/app/model/output"\
+    > `--`mount "type=bind,src=\$PWD/currentVersion,dst=/app/model"\
+    > `--`mount "type=bind,src=\$PWD/out,dst=/app/model/output"\
     > atlantis:6536
 
 This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis:6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `RunAtlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [common issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues) section.
