@@ -1,6 +1,24 @@
 Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model. Each release assumes all prior release changes have been implemented.
 
 
+# [v6670](https://confluence.csiro.au/display/Atlantis/2022/12/22/Calling+R+from+Atlantis+-+Stock+Assessment+and+TAC+setting)
+
+Atlantis now has the capability to interact with R. The [Dockerfile](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started#v6669-) has changed to reflect this. Additional lines are required in the `PreRules.am` file to point to the location of the R installation.
+
+### harvest.prm
+
+Flag to indicate whether to use Redus Harvest control rule (Specific to Holly Perryman)
+
+    > usingRedus_R_HCR 0
+    > useMltispAssess 0 (However omitting it does not make a difference for NEUS)
+    
+### Assess.prm
+
+    > UsingRAssess 0 (However omitting it does not make a difference for NEUS)
+
+If you are using the R functonality there are many more parameters that need to be included. If you are not, it is not necessary to include them
+
+
 # [v6665](https://confluence.csiro.au/display/Atlantis/2022/11/04/Changed+Handling+of+Reproduction+Parameters)
 
 ### run.prm

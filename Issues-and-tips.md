@@ -61,6 +61,8 @@ Only some versions of the code base can be compiled or run. We have had success 
 * [6631](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6631)
 * [6645](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6645) (requires changes to nc file)
 * [6665](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6665) (requires changes to groups.csv)
+* [6670](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6670) (requires changes in compilation)
+
 
 ## Model output comparison among versions
 
@@ -100,13 +102,5 @@ If you receive a message *Input file contains a BOM indicating a non-UTF8 encodi
 * Select Encoding -> Convert to UTF-8
 * Save
 
-## Podman tips
-
-* To run multiple containers with each container dedicated to its own core
-
-  > podman run --cpuset-cpus=X
-  
-where X is the core number
- 
 
 
