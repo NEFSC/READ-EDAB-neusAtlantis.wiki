@@ -24,10 +24,11 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 -   [Docker on linux/mac](#dockerpodman-on-a-linux-or-mac)
 -   [Docker on Linux server](#dockerpodman-on-a-linux-server)
 -   [Windows desktop](#windows-desktop)
--   [Build a docker image and run it](#build-and-run-the-docker-image)
+-   [Build a docker image](#build-the-docker-image)
     - [pre v6554](#pre-v6554)
     - [v6554-6668](#v6554-v6668)
     - [v6669+](#v6669-)
+-   [Run the docker image](#run-the-docker-image)
 
 ### Docker on a windows machine
 
@@ -47,7 +48,7 @@ You will need to make sure Docker or Podman is installed on an internal server. 
 
 As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker/Podman.
 
-### Build and run the docker image
+### Build the docker image
 
 Locate the `Dockerfile` that is bundled with the Atlantis code and edit the file to replace the contents with:
 
@@ -126,7 +127,7 @@ Don't forget to type the period!
 
 This will take 10-15 mins to build the image. An image will be built with the name `atlantis:example` (Note: the `-t` flag is used to give the image a name)
 
--   Run the image
+### Run the docker image
 
     > docker run\
     > `--`mount "type=bind,src=/full_path_to_example,dst=/app/model"\
