@@ -26,7 +26,7 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 -   [Windows desktop](#windows-desktop)
 -   [Build a docker image and run it](#build-and-run-the-docker-image)
     - [pre v6554](#pre-v6554)
-    - [v6554-6668](#v6554-6668)
+    - [v6554-6668](#v6554-v6668)
     - [v6669+](#v6669-)
 
 ### Docker on a windows machine
@@ -114,7 +114,7 @@ For Atlantis versions v6669 to the current version, use this Dockerfile. R is ad
     CMD ["RunAtlantis.sh"]
 
 
-**Note: The `COPY` command copies the `.svn` (hidden directory) and the `atlantis` directory from your machine (local or server) to the container. The path from your machine is relative to the directory in which the Dockerfile is located. For example: **
+**Note: The `COPY` command copies the `.svn` (hidden directory) and the `atlantis` directory from your machine (local or server) to the container. The path from your machine is relative to the directory in which the Dockerfile is located. For example:**
 
 **`COPY atlantisCode/atlantis /app/atlantis` will copy the source code from the folder atlantisCode/atlantis on your machine to the /app/atlantis folder inside the container** 
 
