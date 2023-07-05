@@ -25,6 +25,9 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 -   [Docker on Linux server](#dockerpodman-on-a-linux-server)
 -   [Windows desktop](#windows-desktop)
 -   [Build a docker image and run it](#build-and-run-the-docker-image)
+    - [pre v 6554]()
+    - [v6554-6668]()
+    - [v6669+]()
 
 ### Docker on a windows machine
 
@@ -48,6 +51,8 @@ As of version 6536 of Atlantis, it is not possible to compile the code on Window
 
 Locate the `Dockerfile` that is bundled with the Atlantis code and edit the file to replace the contents with:
 
+#### Pre v6554
+
 For Atlantis version prior to v6554, use this Dockerfile
 <!-- -->
 
@@ -66,7 +71,9 @@ For Atlantis version prior to v6554, use this Dockerfile
 
 Note: You can also use `debian:stretch` if you have build errors
 
-For Atlantis versions v6554 to v6668, use this Dockerfile
+#### v6554-v6668
+
+For Atlantis versions v6554 to v6668, use this Dockerfile. The main difference is that the base OS being pulled changed from debian to ubuntu
 
     FROM ubuntu:18.04
     RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix gawk nano
@@ -84,7 +91,9 @@ For Atlantis versions v6554 to v6668, use this Dockerfile
 
     CMD ["RunAtlantis.sh"]
 
-For Atlantis versions v6669 to the current version, use this Dockerfile (R is added to the build)
+#### v6669 +
+
+For Atlantis versions v6669 to the current version, use this Dockerfile. R is added to the build, environment variables are set, and compilation differs from earlier Dockerfile
 
     FROM ubuntu:18.04
 
@@ -104,6 +113,10 @@ For Atlantis versions v6669 to the current version, use this Dockerfile (R is ad
 
     CMD ["RunAtlantis.sh"]
 
+
+**Note: The `COPY` command copies the `.svn` (hidden directory) and the `atlantis` directory from your machine (local or server) to the container. The path from your machine is relative to the directory in which the Dockerfile is located. For example: **
+
+**`COPY atlantisCode/atlantis /app/atlantis` will copy the source code from the folder atlantisCode/atlantis on your machine to the /app/atlantis folder inside the container** 
 
 -   Build the docker image. From within the directory containing the Dockerfile, type
 
