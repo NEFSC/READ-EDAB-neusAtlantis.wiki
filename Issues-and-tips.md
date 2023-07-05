@@ -36,6 +36,7 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 ### Errors:
 
 * `dfRead: Can't open /app/model/xxxx` - Check that there are no trailing spaces at end of file path
+* `../atSS3Link/libatSS3Link.a(atSS3DataGen.o): In function "GenData": /app/atlantis/atSS3Link/atSS3DataGen.c:86: undefined reference to "CKsimulator"` - Relates to Harvest control rules. Commenting out line 86 results in sucessful compilation but unsure down stream effects of doing this
 
 
 
@@ -52,16 +53,26 @@ This prevents warnings associated with improper indentation (Due to stricter rul
 
 ## Stable versions
 
+Code builds without issues. To run requires changes to inputs.
+
 Only some versions of the code base can be compiled or run. We have had success with the following versions. While getting the model to compile is a good first step. Getting it to run for different versions of the code base using the same parameter files can be challenging since the models requirements for inputs [changes over time](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates).
 
 * [6536](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6536)
-* [6580](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6580) (Wont run with migration turned on for NEUS model)
-* [6599](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6599) (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
 * [6626](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6626) (requires changes to groups.csv)
 * [6631](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6631)
 * [6645](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6645) (requires changes to nc file)
 * [6665](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6665) (requires changes to groups.csv)
 * [6670](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6670) (requires changes in compilation)
+* [6678](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6678) (requires compilation fix and changes to migrations.csv)
+
+## Unstable versions
+
+Changes to Code are required prior to successfully building the the model
+
+* [6580](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6580) (Wont run with migration turned on for NEUS model)
+* [6599](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6599) (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
+* [6670](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6670) (requires changes in compilation)
+* [6678](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6678) (CKsimulator issues)
 
 
 ## Model output comparison among versions

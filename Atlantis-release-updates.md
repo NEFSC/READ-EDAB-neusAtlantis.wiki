@@ -1,6 +1,33 @@
 Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model. Each release assumes all prior release changes have been implemented.
 
 
+# [v6678](https://confluence.csiro.au/pages/viewpage.action?spaceKey=Atlantis&postingDay=2023%2F5%2F22&title=Updated+movement+options)
+
+### biology.prm
+
+Related to movement of individuals when conditions are outside their tolerance
+  
+    > flagenviro_displace 0
+    > flagenviro_kill 0
+ 
+    > XXX_norm_sigma
+    > XXX_flag_recruit_stochastic
+
+### migrations.csv
+
+Three additional columns are required
+
+* `PartialExit` -  
+* `MinAgeLeave` - 
+* `MaxAgeLeave` - 
+
+### harvest.prm
+
+Harvest control rule setting for guilds rather than species
+
+    > do_sumB_HCR 0 
+
+
 # [v6670](https://confluence.csiro.au/display/Atlantis/2022/12/22/Calling+R+from+Atlantis+-+Stock+Assessment+and+TAC+setting)
 
 Atlantis now has the capability to interact with R. The [Dockerfile](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started#v6669-) has changed to reflect this. Additional lines are required in the `PreRules.am` file to point to the location of the R installation.
