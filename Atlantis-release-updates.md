@@ -1,6 +1,15 @@
 Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model. Each release assumes all prior release changes have been implemented.
 
 
+# [v6681]
+
+### biology.prm
+
+    > q10_method_XXX
+
+
+
+
 # [v6678](https://confluence.csiro.au/pages/viewpage.action?spaceKey=Atlantis&postingDay=2023%2F5%2F22&title=Updated+movement+options)
 
 ### biology.prm
