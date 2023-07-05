@@ -25,9 +25,9 @@ Note: Setting up atlantis is slightly different depending on the platform you ar
 -   [Docker on Linux server](#dockerpodman-on-a-linux-server)
 -   [Windows desktop](#windows-desktop)
 -   [Build a docker image and run it](#build-and-run-the-docker-image)
-    - [pre v 6554]()
-    - [v6554-6668]()
-    - [v6669+]()
+    - [pre v6554](#pre-v6554)
+    - [v6554-6668](#v6554-6668)
+    - [v6669+](#v6669-)
 
 ### Docker on a windows machine
 
