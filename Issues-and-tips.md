@@ -71,8 +71,6 @@ Changes to Code are required prior to successfully building the the model
 
 * [6580](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6580) (Wont run with migration turned on for NEUS model)
 * [6599](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6599) (Wont run with migration turned on for NEUS model. Requires minor changes to configure.ac file)
-* [6670](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6670) (requires changes in compilation)
-* [6678](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates#v6678) (CKsimulator issues)
 
 
 ## Model output comparison among versions
