@@ -347,7 +347,7 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
      ./RunAtlantis.sh
 ```
 
-#### v6669 + (untested)
+#### v6669
 
 
 ```
@@ -361,14 +361,16 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
       Author ????
       
     %environment
-      TZ=America/New_York
+      TZ=UTC
+      DEBIAN_FRONTEND=noninteractive
   
     %files
       /contrib/atlantisCode/v6681/atlantis /app/atlantis
       /contrib/atlantisCode/v6681/svn /app/.svn
 
     %post
-      ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+      export TZ=UTC
+      export DEBIAN_FRONTEND=noninteractive
       apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano r-base
       cd /app/atlantis
       aclocal && autoheader && autoconf && automake -a && ./configure --enable-rassesslink && make && make install
