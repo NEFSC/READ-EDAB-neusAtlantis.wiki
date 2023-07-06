@@ -443,8 +443,10 @@ Note: the addition of the line `cd /app/model`. This is required for Singularity
 -   Create a `runjob.sh` specifying an `array` of 500. The `runjob.sh` will have the form
 ```
      #!/bin/bash
+     #SBATCH --mail-type=ALL
+     #SBATCH --mail-user=me@work.com
      #SBATCH --nodes=1
-     $SBATCH --partition=compute
+     #SBATCH --partition=compute
      #SBATCH --array=1-500
     
      sudo mkdir -p /contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID
@@ -459,6 +461,8 @@ Note: the full path to the `sif` file needs to be included. The path to the loca
     sbatch runjob.sh
 ``` 
 -   Monitor batch progress using `squeue` and `sinfo` command line functions. To view run specific progress you can access the slurm-xx.out logs from parallel works IDE. These can be found in directory that contain your output folder. Select the slurm job `out` file. This will contain all of the information that atlantis would print to standard out.
+
+-   The `--mail` and `--mail-user` commands are optional. You will get email notification when the job begins and ends
 
 **In the job.sh file above the `--array` flag specifies the number of runs to execute. `--partition` specifies the name of the partition on the cluster. The `sudo mkdir` line will create all 500 output directories with the names `out1, ..., out500`. The `singularity` line will run each of the 500 jobs using separate `RunAtlantisxxx.sh` scripts and outputting results into corresponding directories `outxxx`. The variable `$SLURM_ARRAY_TASK_ID` takes the values of 1-500. The loop is implicit**
 
