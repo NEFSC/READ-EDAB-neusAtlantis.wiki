@@ -371,7 +371,7 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
     %post
       export TZ=UTC
       export DEBIAN_FRONTEND=noninteractive
-      apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano r-base
+      apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano r-base-core
       cd /app/atlantis
       aclocal && autoheader && autoconf && automake -a && ./configure --enable-rassesslink && make && make install
       mkdir /app/model
