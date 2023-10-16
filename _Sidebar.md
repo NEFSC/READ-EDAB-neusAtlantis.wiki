@@ -3,6 +3,7 @@
 * [Home](https://github.com/NOAA-EDAB/neus-atlantis/wiki/)
 * [Getting started](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started)
 * [Run NEUS Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
+* [Using CDF distiller](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Use-cdfdistiller)
 * [NOAA Cloud setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Cloud-setup)
 * [Issues & Tips](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips)
 * [Atlantis release updates](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates)
