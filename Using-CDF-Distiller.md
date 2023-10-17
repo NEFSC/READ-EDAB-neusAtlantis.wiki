@@ -24,6 +24,7 @@ The Dockerfile for model version 6669+ will look like this:
     RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure --enable-rassesslink && make && make install
 
     # Compile CDF Distiller code
+    ENV PKG_CONFIG_PATH=/app/model
     RUN cd /CDFDistiller && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
 
     WORKDIR /app/model
