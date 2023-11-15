@@ -41,6 +41,7 @@ The atlantis code and the cdfDistiller code should be in folders on the same lev
        |   |__ altantis files
        |-- .svn
        |   |__ svn files
+       |-- CDFDistiller
        |
        |__Dockerfile
     
