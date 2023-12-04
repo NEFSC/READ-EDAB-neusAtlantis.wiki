@@ -119,7 +119,7 @@ Build your image with a tag, log in to docker hub, and push
     
     > podman build -t atlantis:tag
     > podman login docker.io
-    > podman tag atlantis: username/atlantis:tag
+    > podman tag atlantis:tag username/atlantis:tag
     > podman push username/atlantis:tag
 
 ## Retrieve an image from docker hub
