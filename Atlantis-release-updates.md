@@ -4,7 +4,22 @@ Updating to more recent versions of the source code is not always straightforwar
 
 # [v6698]
 
-TBD: compiled fine
+TBD: compiled fine.
+Still in progress
+Unsure of default parameter values
+
+### biology.prm
+
+    > flagtempdepend_move 
+    > flagtempdepend_reprod 
+
+### run.prm
+
+    > flag_replicated_old_PPmort 
+
+### migrations.csv
+
+One additional column is required (17 columns total)
 
 
 # [v6681]
@@ -30,7 +45,7 @@ Related to movement of individuals when conditions are outside their tolerance
 
 ### migrations.csv
 
-Three additional columns are required
+Three additional columns are required (16 columns total)
 
 * `PartialExit` -  
 * `MinAgeLeave` - 
