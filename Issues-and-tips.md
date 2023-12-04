@@ -111,5 +111,19 @@ If you receive a message *Input file contains a BOM indicating a non-UTF8 encodi
 * Select Encoding -> Convert to UTF-8
 * Save
 
+## Podman tips
 
+## Push an image to docker hub
 
+Build your image with a tag, log in to docker hub, and push
+    
+    > podman build -t atlantis:tag
+    > podman login docker.io
+    > podman tag atlantis: username/atlantis:tag
+    > podman push username/atlantis:tag
+
+## Retrieve an image from docker hub
+
+    > podman login docker.io
+    > podman pull docker.io/andybeet/atlantis:tag
+    
