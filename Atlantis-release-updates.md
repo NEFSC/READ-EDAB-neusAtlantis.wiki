@@ -52,7 +52,7 @@ Make sure these lines are not commented out and comment out any other lines with
 Flag to indicate whether to use Redus Harvest control rule (Specific to Holly Perryman)
 
     > usingRedus_R_HCR 0
-    > useMltispAssess 0 (However omitting it does not make a difference for NEUS)
+    > useMultispAssess 0 (However omitting it does not make a difference for NEUS)
     
 ### Assess.prm
 
