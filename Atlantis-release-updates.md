@@ -41,6 +41,12 @@ Harvest control rule setting for guilds rather than species
 
 Atlantis now has the capability to interact with R. The [Dockerfile](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Getting-started#v6669-) has changed to reflect this. Additional lines are required in the `PreRules.am` file to point to the location of the R installation.
 
+## PreRules.am
+Make sure these lines are not commented out and comment out any other lines with reference to the variables `R_HOME` and `R_BASE`
+
+    > R_HOME = /usr/lib/R
+    > R_BASE = /usr/lib/R 
+
 ### harvest.prm
 
 Flag to indicate whether to use Redus Harvest control rule (Specific to Holly Perryman)
