@@ -15,7 +15,12 @@ Unsure of default parameter values
 
 ### run.prm
 
-    > flag_replicated_old_PPmort 
+    > flag_replicated_old_PPmort 0
+    
+### harvest.prm
+
+    > K_max_sp_co 0
+    > max_co_sp_XXX 0
 
 ### migrations.csv
 
