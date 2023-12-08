@@ -21,6 +21,8 @@ Unsure of default parameter values
 
 One additional column is required (17 columns total)
 
+* `ReprodAllowed` is whether individuals participating in this migration can spawn when they reach maturity (1 = yes, 0 = no). If set to 0 then in multi year spawners (like salmon), the individuals will not spawn even if they reach adult ages during that migration.
+
 
 # [v6681]
 
@@ -47,9 +49,9 @@ Related to movement of individuals when conditions are outside their tolerance
 
 Three additional columns are required (16 columns total)
 
-* `PartialExit` -  
-* `MinAgeLeave` - 
-* `MaxAgeLeave` - 
+* `PartialExit` - whether for the multi-year migrations only some of the age group leaves and for those that don’t leave they remain resident rather than attempt to leave in subsequent years.
+* `MinAgeLeave` - if the model has a mix of leaving and resident in multi-year migrations (i.e.PartialExit = 1) this is the youngest cohort leaving. If only the youngest age group migrating set this to 0.
+* `MaxAgeLeave` if the model has a mix of leaving and resident in multi-year migrations (i.e.PartialExit = 1) this is the oldest cohort leaving. If only the youngest age group migrating set this to 0 (or other juvenile residents will leave in subsequent years).
 
 ### harvest.prm
 
