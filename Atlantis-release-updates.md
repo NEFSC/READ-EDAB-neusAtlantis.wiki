@@ -2,11 +2,7 @@ Updating to more recent versions of the source code is not always straightforwar
 
 
 
-# [v6698]
-
-TBD: compiled fine.
-Still in progress
-Unsure of default parameter values
+# v6698
 
 ### biology.prm
 
@@ -29,7 +25,7 @@ One additional column is required (17 columns total)
 * `ReprodAllowed` is whether individuals participating in this migration can spawn when they reach maturity (1 = yes, 0 = no). If set to 0 then in multi year spawners (like salmon), the individuals will not spawn even if they reach adult ages during that migration.
 
 
-# [v6681]
+# v6681
 
 ### biology.prm
 
