@@ -6,14 +6,20 @@ Updating to more recent versions of the source code is not always straightforwar
 
 ### biology.prm
 
-    > flagtempdepend_move 
-    > flagtempdepend_reprod 
+Flags to activate temperature dependent movement and recruitment
+
+    > flagtempdepend_move 0
+    > flagtempdepend_reprod 0
 
 ### run.prm
+
+Flag is used to maintain old plankton mortality assumptions (from very early code versions that persisted as potential bug into newer models). Turning it on zeroes out phytoplankton mortality and only allows for lysis in phytoplankton. 
 
     > flag_replicated_old_PPmort 0
     
 ### harvest.prm
+
+Related to companion species. Catch of one species results in bycatch of another
 
     > K_max_sp_co 0
     > max_co_sp_XXX 0
@@ -29,9 +35,9 @@ One additional column is required (17 columns total)
 
 ### biology.prm
 
-    > q10_method_XXX
+Indicate which method to deal with temperature scalars. setting to zero uses a simple Q10 based correction using 15'C reference
 
-
+    > q10_method_XXX 0
 
 
 # [v6678](https://confluence.csiro.au/pages/viewpage.action?spaceKey=Atlantis&postingDay=2023%2F5%2F22&title=Updated+movement+options)
@@ -43,8 +49,10 @@ Related to movement of individuals when conditions are outside their tolerance
     > flagenviro_displace 0
     > flagenviro_kill 0
  
-    > XXX_norm_sigma
-    > XXX_flag_recruit_stochastic
+Value variablity (sigma) for species recruitment around mean level and flag to turn it on
+ 
+    > XXX_norm_sigma 0
+    > XXX_flag_recruit_stochastic 0
 
 ### migrations.csv
 
