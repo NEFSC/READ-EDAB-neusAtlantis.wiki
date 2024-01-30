@@ -129,16 +129,8 @@ This will take 10-15 mins to build the image. An image will be built with the na
 
 ### Run the docker image
 
-    > docker run\
-    > `--`mount "type=bind,src=/full_path_to_example,dst=/app/model"\
-    > atlantis:example
-    >
-    > eg.
-    >
-    > docker run\
-    > `--`mount "type=bind,src=\$PWD/example,dst=/app/model"\
-    > atlantis:example
-
+    > docker run `--`mount "type=bind,src=/full_path_to_example,dst=/app/model" atlantis:example
+    
 This will mount the model input files (prm, bgn, csvs etc) to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script. This output folder will be created inside the `example` folder
 
 **Note:There can be no whitespace in the --mount string**
