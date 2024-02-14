@@ -87,7 +87,7 @@ A snapshot results in a running container that is used to spin up your resource.
         ###
 
 
-        sudo yum -y install git;
+        #sudo yum -y install git;
         sudo yum -y install netcdf-devel;
         sudo dnf -y install nco;
         # Dont use podman on cloud (not friendly with centos7 + slurm) but installed for future use
