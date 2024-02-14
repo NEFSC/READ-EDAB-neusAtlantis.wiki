@@ -45,11 +45,53 @@ A snapshot results in a running container that is used to spin up your resource.
 
 -   Add following code in Build script field
 ```
+        # install a newer version of git than 1.8.x found in yum
+        sudo yum -y install httpd24-libcurl-devel libcurl-devel
+        
+        curl -o git-2.41.0.tar.gz https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.41.0.tar.gz
+        
+        sha256sum git-2.41.0.tar.gz | grep c4a6a3dd1827895a80cbd824e14d94811796ae54037549e0da93f7b84cb45b9f && tar -zxvf git-2.41.0.tar.gz
+        
+        cd git-2.41.0
+        ./configure --prefix=/usr/local/pwsupport/git/2.41.0
+        make
+        sudo make install
+        
+        sudo mkdir -p /usr/local/pwsupport/modulefiles/git/
+        
+        cat << EOF > /usr/local/pwsupport/modulefiles/git/2.41.0
+        #%Module######################################################################
+        ##
+        ##      git
+        ##
+        proc ModulesHelp { } {
+                puts stderr "Sets up the paths you need to use git"
+        }
+        
+        set sys         [uname sysname]
+        
+        set base        /usr/local/pwsupport/git
+        set arch        x86_64
+        set ver         2.41.0
+        set path        \$base/\$ver
+        
+        
+        if { \$sys == "Linux" } {
+           prepend-path PATH            \$path/bin
+        }
+        EOF
+
+        cat << EOF > /etc/profile.d/new-git.sh
+        export MODULEPATH=$MODULEPATH:/usr/local/pwsupport/modulefiles
+        EOF
+        ###
+
+
         sudo yum -y install git;
         sudo yum -y install netcdf-devel;
         sudo dnf -y install nco;
         # Dont use podman on cloud (not friendly with centos7 + slurm) but installed for future use
-        sudo yum -y install podman;
+
         sudo podman login --username=andybeet --password=secretKey docker.io;
         sudo podman pull docker.io/andybeet/atlantis:6536;
         sudo podman login --username=andybeet --password=secretKey docker.io;
