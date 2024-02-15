@@ -45,99 +45,99 @@ A snapshot results in a running container that is used to spin up your resource.
 
 -   Add following code in Build script field
 ```
-        # install a newer version of git than 1.8.x found in yum
-        sudo yum -y install httpd24-libcurl-devel libcurl-devel
-        
-        curl -o git-2.41.0.tar.gz https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.41.0.tar.gz
-        
-        sha256sum git-2.41.0.tar.gz | grep c4a6a3dd1827895a80cbd824e14d94811796ae54037549e0da93f7b84cb45b9f && tar -zxvf git-2.41.0.tar.gz
-        
-        cd git-2.41.0
-        ./configure --prefix=/usr/local/pwsupport/git/2.41.0
-        make
-        sudo make install
-        
-        sudo mkdir -p /usr/local/pwsupport/modulefiles/git/
-        
-        cat << EOF > /usr/local/pwsupport/modulefiles/git/2.41.0
-        #%Module######################################################################
-        ##
-        ##      git
-        ##
-        proc ModulesHelp { } {
-                puts stderr "Sets up the paths you need to use git"
-        }
-        
-        set sys         [uname sysname]
-        
-        set base        /usr/local/pwsupport/git
-        set arch        x86_64
-        set ver         2.41.0
-        set path        \$base/\$ver
-        
-        
-        if { \$sys == "Linux" } {
-           prepend-path PATH            \$path/bin
-        }
-        EOF
+# install a newer version of git than 1.8.x found in yum
+sudo yum -y install httpd24-libcurl-devel libcurl-devel
 
-        cat << EOF > /etc/profile.d/new-git.sh
-        export MODULEPATH=$MODULEPATH:/usr/local/pwsupport/modulefiles
-        EOF
-        ###
+curl -o git-2.41.0.tar.gz https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.41.0.tar.gz
+
+sha256sum git-2.41.0.tar.gz | grep c4a6a3dd1827895a80cbd824e14d94811796ae54037549e0da93f7b84cb45b9f && tar -zxvf git-2.41.0.tar.gz
+
+cd git-2.41.0
+./configure --prefix=/usr/local/pwsupport/git/2.41.0
+make
+sudo make install
+
+sudo mkdir -p /usr/local/pwsupport/modulefiles/git/
+
+cat << EOF > /usr/local/pwsupport/modulefiles/git/2.41.0
+#%Module######################################################################
+##
+##      git
+##
+proc ModulesHelp { } {
+        puts stderr "Sets up the paths you need to use git"
+}
+
+set sys         [uname sysname]
+
+set base        /usr/local/pwsupport/git
+set arch        x86_64
+set ver         2.41.0
+set path        \$base/\$ver
 
 
-        sudo yum -y install git;
-        sudo yum -y install netcdf-devel;
-        sudo dnf -y install nco;
-        # Dont use podman on cloud (not friendly with centos7 + slurm) but installed for future use
+if { \$sys == "Linux" } {
+   prepend-path PATH            \$path/bin
+}
+EOF
 
-        sudo podman login --username=andybeet --password=secretKey docker.io;
-        sudo podman pull docker.io/andybeet/atlantis:6536;
-        sudo podman login --username=andybeet --password=secretKey docker.io;
-        sudo podman pull docker.io/andybeet/atlantis:6665;
-        # repo is cloned on contrib
-        # can not do this in snapshot since /contrib isn't available at this time in boot
-        #sudo git clone -b dev_branch --single-branch https://github.com/NOAA-EDAB/neus-atlantis.git /usr/local/neus-atlantis;
+cat << EOF > /etc/profile.d/new-git.sh
+export MODULEPATH=$MODULEPATH:/usr/local/pwsupport/modulefiles
+EOF
+###
 
 
-        sudo yum-config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-rhel7.repo;
-        sudo -n yum install tigervnc-server -y;
-        sudo -n yum install python3 -y;
-        sudo -n yum groupinstall "Server with GUI" -y;
-        sudo -n yum install epel-release -y;
+sudo yum -y install git;
+sudo yum -y install netcdf-devel;
+sudo dnf -y install nco;
+# Dont use podman on cloud (not friendly with centos7 + slurm) but installed for future use
 
-        # install custom R and symlink where RPM package would go
-        export R_VERSION=4.2.2;
-        # download and install R packages
-        curl -O https://cdn.rstudio.com/r/centos-7/pkgs/R-${R_VERSION}-1-1.x86_64.rpm;
-        yum -y install R-${R_VERSION}-1-1.x86_64.rpm;
-        ln -s /opt/R/${R_VERSION}/bin/R /usr/local/bin/R;
-        ln -s /opt/R/${R_VERSION}/bin/Rscript   /usr/local/bin/Rscript;
-
-        # required for some other R packages
-        sudo yum -y install fontconfig-devel
-        # install package manager for gdal, geos, proj4
-        sudo yum -y install https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-        sudo yum -y install proj-devel
-        sudo yum -y install gdal34-devel geos311-devel proj81-developer
-        sudo yum -y install harfbuzz-devel
-        sudo yum -y install fribidi-devel
-        sudo yum -y install libjpeg-devel
-
-        # install packages ahead of time
-        # used in atlantistools
-        sudo /usr/local/bin/Rscript -e "install.packages('remotes', repos='http://cran.rstudio.com/')";
-        sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisprocessing')";
-        sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisdiagnostics')";
+sudo podman login --username=andybeet --password=secretKey docker.io;
+sudo podman pull docker.io/andybeet/atlantis:6536;
+sudo podman login --username=andybeet --password=secretKey docker.io;
+sudo podman pull docker.io/andybeet/atlantis:6665;
+# repo is cloned on contrib
+# can not do this in snapshot since /contrib isn't available at this time in boot
+#sudo git clone -b dev_branch --single-branch https://github.com/NOAA-EDAB/neus-atlantis.git /usr/local/neus-atlantis;
 
 
-        # old Rstudio version
-        wget https://download1.rstudio.org/desktop/centos7/x86_64/rstudio-2022.07.2-576-x86_64.rpm;
-        sudo -n yum install rstudio-2022.07.2-576-x86_64.rpm -y;
-        # new rstudio has issues with centos7
-        #wget https://download1.rstudio.org/electron/centos7/x86_64/rstudio-2023.03.0-386-x86_64.rpm;
-        #sudo -n yum install rstudio-2023.03.0-386-x86_64.rpm -y;
+sudo yum-config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-rhel7.repo;
+sudo -n yum install tigervnc-server -y;
+sudo -n yum install python3 -y;
+sudo -n yum groupinstall "Server with GUI" -y;
+sudo -n yum install epel-release -y;
+
+# install custom R and symlink where RPM package would go
+export R_VERSION=4.2.2;
+# download and install R packages
+curl -O https://cdn.rstudio.com/r/centos-7/pkgs/R-${R_VERSION}-1-1.x86_64.rpm;
+yum -y install R-${R_VERSION}-1-1.x86_64.rpm;
+ln -s /opt/R/${R_VERSION}/bin/R /usr/local/bin/R;
+ln -s /opt/R/${R_VERSION}/bin/Rscript   /usr/local/bin/Rscript;
+
+# required for some other R packages
+sudo yum -y install fontconfig-devel
+# install package manager for gdal, geos, proj4
+sudo yum -y install https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+sudo yum -y install proj-devel
+sudo yum -y install gdal34-devel geos311-devel proj81-developer
+sudo yum -y install harfbuzz-devel
+sudo yum -y install fribidi-devel
+sudo yum -y install libjpeg-devel
+
+# install packages ahead of time
+# used in atlantistools
+sudo /usr/local/bin/Rscript -e "install.packages('remotes', repos='http://cran.rstudio.com/')";
+sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisprocessing')";
+sudo /usr/local/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisdiagnostics')";
+
+
+# old Rstudio version
+wget https://download1.rstudio.org/desktop/centos7/x86_64/rstudio-2022.07.2-576-x86_64.rpm;
+sudo -n yum install rstudio-2022.07.2-576-x86_64.rpm -y;
+# new rstudio has issues with centos7
+#wget https://download1.rstudio.org/electron/centos7/x86_64/rstudio-2023.03.0-386-x86_64.rpm;
+#sudo -n yum install rstudio-2023.03.0-386-x86_64.rpm -y;
 ```
 
 This script will install podman, git, netcdf, nco, and several other libraries. It will then log in to Dockerhub and pull the atlantis images for both model 6536 and 6665. Rstudio and R version 4.2.2 are then installed. Note you'll need to add the `secretKey`
