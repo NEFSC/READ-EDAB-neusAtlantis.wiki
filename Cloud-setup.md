@@ -75,7 +75,6 @@ set arch        x86_64
 set ver         2.41.0
 set path        \$base/\$ver
 
-
 if { \$sys == "Linux" } {
    prepend-path PATH            \$path/bin
 }
@@ -87,11 +86,10 @@ EOF
 ###
 
 
-sudo yum -y install git;
 sudo yum -y install netcdf-devel;
 sudo dnf -y install nco;
 # Dont use podman on cloud (not friendly with centos7 + slurm) but installed for future use
-
+sudo yum -y install podman;
 sudo podman login --username=andybeet --password=secretKey docker.io;
 sudo podman pull docker.io/andybeet/atlantis:6536;
 sudo podman login --username=andybeet --password=secretKey docker.io;
