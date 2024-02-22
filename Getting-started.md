@@ -46,7 +46,7 @@ You will need to make sure Docker or Podman is installed on an internal server. 
 
 ### Windows desktop
 
-As of version 6536 of Atlantis, it is not possible to compile the code on Windows. All efforts are now pursued via Docker/Podman.
+As of Atlantis version 6536, it is not possible to compile the code on Windows. All efforts are now pursued via Docker/Podman.
 
 ### Build the docker image
 
@@ -58,31 +58,42 @@ For Atlantis version prior to v6554, use this Dockerfile
 <!-- -->
 
     FROM debian:jessie
+    
+    RUN rm /etc/apt/sources.list
+
+    # Keys Expired But I ~~Want~~ Need To Hold On To The Past
+    RUN set -eux \
+            && echo 'Acquire::Check-Valid-Until no;' >     /etc/apt/apt.conf.d/99no-check-valid-until \
+        && { \
+                echo "deb [trusted=yes] http://archive.debian.org/debian jessie main";\
+                echo "deb [trusted=yes] http://archive.debian.org/debian-security jessie/updates main";\
+        } > /etc/apt/sources.list
+    
+    
     RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
 
     COPY .svn /app/.svn
     COPY atlantis /app/atlantis
 
     RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
+    
     WORKDIR /app/model
 
     ENTRYPOINT ["sh"]
 
     CMD ["RunAtlantis.sh"]
 
-Note: You can also use `debian:stretch` if you have build errors
+Note: `debian:jessie` is Debian 8 (released in 2018). This release has now been officially archive (hence the pointers to an archived location). You can also try `debian:stretch` (Debian 9, released in 2020) if you have build errors 
 
 #### v6554-v6668
 
-For Atlantis versions v6554 to v6668, use this Dockerfile. The main difference is that the base OS being pulled changed from debian to ubuntu
+For Atlantis versions v6554 to v6668, use this Dockerfile. The main difference is that the base OS being pulled changed from Debian to Ubuntu
 
     FROM ubuntu:18.04
     RUN apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix gawk nano
 
     COPY .svn /app/.svn
     COPY atlantis /app/atlantis
-
-    RUN gcc -v
 
     RUN cd /app/atlantis && aclocal && autoheader && autoconf && automake -a && ./configure && make && make install
 
@@ -129,7 +140,7 @@ This will take 10-15 mins to build the image. An image will be built with the na
 
 ### Run the docker image
 
-    > docker run `--`mount "type=bind,src=/full_path_to_example,dst=/app/model" atlantis:example
+    > docker run --mount "type=bind,src=/full_path_to_example,dst=/app/model" atlantis:example
     
 This will mount the model input files (prm, bgn, csvs etc) to the `app/model` directory in the container. The model will run and the output will be exported to the folder name defined in the `RunAtlantis.sh` shell script. This output folder will be created inside the `example` folder
 
@@ -141,7 +152,7 @@ This will mount the model input files (prm, bgn, csvs etc) to the `app/model` di
     >
     > find /app/model -type f \| xargs dos2unix
     >
-    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F\_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F\_Trunk.prm -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
+    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F\_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -h VMPA_setas_harvest_F\_Trunk.prm -s SETasGroupsDem.csv -q SETasFisheries.csv -d output
     
 -   And something like this from v6627 (a migration input file was added)
 
@@ -149,12 +160,12 @@ This will mount the model input files (prm, bgn, csvs etc) to the `app/model` di
     >
     > find /app/model -type f \| xargs dos2unix
     >
-    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -m SETas_Migrations.csv  -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d outputFolder
+    > atlantisMerged -i INIT_VMPA_Jan2015.nc 0 -o outputSETAS.nc -r VMPA_setas_run_fishing_F_Trunk.prm -f VMPA_setas_force_fish_Trunk.prm -p VMPA_setas_physics.prm -b VMPA_setas_biol_fishing_Trunk.prm -m SETas_Migrations.csv  -h VMPA_setas_harvest_F_Trunk.prm  -s SETasGroupsDem.csv -q SETasFisheries.csv -d output
 
 
 The first line is required to allow for execution of the commands that follow. The second line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. 
 
-The third line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `outputFolder`. The other file names (.prm, .csv, .nc) are all input files that can be found in the `example` folder
+The third line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `output`. The other file names (.prm, .csv, .nc) are all input files that can be found in the `example` folder
 
 ### Legacy workflow (Windows)
 
