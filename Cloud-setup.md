@@ -446,7 +446,8 @@ To send a job to the "compute" partition and boot up additional nodes (other tha
     
 ```    
      #!/bin/bash
-    
+     cd /app/model
+     
      sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/out1:/app/model/output /contrib/atlantisCode/atlantis6536.sif 
 ```    
     
