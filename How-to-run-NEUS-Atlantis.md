@@ -24,7 +24,7 @@ Note: In all following content assume docker = podman. They can be used intercha
 
 -   Log on to the server using windows powershell (recommended on windows) or PuTTY
 -   For windows powershell type `ssh username@servername` at the prompt and enter your password.
--   Navigate to `EDAB/atlantis` or `Atlantis_Share/atlantis` directory depending on the server you are accessing.
+-   Navigate to `EDAB/atlantis` directory.
 
 ## Running Atlantis in a container (on server)
 
@@ -52,16 +52,16 @@ Existing versions of the atlantis source code can be found in `home/EDAB/atlanti
 
 -   [Login](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#login-to-server) to server
 
--   The image should already be made and ready for you to run. If you need to run a different version of the model you'll need to follow the [setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup)
+-   Build the image (based on the appropriate code base. Follow the [setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-NEUS-Atlantis#setup) guide.
 
 -   Run the container and export model output to folder, for example
 
     > podman run -rm --name user_taskName\
     > `--`mount "type=bind,src=\$PWD/currentVersion,dst=/app/model"\
     > `--`mount "type=bind,src=\$PWD/out,dst=/app/model/output"\
-    > atlantis:6536
+    > atlantis:xxxx
 
-This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis:6536`). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `RunAtlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [common issues](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Compile-and-runtime-issues) section.
+This docker command will mount the model files (in the `currentVersion` directory) to the `app/model` directory in the container (called `atlantis:xxxx`, where `xxxx` is the version tag). The model will run and the output will be exported to the directory `out`. Note: the output folder defined in the `RunAtlantis.sh` shell script must match the name defined in the `dst` argument. If you encounter problems getting the container to run see [common issues](https://github.com/NEFSC/READ-EDAB-neusAtlantis/wiki/Issues-and-tips) section.
 
 Note: The flag `-rm` removes the container after exiting. This is good practice to clean up exited containers. `$PWD$` can be substituted for the full path. Use `docker ps -a` to view all exited containers remaining in your environment. The flag `--name` is followed by a text string provided by the user to name the container. Useful for identifying your containers if you have several containers running at once or if you are on a network with others running containers
 
@@ -122,7 +122,7 @@ This creates an image called `atlantis:6536`, with a tag of 6536 (This assumes t
 -   Conversely to copy from the server to your local machine `get -r remoteFolder localFolder`
 -   Rather than navigating to respective folders on the server and your local machine you can define the full path in your `get` or `put` command. eg. `get -r remotePath localPath` or `put localPath remotePath`
 
-Note: The order of the argument matter (Always source-destination, from-to)
+Note: The order of the argument matters (Always source-destination, from-to)
 
 For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-examples/)
 
@@ -131,14 +131,18 @@ For additional `sftp` commands see [here](https://www.tecmint.com/sftp-command-e
 
 -   Contents of `RunAtlantis.sh` script (v6536, Nov 2020)
 
+    > #!/bin/bash
+    >
     > find /app/model -type f \| xargs dos2unix
     >
     > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output
 
-The first line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The second line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `output` (this must match the name specified in the `dst` argument). The other file names (.prm, .csv, .nc) are input files all found in the `currentVersion` folder
+The second line deals with line ending issues. It converts all windows line endings (files found in the `app/model` folder) to linux format. The third line runs the Atlantis model. The output folder is specified after the `-d` flag. In this case it is called `output` (this must match the name specified in the `dst` argument at run time). The other file names (.prm, .csv, .nc) are input files all found in the `currentVersion` folder
 
 -   Contents of `RunAtlantis.sh` script (v6626, May 2022)
 
+    > #!/bin/bash
+    >
     > find /app/model -type f \| xargs dos2unix
     >
     > atlantisMerged -i neus_init.nc 0 -o neus_output.nc -r at_run.prm -f at_force_LINUX.prm -p at_physics.prm -b at_biology.prm -h at_harvest.prm -e at_economics.prm -m neus_migration.prm -s neus_groups.csv -q neus_fisheries.csv -t . -d output

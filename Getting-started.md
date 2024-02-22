@@ -83,7 +83,7 @@ For Atlantis version prior to v6554, use this Dockerfile
 
     CMD ["RunAtlantis.sh"]
 
-Note: `debian:jessie` is Debian 8 (released in 2018). This release has now been officially archive (hence the pointers to an archived location). You can also try `debian:stretch` (Debian 9, released in 2020) if you have build errors 
+Note: `debian:jessie` is Debian 8 (released in 2018). This release has now been officially archived (hence the pointers to an archived location). You can also try `debian:stretch` (Debian 9, released in 2020) if you have build errors 
 
 #### v6554-v6668
 
