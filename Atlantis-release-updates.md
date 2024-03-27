@@ -21,7 +21,7 @@ Flag is used to maintain old plankton mortality assumptions (from very early cod
 
 Related to companion species. Catch of one species results in bycatch of another
 
-    > K_max_sp_co 0
+    > K_max_co_sp 0
     > max_co_sp_XXX 0
 
 ### migrations.csv
