@@ -15,7 +15,7 @@
 
 **Model Components**
 
-
+* [Timing](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Timing)
 * [Fleets](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Fleets)
 * [Functional groups](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Functional-Groups)
 * [Map V1 to V2](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Map-V1-To-V2)
