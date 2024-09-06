@@ -39,9 +39,10 @@ A snapshot results in a running container that is used to spin up your resource.
 
 -   Create a new snapshot
 
--   Select Microsoft Azure
-
--   Name = give the snapshot a name
+  -   Type: Microsoft Azure
+  -   Snapshot Region: eastus
+  -   Base Image: Rocky 8
+  -   Name: Give the snapshot a name
 
 -   Add following code in Build script field
 ```
@@ -76,7 +77,7 @@ This script will install podman, git, netcdf, nco, and several other libraries. 
 
 -   Click "Provision snapshot" (this will create the image)
 
--   Confirm it built successfully. This can take 10-15 minutes
+-   Confirm it built successfully. This can take up to an hour
 
 ## Create a resource
 
