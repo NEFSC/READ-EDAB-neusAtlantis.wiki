@@ -38,11 +38,10 @@ A snapshot results in a running container that is used to spin up your resource.
 -   Click on yourName-\>account-\>cloud snapshots
 
 -   Create a new snapshot
-
-  -   Type: Microsoft Azure
-  -   Snapshot Region: eastus
-  -   Base Image: Rocky 8
-  -   Name: Give the snapshot a name
+    -   Type: Microsoft Azure
+    -   Snapshot Region: eastus
+    -   Base Image: Rocky 8
+    -   Name: Give the snapshot a name
 
 -   Add following code in Build script field
 ```
