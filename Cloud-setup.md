@@ -48,7 +48,8 @@ A snapshot results in a running container that is used to spin up your resource.
 sudo dnf -y install netcdf-devel
 sudo dnf -y install nco
 # install podman and pull images
-sudo dnf -y install podman;
+sudo dnf -y install runc
+sudo dnf -y install podman --allowerasing;
 sudo podman login --username=andybeet --password=secretKey docker.io;
 sudo podman pull docker.io/andybeet/atlantis:6536;
 sudo podman pull docker.io/andybeet/atlantis:6665;
