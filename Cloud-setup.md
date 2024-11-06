@@ -15,7 +15,7 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
 6.  [Boot the resource](#boot-the-resource)
 7.  [Add/Run Rstudio workflow from marketplace](#add-and-run-rstudio-workflow-from-marketplace)
 8.  [Using the Parallel Works IDE](#using-the-ide)
-9.  [Clone the neus-atlantis repo in /contrib](#clone-the-neus-atlantis-repo)
+9.  [Clone the neus-atlantis repo in /model](#clone-the-neus-atlantis-repo)
 10. [Run Atlantis](#run-atlantis)
     *   [Podman](#podman)
     *   [Singularity](#singularity)
@@ -93,6 +93,18 @@ We recommend using a low performance machine as your `Controller` resource:
 
 * Standard_D4_v3 (4 CPUs, 16 GB Memoey, amd64)
 
+## Add Managed Disk
+
+-    Click "Disks" on the left sidebar
+
+-    Click "+Add Storage"
+
+-    Name disk, select "Azure Disk" on the right icons, and click "Add Storage" on right
+
+-    Select "1" for `Zone`, "Standard LRS" for `Type`, set the appropriate file size for your task, and save changes
+
+-    To save costs the disk will be turned on/off only as needed
+
 
 ## Add code in User Bootstrap
 
@@ -145,6 +157,8 @@ In the resource properties
 
 -   Max Nodes (This is the number of these machines that you want available)
 
+-    Select "Local Disk NFS Export" under controller settings
+
 Note: You do not get charged for any of these machines unless you send a job to the SLURM resource manager. At that point a node will be booted up and the job run. After the job has finished, the node will remain idle for a small amount of time before being shutdown.
 
 Depending on the size of the job submitted to SLURM we recommend any of the following types:
@@ -152,6 +166,16 @@ Depending on the size of the job submitted to SLURM we recommend any of the foll
 * Standard_D4_v3 (4 CPUs, 16 GB Memory, amd64)
 * Standard_HC44rs (44 vCPUs, 352 GB Memory, amd64)
 * Standard_HB120rs_v2 (120 vCPUs, 456 GB Memory, amd64)
+
+## Attach filesystems
+
+All filesystems should be attached before booting the cluster to ensure that they're present. Though changes can be made for buckets/NFS afterwards.
+
+- Click on the resource definition
+
+- Click "Add filesystem", then select "Model" with the mount "/model"
+
+- Under "Attached Disks", click "Add Attached Disks", then select your managed disk with the mount "/atlantisdisk"
 
 ## Boot the resource
 
@@ -372,7 +396,7 @@ To send a job to the "compute" partition and boot up additional nodes (other tha
 ```
      #!/bin/bash
     
-     sudo podman run --rm --name scenario1 --mount "type=bind,src=/contrib/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/$USER/out1,dst=/app/model/output/" atlantis:6536
+     sudo podman run --rm --name scenario1 --mount "type=bind,src=/model/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/$USER/out1,dst=/app/model/output/" atlantis:6536
 ``` 
 
     For Singularity:
