@@ -113,13 +113,13 @@ The User bootstrap text field (found in the resource properties) is a location t
 ```
         #echo "Install R packages .... Moved to snapshot";
         # Rprofile contains Rstudio start up  instructions to add path to spatial libraries
-        cp /contrib/.Rprofile /home/Andrew.Beet/.Rprofile
+        cp /model/.Rprofile /home/Andrew.Beet/.Rprofile
 
 ```
 
-This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal from RStduio) from \\contrib (permanent storage location) to your user profile. You can also copy any other content you like.
+This will copy a startup Rprofile script (this allows R to use underlying spatial linux libraries, proj, geos, gdal from RStduio) from \\model (permanent storage location) to your user profile. You can also copy any other content you like.
 
-You will need to create the `.Rprofile` file and save it into your `\contrib` folder if you are not part of the neus-atlantis group.
+You will need to create the `.Rprofile` file and save it into your `\model` folder if you are not part of the neus-atlantis group.
 
 ```
     # For gdal, geos and proj to work we prefix PKG_CONFIG_PATH and PATH 
@@ -223,15 +223,15 @@ You are now logged into the resource and can use any linux command to explore th
 
 ## Clone the neus-atlantis repo
 
-The neus-atlantis dev branch is stored in the \contrib directory, which is permanent storage, and is accessible to anyone in the atlantis cloud team. It can then be copied to your personal environment in the [User Bootrap](#bootstrap) script if desired.
+The neus-atlantis dev branch is stored in the \model directory, which is permanent storage, and is accessible to anyone in the atlantis cloud team. It can then be copied to your personal environment in the [User Bootrap](#bootstrap) script if desired.
 
 If the dev branch is updated on GitHub, it will need to be pulled again.
 ```
-     cd \contrib
+     cd \model
      sudo git clone -b dev_branch --single-branch https://github.com/NOAA-EDAB/neus-atlantis.git;
 ```
 
-It will then clone a single branch of the neus-atlantis repo into the folder `/contrib/neus-atlantis` folder. In this example it will clone the `dev_branch`
+It will then clone a single branch of the neus-atlantis repo into the folder `/model/neus-atlantis` folder. In this example it will clone the `dev_branch`
 
 ## Run atlantis
 
@@ -242,14 +242,14 @@ Podman can not be used on centos7 in combination with SLURM. The version bundled
 
 -   You'll need to use `sudo` for all podman commands, eg `sudo podman images`
 
--   `sudo podman run --rm  -d --name scenario1 --mount "type=bind,src=/contrib/neus-atlantis/currentVersion/,dst=/app/model"`
-    `--mount "type=bind,src=/contrib/First.Last/out1,dst=/app/model/output/" atlantis:6536`
+-   `sudo podman run --rm  -d --name scenario1 --mount "type=bind,src=/model/READ-EDAB_neus-atlantis/currentVersion/,dst=/app/model"`
+    `--mount "type=bind,src=/atlantisdisk/First.Last/out1,dst=/app/model/output/" atlantis:6536`
 
--   You'll need to have created the output folder for the run (in this case `mkdir /contrib/First.Last/out1`)
+-   You'll need to have created the output folder for the run (in this case `mkdir /atlantisdisk/First.Last/out1`)
 
 -   To create multiple folders- `mkdir out{1..15}` will create multiple directories
 
--   Unless you save output in `/contrib` folder it will not persist after the cluster is shut down
+-   Unless you save output in `/model` folder it will not persist after the cluster is shut down
 
 ### Singularity
 
@@ -272,8 +272,8 @@ Save the contents in a file called `Singularity`
       Author andrew.beet@noaa.gov
   
     %files
-      /contrib/atlantisCode/v6536/atlantis /app/atlantis
-      /contrib/atlantisCode/v6536/svn /app/.svn
+      /model/atlantisCode/v6536/atlantis /app/atlantis
+      /model/atlantisCode/v6536/svn /app/.svn
 
     %post
       apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
@@ -296,21 +296,21 @@ Build the Singularity recipe image from the command line. The following will cre
 sudo singularity build atlantis6536.sif Singularity
 ```
 
-You will find the file `atlantis6536.sif` file and the `Singularity` recipe file in the `/contrib/atlantisCode` folder
+You will find the file `atlantis6536.sif` file and the `Singularity` recipe file in the `/model/atlantisCode` folder
 
--   `sudo singularity run --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out1:/app/model/output`
-    `/contrib/atlantisCode/atlantis6536.sif` (By default this will run `RunAtlantis.sh` found in currentVersion)
+-   `sudo singularity run --bind /model/READ-EDAB_neus-atlantis/currentVersion:/app/model,/atlantisdisk/First.Last/out1:/app/model/output`
+    `/model/atlantisCode/atlantis6536.sif` (By default this will run `RunAtlantis.sh` found in currentVersion)
     
--   `sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/First.Last/out1:/app/model/output`
-    `/contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis2.sh`(Will run an alternative shell script mounted to the container from currentVersion)
+-   `sudo singularity exec --bind /model/READ-EDAB_neus-atlantis/currentVersion:/app/model,/atlantisdisk/First.Last/out1:/app/model/output`
+    `/model/atlantisCode/atlantis6536.sif /app/model/RunAtlantis2.sh`(Will run an alternative shell script mounted to the container from currentVersion)
     
     **NOTE: `singularity run` vs `singularity exec`. `singularity run` runs the default sh in the image. `singularity exec` allows you pass a sh script to override the default.**
 
--   You'll need to have created the output folder for the run (in this case `mkdir /contrib/First.Last/out1`)
+-   You'll need to have created the output folder for the run (in this case `mkdir /atlantisdisk/First.Last/out1`)
 
 -   To create multiple folders- `mkdir out{1..15}` will create multiple directories
 
--   Unless you save output in `/contrib` folder it will not persist after the cluster is shut down
+-   Unless you save output in `/atlantisdisk` folder it will not persist after the cluster is shut down
 
 #### v6554 - v6668
 
@@ -326,8 +326,8 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
       Author ????
   
     %files
-      /contrib/atlantisCode/v6665/atlantis /app/atlantis
-      /contrib/atlantisCode/v6665/svn /app/.svn
+      /model/atlantisCode/v6665/atlantis /app/atlantis
+      /model/atlantisCode/v6665/svn /app/.svn
 
     %post
       apt-get update && apt-get install -yq build-essential autoconf libnetcdf-dev libxml2-dev libproj-dev subversion valgrind dos2unix nano
@@ -362,8 +362,8 @@ You will find the file `atlantis6536.sif` file and the `Singularity` recipe file
       DEBIAN_FRONTEND=noninteractive
   
     %files
-      /contrib/atlantisCode/v6681/atlantis /app/atlantis
-      /contrib/atlantisCode/v6681/svn /app/.svn
+      /model/atlantisCode/v6681/atlantis /app/atlantis
+      /model/atlantisCode/v6681/svn /app/.svn
 
     %post
       export TZ=UTC
@@ -396,7 +396,7 @@ To send a job to the "compute" partition and boot up additional nodes (other tha
 ```
      #!/bin/bash
     
-     sudo podman run --rm --name scenario1 --mount "type=bind,src=/model/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/contrib/$USER/out1,dst=/app/model/output/" atlantis:6536
+     sudo podman run --rm --name scenario1 --mount "type=bind,src=/model/neus-atlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/atlantisdisk/$USER/out1,dst=/app/model/output/" atlantis:6536
 ``` 
 
     For Singularity:
@@ -424,7 +424,7 @@ In practice we want to submit multiple jobs, each job with a different set of in
 
 -   Create the 500 `at_run.prm` files and save them in the `currentVersion` folder (eg, `at_run1.prm`, ..., `at_run500.prm`)
 
--   The Singularity image located in `\contrib\atlantisCode\atlantis6536.sif` can take a shell script as an argument. This script will be executed instead of the default script (`RunAtlantis.sh`) embedded in the container.
+-   The Singularity image located in `\model\atlantisCode\atlantis6536.sif` can take a shell script as an argument. This script will be executed instead of the default script (`RunAtlantis.sh`) embedded in the container.
 
 -   Create a `RunAtlantis.sh` file for each run (eg `RunAtlantis1.sh`, ..., `RunAtlantis500.sh`. Each of these shell scripts will have the form:
 ```
@@ -472,7 +472,7 @@ Note: the full path to the `sif` file needs to be included. The path to the loca
     for (ifolder in 1:nfolders) {
     
       # create Atlantis sh script
-      filenm <- paste0("/contrib/neus-atlantis/currentVersion/RunAtlantis",ifolder,".sh")
+      filenm <- paste0("/model/READ-EDAB_neus-atlantis/currentVersion/RunAtlantis",ifolder,".sh")
       fileConn<-file(filenm,open="w")
       cat("#!/bin/bash\n",file=fileConn,append=T)
       cat("cd /app/model\n",file=fileConn,append=T)
@@ -488,7 +488,7 @@ Note: the full path to the `sif` file needs to be included. The path to the loca
 
 We can use an additional partition on the cluster (named `process`) to do all of the processing of the Atlantis output. Like the compute cluster we can select several 120 node machines. The partition is required to have R installed and all of the necessary dependencies.
 
-Continuing from the example above, all of the output are stored in the folders `out1`, ..., `out500` under  `/contrib/$USER/slurm_array`. To process the data we create the shell script, `processjob.sh`
+Continuing from the example above, all of the output are stored in the folders `out1`, ..., `out500` under  `/atlantisdisk/$USER/slurm_array`. To process the data we create the shell script, `processjob.sh`
 
 ```
      #!/bin/bash
@@ -510,7 +510,7 @@ Continuing from the example above, all of the output are stored in the folders `
     print(runname)
 
     run.prefix <- "neus_output"
-    atl.dir <- file.path("/contrib/First.Last/slurm_array",runname)
+    atl.dir <- file.path("/atlantisdisk/First.Last/slurm_array",runname)
     param.dir <- "path to parameterfiles for this run"
     fig.dir <- file.path(alt.dir,"Post_Processed")
     out.dir <- file.path(fig.dir,"Data")
