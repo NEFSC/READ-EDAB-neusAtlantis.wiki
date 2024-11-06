@@ -175,7 +175,10 @@ All filesystems should be attached before booting the cluster to ensure that the
 
 - Click "Add filesystem", then select "Model" with the mount "/model"
 
+- Click "Add filesystem", then select "atlantisarchive" with the mount "/atlantisarchive"
+
 - Under "Attached Disks", click "Add Attached Disks", then select your managed disk with the mount "/atlantisdisk"
+
 
 ## Boot the resource
 
@@ -464,6 +467,11 @@ Note: the full path to the `sif` file needs to be included. The path to the loca
 
 **In the job.sh file above the `--array` flag specifies the number of runs to execute. `--partition` specifies the name of the partition on the cluster. The `sudo mkdir` line will create all 500 output directories with the names `out1, ..., out500`. The `singularity` line will run each of the 500 jobs using separate `RunAtlantisxxx.sh` scripts and outputting results into corresponding directories `outxxx`. The variable `$SLURM_ARRAY_TASK_ID` takes the values of 1-500. The loop is implicit**
 
+## Writing to bucket for export
+
+The managed disks are indented to be turned on and off when needed. When a task is complete and the files are intented to be exported off of PW, they need to be copied to the atlantisarchive bucket. For example
+
+`cp -R /atlantisdisk/folder /atlantisarchive/export/`
 
 ### Example r script
 
