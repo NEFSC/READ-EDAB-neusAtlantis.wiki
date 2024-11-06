@@ -405,7 +405,7 @@ To send a job to the "compute" partition and boot up additional nodes (other tha
      #!/bin/bash
      cd /app/model
      
-     sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/out1:/app/model/output /contrib/atlantisCode/atlantis6536.sif 
+     sudo singularity exec --bind /model/$USER/READ-EDAB-neusAtlantis/currentVersion:/app/model,/atlantisdisk/out1:/app/model/output /model/atlantisCode/atlantis6536.sif 
 ```    
     
 -   On the command line type
@@ -447,9 +447,9 @@ Note: the addition of the line `cd /app/model`. This is required for Singularity
      #SBATCH --partition=compute
      #SBATCH --array=1-500
     
-     sudo mkdir -p /contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID
+     sudo mkdir -p /atlantisdisk/slurm_array/out$SLURM_ARRAY_TASK_ID
     
-     sudo singularity exec --bind /contrib/neus-atlantis/currentVersion:/app/model,/contrib/$USER/slurm_array/out$SLURM_ARRAY_TASK_ID:/app/model/output /contrib/atlantisCode/atlantis6536.sif /app/model/RunAtlantis$SLURM_ARRAY_TASK_ID.sh
+     sudo singularity exec --bind /model/#USER/READ-EDAB-neusAtlantis/currentVersion:/app/model,/atlantisdisk/slurm_array/out$SLURM_ARRAY_TASK_ID:/app/model/output /model/atlantisCode/atlantis6536.sif /app/model/RunAtlantis$SLURM_ARRAY_TASK_ID.sh
 ```
 
 Note: the full path to the `sif` file needs to be included. The path to the location of the `RunAtlantis.sh` INSIDE the container needs to be specified. 
@@ -496,7 +496,7 @@ Continuing from the example above, all of the output are stored in the folders `
      $SBATCH --partition=process
      #SBATCH --array=1-500
     
-     Rscript --no-restore --no-save /contrib/$USER/test_processing.r out$SLURM_ARRAY_TASK_ID
+     Rscript --no-restore --no-save /atlantisdisk/test_processing.r out$SLURM_ARRAY_TASK_ID
 
 ```
 
