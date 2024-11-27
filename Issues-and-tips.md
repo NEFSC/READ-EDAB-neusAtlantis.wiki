@@ -64,6 +64,7 @@ Only some versions of the code base can be compiled or run. We have had success 
 * [6665](https://github.com/NEFSC/READ-EDAB-neusAtlantis/wiki/Atlantis-release-updates#v6665) (requires changes to groups.csv)
 * [6670](https://github.com/NEFSC/READ-EDAB-neusAtlantis/wiki/Atlantis-release-updates#v6670) (requires changes in compilation)
 * [6678](https://github.com/NEFSC/READ-EDAB-neusAtlantis/wiki/Atlantis-release-updates#v6678) (requires compilation fix and changes to migrations.csv)
+* [6681](https://github.com/NEFSC/READ-EDAB-neusAtlantis/wiki/Atlantis-release-updates#v6681) 
 
 ## Unstable versions
 
