@@ -1,6 +1,13 @@
 Updating to more recent versions of the source code is not always straightforward. To get your model to run often requires including additional parameters (with default values) in several of the input parameter (.prm) files. Here we describe a list of changes required when updating to stable versions of the model. Each release assumes all prior release changes have been implemented.
 
+# v20251106 (#834c6a8)
 
+### run.prm
+
+Flags to track wind and pH
+
+    > trackWind 0
+    > trackpH 0
 
 # v6698
 
