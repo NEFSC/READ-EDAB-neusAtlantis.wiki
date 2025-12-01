@@ -42,7 +42,7 @@ Flags to track wind and pH
 
 ### biology.prm
 
-Flags to activate temperature dependent movement and recruitment
+Flags to activate temperature dependent movement and recruitment. These replace the global flag `flagtempdepend`. Recuitment and movement processes dependent on temperature can now be turned on independently.
 
     > flagtempdepend_move 0
     > flagtempdepend_reprod 0
