@@ -5,6 +5,7 @@
 * [Run NEUS Atlantis](https://github.com/NOAA-EDAB/neus-atlantis/wiki/How-to-run-neus-Atlantis)
 * [Using CDF distiller](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Using-CDF-Distiller)
 * [NOAA Cloud setup](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Cloud-setup)
+* [Build an Atlantis image](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Build-atlantis-image)
 * [Issues & Tips](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Issues-and-tips)
 * [Atlantis release updates](https://github.com/NOAA-EDAB/neus-atlantis/wiki/Atlantis-release-updates)
 
