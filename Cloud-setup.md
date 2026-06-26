@@ -8,7 +8,6 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
 ## Contents
 
 1.  [Log into Parallel works](#log-into-parallel-works)
-2.  [Create a snapshot](#create-a-snapshot)
 3.  [Create a Resource](#create-a-resource)
 4.  [Add code in User Bootstrap section of resource](#add-code-in-user-bootstrap)
 5.  [Create a compute partition (to run the model)](#create-a-compute-partition)
@@ -31,19 +30,11 @@ NOAA RDHHPCS Cloud access is via a gateway developed by Parallel works. Currentl
 
 [Parallel works](https://noaa.parallel.works/login) requires a CAC card and an account on the cloud. To request an account you'll need to log in to [AIM](https://aim.rdhpcs.noaa.gov/), the Account Information Management System.
 
-## Create a snapshot
+## Create a Resource
 
-A snapshot results in a running container that is used to spin up your resource. By including code in the snapshot it saves you having to install software on the resource when it is up an running.
+Either take a snapshop of a shared cluster or build from scratch.
+If building from scratch you'll need to run the following commands. After which you'll need to snapshot the disk, name it and then boot any new clusters from it
 
--   Click on yourName-\>account-\>cloud snapshots
-
--   Create a new snapshot
-    -   Type: Microsoft Azure
-    -   Snapshot Region: eastus
-    -   Base Image: Rocky 8
-    -   Name: Give the snapshot a name
-
--   Add following code in Build script field
 ```
 sudo dnf -y install netcdf-devel
 sudo dnf -y install nco
@@ -54,6 +45,8 @@ sudo podman login --username=andybeet --password=secretKey docker.io;
 sudo podman pull docker.io/andybeet/atlantis:6536;
 sudo podman pull docker.io/andybeet/atlantis:6665;
 sudo podman pull docker.io/andybeet/atlantis:6681;
+sudo podman pull docker.io/andybeet/atlantis:6698wd;
+sudo podman pull docker.io/andybeet/atlantis:3_6722;
 
 # required for some other R packages
 sudo dnf -y install fontconfig-devel
@@ -63,35 +56,34 @@ sudo dnf -y install geos-devel
 sudo dnf -y install harfbuzz-devel
 sudo dnf -y install fribidi-devel
 sudo dnf -y install libjpeg-devel
+sudo dnf -y install freetype-devel
+sudo dnf -y install libpng-devel
+sudo dnf -y install libtiff-devel
+sudo dnf -y install libwebp-devel
 
 # install packages ahead of time
 sudo /usr/bin/Rscript -e "install.packages('remotes', repos='http://cran.rstudio.com/')";
 sudo /usr/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisprocessing')";
 sudo /usr/bin/Rscript -e "remotes::install_github('NOAA-EDAB/atlantisdiagnostics')";
 
+# install VNC remote server for rstudio workflow
+dnf -y install tigervnc-server
+sudo -n dnf install python3 -y;
+sudo -n dnf groupinstall "Server with GUI" -y;
+sudo -n dnf install epel-release -y;
+
+
 ```
 
-This script will install podman, git, netcdf, nco, and several other libraries. It will then log in to Dockerhub and pull the atlantis images for both model 6536 and 6665. Rstudio and R version 4.2.2 are then installed. Note you'll need to add the `secretKey`
+This script will install podman, git, netcdf, nco, and several other libraries. It will then log in to Dockerhub and pull the atlantis images for several model versions. Note you'll need to add the `secretKey` to log in to Docker Hub
 
--   Click "Save snapshot config"
+-   Save snapshot and name it
+-   Reboot cluster after adding this new snapshot image as the base image
+-   Everytime you change something on the controller that you want to persist you will need to re-snapshot the current state
 
--   Click "Provision snapshot" (this will create the image)
+As a base AWS resource we recommend using a low performance machine as your `Controller` resource:
 
--   Confirm it built successfully. This can take up to an hour
-
-## Create a resource
-
--   Click on the Resource tab
-
--   Click "+Add Resource"
-
--   Give your Resource a name and select "Azure Slurm V2"
-
--   Alternatively you can duplicate a resource already listed and then change the configurations (recommended)
-
-We recommend using a low performance machine as your `Controller` resource:
-
-* Standard_D4_v3 (4 CPUs, 16 GB Memoey, amd64)
+* c5n.2xlarge (8 CPUs, 21 GB Memory, amd64)
 
 ## Add Managed Disk
 
