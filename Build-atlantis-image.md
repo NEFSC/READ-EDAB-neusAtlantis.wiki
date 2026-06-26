@@ -2,10 +2,10 @@
 
 ## Building an Atlantis Image
 
-When on Parallel Works, it is relatively straightforward to create a new atlantis image based on the AtlantisTrunk code base and run an updated version of the model using NEUS-atlantis parameter files
+When on Parallel Works, it is relatively straightforward to create a new atlantis image based on the AtlantisTrunk code base.
 
-There is NFS storage disk called `modelfiles` which is ALWAYS on and should be mounted to your cluster with mount point `/model`.
-At the root you will find:
+There is an NFS storage disk called `modelfiles` which is ALWAYS on and should be mounted to your cluster with mount point `/model`.
+At its root you will find:
 
 * User folders `user.name`. Within these folder you should clone the `READ-EDAB-neusAtlantis` repo
   * `sudo git clone https://github.com/Atlantis-Ecosystem-Model/AtlantisTrunk.git;`
@@ -44,6 +44,6 @@ Note: you'll need to create a local disk and mount it to your cluster. In the ex
 
 `sudo podman run --rm --name scenario1 --mount "type=bind,src=/model/user.name/READ-EDAB-neusAtlantis/currentVersion/,dst=/app/model" --mount "type=bind,src=/atlantistemp/out1,dst=/app/model/output/" atlantis:xxxx`
 
-When running newer versions of the code you will more than likely encounter runtim erors due to missing parameters. See the code base release notes to determine what needs to be added
+When running newer versions of the code you will more than likely encounter run-time errors due to missing parameters. See the code base release notes to determine what needs to be added
 
   
