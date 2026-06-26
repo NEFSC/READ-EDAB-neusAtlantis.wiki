@@ -91,9 +91,7 @@ As a base AWS resource we recommend using a low performance machine as your `Con
 
 -    Click "+Add Storage"
 
--    Name disk, select "Azure Disk" on the right icons, and click "Add Storage" on right
-
--    Select "1" for `Zone`, "Standard LRS" for `Type`, set the appropriate file size for your task, and save changes
+-    Name disk, select an AWS disk 
 
 -    To save costs the disk will be turned on/off only as needed
 
