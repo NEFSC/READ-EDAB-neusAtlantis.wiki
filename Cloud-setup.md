@@ -60,6 +60,7 @@ sudo dnf -y install freetype-devel
 sudo dnf -y install libpng-devel
 sudo dnf -y install libtiff-devel
 sudo dnf -y install libwebp-devel
+sudo dnf -y install libxml2-devel
 
 # install packages ahead of time
 sudo /usr/bin/Rscript -e "install.packages('remotes', repos='http://cran.rstudio.com/')";
