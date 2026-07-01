@@ -50,6 +50,7 @@ sudo podman pull docker.io/andybeet/atlantis:3_6722;
 
 # required for some other R packages
 sudo dnf -y install fontconfig-devel
+sudo dnf -y install sqlite-devel
 sudo dnf -y install proj-devel
 sudo dnf -y install gdal-devel
 sudo dnf -y install geos-devel
